@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
     ],
     unoptimized: true,
   },
+  // Static company deck lives in public/deck; serve it at /deck.
+  async rewrites() {
+    return [
+      { source: "/deck", destination: "/deck/index.html" },
+      { source: "/deck/", destination: "/deck/index.html" },
+    ];
+  },
 };
 
 export default nextConfig;
