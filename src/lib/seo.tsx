@@ -1,23 +1,38 @@
-import type { Metadata } from "next";
 import { addressLine, site } from "./content";
 
-export function pageMeta({ title, description, path, image, type = "website", published }: { title: string; description: string; path: string; image?: string; type?: "website" | "article"; published?: string }): Metadata {
-  const images = [{ url: image ?? "/og.png", width: 1200, height: 630 }];
+const abs = (path: string) => (path === "/" ? site.url : new URL(path, site.url).toString());
+
+/** The head of a page that search engines should list. */
+export function pageMeta({ title, description, path, image = "/og.png", type = "website", published }: { title: string; description: string; path: string; image?: string; type?: "website" | "article"; published?: string }) {
   return {
-    title: { absolute: title },
-    description,
-    alternates: { canonical: path },
-    openGraph: { title, description, url: path, siteName: site.name, type, images, locale: "en_US", ...(published && type === "article" ? { publishedTime: published } : {}) },
-    twitter: { card: "summary_large_image", title, description, images },
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: abs(path) },
+      { property: "og:site_name", content: site.name },
+      { property: "og:locale", content: "en_US" },
+      { property: "og:type", content: type },
+      { property: "og:image", content: abs(image) },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      ...(published ? [{ property: "article:published_time", content: published }] : []),
+      { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
+      { name: "twitter:image", content: abs(image) },
+    ],
+    links: [{ rel: "canonical", href: abs(path) }],
   };
 }
+/** The head of a page that stays out of search results. */
+export const privateMeta = (title: string, robots = "noindex", description = site.description) => ({ meta: [{ title: `${title} | ${site.name}` }, { name: "description", content: description }, { name: "robots", content: robots }] });
 
 /** Structured data. `<` is escaped so text can never close the script element. */
 export function JsonLd({ data }: { data: object }) {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />;
 }
-
-const abs = (path: string) => new URL(path, site.url).toString();
 
 export const organizationLd = {
   "@context": "https://schema.org",

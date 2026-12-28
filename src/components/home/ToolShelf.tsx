@@ -1,8 +1,8 @@
 import { ToolGlyph } from "@/components/site/cards";
-import type { Tool } from "@/lib/content";
+import type { ToolTile } from "@/lib/content";
 
 /** The tools by the job they do, one shelf for each group. */
-export function ToolShelf({ tools, groups }: { tools: Tool[]; groups: string[] }) {
+export function ToolShelf({ tools, groups }: { tools: (ToolTile & { group: string })[]; groups: string[] }) {
   return (
     <dl className="border-t">
       {groups.map((g) => (

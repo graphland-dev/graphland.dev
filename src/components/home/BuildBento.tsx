@@ -1,5 +1,5 @@
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "@/components/site/Link";
 import { BentoArt, type ArtSpan } from "@/components/bento/BentoArt";
 import { Button } from "@/components/site/ui";
 import { cn } from "@/lib/cn";

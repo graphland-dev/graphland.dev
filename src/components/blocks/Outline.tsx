@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useState } from "react";
 
 /** The headings of a long document, with the one being read marked. */

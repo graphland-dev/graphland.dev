@@ -3,11 +3,11 @@
  *   bun run og
  */
 import { mkdir, writeFile } from "node:fs/promises";
-import { ImageResponse } from "next/og";
+import { ImageResponse } from "@vercel/og";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Mark } from "../src/components/site/Mark";
 import { GlassArt } from "../src/components/glass/illustrations";
-import { caseStudies, posts } from "../src/lib/content";
+import { caseStudies, posts } from "../src/lib/content.server";
 import { postArt } from "../src/lib/art";
 
 const root = new URL("../", import.meta.url).pathname;
@@ -27,14 +27,12 @@ async function card(file: string, title: string, art: string) {
       <div style={{ display: "flex", width: 1200, height: 630, backgroundColor: "#ffffff", fontFamily: "Inter", color: "#161a0e", position: "relative" }}>
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", width: 730, padding: "60px 0 60px 64px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: 18, fontSize: 32 }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 64, height: 64, borderRadius: 32, background: "#dff948" }}><img src={mark} width={30} height={30} alt="" /></div>Graphland
           </div>
           <div style={{ display: "flex", fontSize: title.length > 62 ? 52 : 60, lineHeight: 1.1, letterSpacing: "-0.035em" }}>{title}</div>
         </div>
         <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "center" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: 350, height: 350, borderRadius: 48, background: "rgba(255,255,255,0.88)", boxShadow: "0 30px 60px rgba(22,26,14,0.16)" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={art} width={280} height={280} alt="" />
           </div>
         </div>
@@ -57,7 +55,6 @@ await Promise.all([
 
 async function icon(file: string, size: number, radius = 0) {
   const image = new ImageResponse(
-    // eslint-disable-next-line @next/next/no-img-element
     <div style={{ display: "flex", width: size, height: size, background: "#dff948", borderRadius: radius, alignItems: "center", justifyContent: "center" }}><img src={mark} width={size * 0.52} height={size * 0.52} alt="" /></div>,
     { width: size, height: size },
   );
@@ -70,6 +67,6 @@ async function icon(file: string, size: number, radius = 0) {
   return writeFile(root + file, Buffer.concat([head, png]));
 }
 await icon("public/icon.png", 512, 256);
-await icon("src/app/apple-icon.png", 180);
-await icon("src/app/favicon.ico", 48, 24);
+await icon("public/apple-icon.png", 180);
+await icon("public/favicon.ico", 48, 24);
 console.log("og: done");

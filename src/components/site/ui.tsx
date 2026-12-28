@@ -1,5 +1,5 @@
 import { ArrowRight, ArrowUpRight, Check, ChevronLeft, Plus } from "lucide-react";
-import Link from "next/link";
+import { Link } from "./Link";
 import type { ComponentProps, ReactNode } from "react";
 import { HeroScene } from "@/components/bento/HeroScene";
 import { Spot } from "@/components/glass/Art";
@@ -11,7 +11,7 @@ export { Flutes, Mark } from "./Mark";
 const outside = (href: string) => (/^https?:/.test(href) ? { target: "_blank", rel: "noopener noreferrer" } : {});
 
 type Tone = "lime" | "ink" | "line";
-export function Button({ href, tone = "lime", size, children, className = "", ...rest }: { href: string; tone?: Tone; size?: "nav"; children: ReactNode; className?: string } & Omit<ComponentProps<typeof Link>, "href">) {
+export function Button({ href, tone = "lime", size, children, className = "", ...rest }: { href: string; tone?: Tone; size?: "nav"; children: ReactNode; className?: string } & Omit<ComponentProps<"a">, "href">) {
   return (
     <Link href={href} data-tone={tone} data-size={size} className={cn("btn", className)} {...outside(href)} {...rest}>
       <Roll>{children}</Roll>

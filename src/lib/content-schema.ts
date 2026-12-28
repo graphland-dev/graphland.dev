@@ -168,3 +168,18 @@ export type Written = { body: string; words: number; minutes: number };
 export type CaseStudy = CaseStudyMeta & Written;
 export type Post = PostMeta & Written;
 export type Page = PageMeta & Written;
+
+/** What the menu and the footer need of each record. */
+export interface Names {
+  products: Pick<Product, "slug" | "name" | "category" | "featured">[];
+  services: Pick<Service, "slug" | "title" | "group" | "icon">[];
+  industries: Pick<Industry, "slug" | "title" | "icon">[];
+  caseStudies: Pick<CaseStudy, "slug" | "title" | "client" | "icon">[];
+}
+/** What the cards show. Pages send these to the browser, never the whole record. */
+export type ProductTile = Pick<Product, "slug" | "name" | "tagline">;
+export type ServiceTile = Pick<Service, "slug" | "title" | "tagline" | "icon">;
+export type IndustryTile = Pick<Industry, "slug" | "title" | "tagline" | "icon">;
+export type WorkTile = Pick<CaseStudy, "slug" | "title" | "client">;
+export type PostTile = Pick<Post, "slug" | "title" | "excerpt" | "category" | "published_at" | "minutes">;
+export type ToolTile = Pick<Tool, "slug" | "name" | "path">;

@@ -1,5 +1,3 @@
-"use client";
-
 import type { IconKey } from "@/lib/content-schema";
 import { GlassArt, illustrationNames } from "./illustrations";
 

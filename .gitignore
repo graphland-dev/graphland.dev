@@ -1,7 +1,5 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
-.open-next
-
 # dependencies
 /node_modules
 /.pnp
@@ -15,12 +13,11 @@
 # testing
 /coverage
 
-# next.js
+# build
+/dist/
 /.next/
-/out/
-
-# production
-/build
+/.open-next/
+/.tanstack/
 
 # misc
 .DS_Store
@@ -35,16 +32,16 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
+.dev.vars*
 
 # vercel
 .vercel
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts
 
 .cursor
 .wrangler
 
 # Written by scripts/content.ts
-/src/data/content.generated.ts
+/src/data/*.generated.ts

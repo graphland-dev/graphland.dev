@@ -1,27 +1,13 @@
-/** Everything the pages read. The data itself is compiled from `src/data/content`. */
-import { caseStudies, faqs, industries, packages, pages, posts, products, services, site, team, tools } from "@/data/content.generated";
+/**
+ * The part of the content that the browser may have: the company's own details, the names in the menu,
+ * and the helpers that format prices and dates. Everything else is in `content.server.ts`, and a page
+ * receives only what its loader picks from there.
+ */
+import { imageSizes, names, site } from "@/data/shared.generated";
 import type { Package } from "./content-schema";
 
-export { caseStudies, faqs, industries, packages, pages, posts, products, services, site, team, tools };
+export { imageSizes, names, site };
 export type * from "./content-schema";
-
-const find = <T extends { slug: string }>(rows: T[]) => (slug: string) => rows.find((row) => row.slug === slug);
-/** The rows named by a list of slugs, in that order. */
-const pick = <T extends { slug: string }>(rows: T[]) => (slugs: string[]) => slugs.flatMap((slug) => rows.find((row) => row.slug === slug) ?? []);
-
-export const getProduct = find(products);
-export const getService = find(services);
-export const getIndustry = find(industries);
-export const getCaseStudy = find(caseStudies);
-export const getPost = find(posts);
-export const getPage = find(pages);
-export const getPackage = (slug: string) => packages.find((p) => p.slug === slug || p.aliases.includes(slug));
-
-export const pickProducts = pick(products);
-export const pickServices = pick(services);
-export const pickPackages = pick(packages);
-export const pickWork = pick(caseStudies);
-export const pickTools = pick(tools);
 
 export const SERVICE_GROUPS = [
   { key: "build", title: "Things people use", text: "Websites, apps and stores your customers open." },

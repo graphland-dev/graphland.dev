@@ -1,4 +1,3 @@
-"use client";
 import { Download } from "lucide-react";
 import { useState } from "react";
 import { Busy } from "../site/Loading";
@@ -9,6 +8,7 @@ export interface InvoiceData { id: string; ref: string; status: string; amount: 
 export function InvoiceButton({ invoice: v }: { invoice: InvoiceData }) {
   const [state, setState] = useState<"idle" | "busy" | "failed">("idle");
   async function save() {
+    if (import.meta.env.SSR) return; // keeps the PDF library out of the server bundle
     setState("busy");
     try {
       const [{ pdf }, { InvoiceDocument }] = await Promise.all([import("@react-pdf/renderer"), import("./InvoiceDocument")]);

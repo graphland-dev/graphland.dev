@@ -1,9 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import Link from "next/link";
+import { Link } from "./Link";
 import { Art } from "@/components/glass/Art";
 import { postArt } from "@/lib/art";
 import { cn } from "@/lib/cn";
-import { longDate, money, prebookAmount, unitPrice, type CaseStudy, type Industry, type Package, type Post, type Product, type Service, type Tool } from "@/lib/content";
+import { longDate, money, prebookAmount, unitPrice, type IndustryTile, type Package, type PostTile, type ProductTile, type ServiceTile, type ToolTile, type WorkTile } from "@/lib/content";
 import { Cover } from "./Cover";
 import { Shot } from "./Shot";
 import { Button, Checks, More } from "./ui";
@@ -25,9 +25,9 @@ function LinkTile({ href, icon, title, text }: { href: string; icon: string; tit
   );
 }
 
-export const ServiceCard = ({ service: s }: { service: Service }) => <LinkTile href={`/services/${s.slug}`} icon={s.icon} title={s.title} text={s.tagline} />;
-export const IndustryCard = ({ industry: i }: { industry: Industry }) => <LinkTile href={`/industries/${i.slug}`} icon={i.icon} title={i.title} text={i.tagline} />;
-export function ProductCard({ product: p }: { product: Product }) {
+export const ServiceCard = ({ service: s }: { service: ServiceTile }) => <LinkTile href={`/services/${s.slug}`} icon={s.icon} title={s.title} text={s.tagline} />;
+export const IndustryCard = ({ industry: i }: { industry: IndustryTile }) => <LinkTile href={`/industries/${i.slug}`} icon={i.icon} title={i.title} text={i.tagline} />;
+export function ProductCard({ product: p }: { product: ProductTile }) {
   return (
     <article>
       <Link href={`/products/${p.slug}`} className="group block">
@@ -39,7 +39,7 @@ export function ProductCard({ product: p }: { product: Product }) {
   );
 }
 
-export function PostCard({ post, large }: { post: Post; large?: boolean }) {
+export function PostCard({ post, large }: { post: PostTile; large?: boolean }) {
   return (
     <article className="h-full">
       <Link href={`/blog/${post.slug}`} className={cn("group block", large && "grid items-center gap-x-12 lg:grid-cols-[1.1fr_1fr]")}>
@@ -54,11 +54,11 @@ export function PostCard({ post, large }: { post: Post; large?: boolean }) {
   );
 }
 
-export function WorkCard({ study }: { study: CaseStudy }) {
+export function WorkCard({ study }: { study: WorkTile }) {
   return (
     <article>
       <Link href={`/work/${study.slug}`} className="group block">
-        <Shot slug={study.slug} className="aspect-[3/2]" sizes="(min-width: 768px) 33vw, 100vw" />
+        <Shot slug={study.slug} className="aspect-[3/2]" />
         <p className="mt-5 text-[15px] text-gray-500">{study.client}</p>
         <h3 className="t-card mt-1 underline-offset-4 group-hover:underline">{study.title}</h3>
       </Link>
@@ -83,10 +83,10 @@ export function PackageCard({ pack }: { pack: Package }) {
   );
 }
 
-export function ToolChips({ tools }: { tools: Tool[] }) {
+export function ToolChips({ tools }: { tools: ToolTile[] }) {
   return <ul className="flex flex-wrap gap-2">{tools.map((t) => <li key={t.slug} className="chip !py-1.5"><ToolGlyph tool={t} className="size-4" />{t.name}</li>)}</ul>;
 }
-export function ToolGlyph({ tool, className = "size-6" }: { tool: Tool; className?: string }) {
+export function ToolGlyph({ tool, className = "size-6" }: { tool: ToolTile; className?: string }) {
   return tool.path
     ? <svg viewBox="0 0 24 24" className={className} fill="currentColor" aria-hidden><path d={tool.path} /></svg>
     : <span aria-hidden className={cn("grid place-items-center rounded-[28%] bg-ink text-[0.65rem] font-semibold text-lime-400", className)}>{tool.name[0]}</span>;

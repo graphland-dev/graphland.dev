@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# graphland.dev
 
-## Getting Started
+The Graphland website. It is built with [TanStack Start](https://tanstack.com/start) and Vite, and runs on Cloudflare Workers.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+cp .env.example .env   # only needed for payments, invoices and the contact form
+bun run dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Command | What it does |
+| --- | --- |
+| `bun run build` | Checks the content, builds the site and writes the public pages as HTML into `dist/client` |
+| `bun run preview` | Runs that build in the Workers runtime |
+| `bun run deploy` | Builds and deploys |
+| `bun run typecheck`, `bun run lint` | TypeScript and ESLint |
+| `bun run content:check` | Checks `src/data/content` and counts the words |
+| `bun run og` | Draws the share images and icons again, after a new post or case study |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things are
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `src/data/content`: every product, service, post and case study. There is no database. `scripts/content.ts` checks the folder and compiles it.
+- `src/routes`: one file for each address. The page's loader picks what it needs from the content, on the server.
+- `src/routes/api`: orders, invoice payments, the payment webhook, the contact form.
+- `src/components`: the design system. See it at `/design-system`.
+- `src/server.ts`: old addresses and security headers. Files get the same headers from `public/_headers`.
 
-## Learn More
+Files named `*.server.ts` never reach the browser. The build fails if one is imported there.
 
-To learn more about Next.js, take a look at the following resources:
+## Settings
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The names are in `.env.example`. In production they are variables and secrets of the Worker, read while it runs and not during the build.

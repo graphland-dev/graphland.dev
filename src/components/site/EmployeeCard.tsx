@@ -1,5 +1,5 @@
 import { BadgeCheck, CircleX } from "lucide-react";
-import Image from "next/image";
+import { Image } from "./Image";
 import type { Employee } from "@/lib/content";
 import { Mark, More } from "./ui";
 

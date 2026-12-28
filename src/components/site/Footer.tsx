@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { addressLine, industries, phoneLabel, products, services, site } from "@/lib/content";
+import { Link } from "./Link";
+import { addressLine, names, phoneLabel, site } from "@/lib/content";
 import { Mark } from "./Mark";
 import { PayBar } from "./PayBar";
 
@@ -10,7 +10,7 @@ function Column({ title, items }: { title: string; items: readonly (readonly [st
   return (
     <div>
       <h2 className="mb-4 text-[13px] font-normal !text-gray-400">{title}</h2>
-      <ul className="grid gap-2.5 text-[15px]">{items.map(([label, href]) => <li key={href}><Link href={href} prefetch={false} className="transition-colors hover:text-white">{label}</Link></li>)}</ul>
+      <ul className="grid gap-2.5 text-[15px]">{items.map(([label, href]) => <li key={href}><Link href={href} className="transition-colors hover:text-white">{label}</Link></li>)}</ul>
     </div>
   );
 }
@@ -30,16 +30,16 @@ export function Footer() {
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[15px]">{site.socials.map((s) => <li key={s.href}><a href={s.href} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-white">{s.label}</a></li>)}</ul>
           </div>
           <div className="grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-4">
-            <Column title="Products" items={products.map((p) => [p.name, `/products/${p.slug}`])} />
-            <Column title="Services" items={services.map((s) => [s.title, `/services/${s.slug}`])} />
-            <Column title="Industries" items={industries.map((i) => [i.title, `/industries/${i.slug}`])} />
+            <Column title="Products" items={names.products.map((p) => [p.name, `/products/${p.slug}`])} />
+            <Column title="Services" items={names.services.map((s) => [s.title, `/services/${s.slug}`])} />
+            <Column title="Industries" items={names.industries.map((i) => [i.title, `/industries/${i.slug}`])} />
             <Column title="Company" items={COMPANY} />
           </div>
         </div>
         <PayBar className="mt-14" />
         <div className="mt-10 flex flex-wrap justify-between gap-x-10 gap-y-4 border-t border-white/10 pt-7 text-[14px] text-gray-400">
-          <p>© {new Date().getFullYear()} {site.name}. Trade licence {site.trade_license.number}.</p>
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">{LEGAL.map(([label, href]) => <li key={href}><Link href={href} prefetch={false} className="transition-colors hover:text-white">{label}</Link></li>)}</ul>
+          <p suppressHydrationWarning>© {new Date().getFullYear()} {site.name}. Trade licence {site.trade_license.number}.</p>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">{LEGAL.map(([label, href]) => <li key={href}><Link href={href} className="transition-colors hover:text-white">{label}</Link></li>)}</ul>
         </div>
       </div>
     </footer>

@@ -1,5 +1,3 @@
-"use client";
-
 import { useId } from "react";
 import { box, HUES, type GlassArtProps } from "./kit";
 

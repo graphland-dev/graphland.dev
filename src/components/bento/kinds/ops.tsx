@@ -1,7 +1,7 @@
 
 import { Avatar, Badge, Bar, Button, Chart, Check, Collapse, Count, Facepile, Meter, Roll, States } from "@/components/stage";
 
-import { define, FillerRows, Head, money, Panel, T } from "../shared";
+import { define, FillerRows, Head, Panel, T } from "../shared";
 
 /* ------------------------------------------------------------------ */
 /* invoice: marked paid, ledger lines posted                            */

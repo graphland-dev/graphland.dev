@@ -1,4 +1,3 @@
-"use client";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 /** A list to choose from. Its value goes with the form under `name`, empty until something is chosen. */

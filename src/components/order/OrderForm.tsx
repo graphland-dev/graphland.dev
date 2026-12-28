@@ -1,8 +1,6 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { Link } from "@/components/site/Link";
+import { useSearch } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
@@ -17,7 +15,7 @@ import { Alert, Field, invalid } from "./Field";
 const taka = (n: number) => `BDT ${n.toLocaleString("en-US")}`;
 
 export function OrderForm({ packages, terms }: { packages: Package[]; terms: { share: number; title: string }[] }) {
-  const asked = useSearchParams().get("package");
+  const asked = useSearch({ strict: false }).package;
   const [slug, setSlug] = useState(packages.find((p) => p.slug === asked || (asked && p.aliases.includes(asked)))?.slug ?? packages[0]!.slug);
   const [hours, setHours] = useState("1");
   const [errors, setErrors] = useState<Record<string, string>>({});

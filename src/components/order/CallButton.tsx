@@ -1,4 +1,3 @@
-"use client";
 import { getCalApi } from "@calcom/embed-react";
 import { CalendarDays } from "lucide-react";
 import { useEffect } from "react";

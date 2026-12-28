@@ -1,10 +1,10 @@
 import { Check } from "lucide-react";
-import { imageSizes } from "@/data/content.generated";
+import { imageSizes } from "./content";
 import type { ReactNode } from "react";
 import { Drawn } from "@/components/blocks/Drawn";
 
 /**
- * A small, safe markdown renderer for the documents in `src/data/content` (server components only).
+ * A small, safe markdown renderer for the documents in `src/data/content` (case studies, posts and policies).
  *
  * Output is built as React elements, so every piece of source text is escaped by React and raw
  * HTML in the source is shown as literal text — nothing is ever injected as markup.
@@ -79,7 +79,6 @@ function inline(text: string, keyPrefix: string): ReactNode[] {
       const src = safeImageUrl(plain(m[3]));
       out.push(
         src ? (
-          // eslint-disable-next-line @next/next/no-img-element
           <img key={key} src={src} alt={plain(m[2])} loading="lazy" className="inline-block max-w-full rounded-xl" />
         ) : (
           plain(m[2])
@@ -351,7 +350,6 @@ function renderBlocks(source: string, keyPrefix: string, used: Map<string, numbe
         }
         blocks.push(
           <figure key={k} className="md-figure">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={src} alt={plain(protect(figure[1]))} loading="lazy" width={imageSizes[src]?.[0]} height={imageSizes[src]?.[1]} style={(imageSizes[src]?.[1] ?? 0) > (imageSizes[src]?.[0] ?? 0) ? { maxWidth: "24rem" } : undefined} />
             {caption ? <figcaption>{inline(caption, `${k}-cap`)}</figcaption> : null}
           </figure>,

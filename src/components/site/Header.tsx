@@ -1,9 +1,7 @@
-"use client";
-
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowRight, ArrowUpRight, ChevronDown, Menu, Plus, X } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link } from "./Link";
+import { useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Spot } from "@/components/glass/Art";
 import { cn } from "@/lib/cn";
@@ -15,7 +13,7 @@ export interface MenuGroup { title: string; items: MenuItem[] }
 export interface MenuEntry { label: string; href: string; groups?: MenuGroup[]; note?: { text: string; href: string; action: string } }
 
 export function Header({ menu }: { menu: MenuEntry[] }) {
-  const path = usePathname();
+  const path = useLocation({ select: (l) => l.pathname });
   const [open, setOpen] = useState<number | null>(null);
   const [drawer, setDrawer] = useState(false);
   const [moved, setMoved] = useState(false);

@@ -41,7 +41,7 @@ export function InvoiceView({ state, invoice: v, preview }: { state: PayState; i
         </dl>
         {open && v.online ? <><PayButton id={v.id} label={`Pay ${sum(v.due)}`} /><p className="mt-4 text-[13px] text-gray-500">You pay on the Graphland payment page. This site never sees your card details.</p></> : null}
         {open && !v.online ? <p className="mt-5 text-[15px]">This invoice cannot be paid online. Write to <a className="link" href={`mailto:${site.email}`}>{site.email}</a> and we will send you the bank details.</p> : null}
-        {state === "waiting" ? <Button href={`/pay/${v.id}?from=success`} tone="ink" className="mt-6 w-full" prefetch={false}>Check again</Button> : null}
+        {state === "waiting" ? <Button href={`/pay/${v.id}?from=success`} tone="ink" className="mt-6 w-full">Check again</Button> : null}
       </section>
     </div>
   );

@@ -1,7 +1,8 @@
-import { caseStudies, industries, products, services, SERVICE_GROUPS } from "@/lib/content";
+import { names, SERVICE_GROUPS } from "@/lib/content";
 import type { IconKey } from "@/lib/content-schema";
 import type { MenuEntry } from "./Header";
 
+const { caseStudies, industries, products, services } = names;
 const PRODUCT_ICONS: Record<string, IconKey> = { storeos: "cart", banik: "ledger", flame: "chat", waland: "phone", envland: "key", naiveform: "file" };
 
 export const MENU: MenuEntry[] = [

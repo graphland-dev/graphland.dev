@@ -1,7 +1,5 @@
-"use client";
-
 import { ArrowRight } from "lucide-react";
-import { useSearchParams } from "next/navigation";
+import { useSearch } from "@tanstack/react-router";
 import { useRef, useState, type FormEvent } from "react";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -16,7 +14,7 @@ const BUDGETS = ["Under BDT 200,000", "BDT 200,000 to 500,000", "BDT 500,000 to 
 export const MessageSent = () => <div role="status" className="glass-mist rounded-2xl p-8 sm:p-10"><Art name="email" size={140} /><h2 className="t-sub mt-6">Your message is with us</h2><p className="t-lead mt-3">We reply within one business day, usually with a few questions.</p></div>;
 
 export function ContactForm({ topics }: { topics: string[] }) {
-  const asked = useSearchParams().get("topic") ?? "";
+  const asked = useSearch({ strict: false }).topic ?? "";
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [problem, setProblem] = useState("");
   const [state, setState] = useState<"idle" | "busy" | "sent">("idle");

@@ -1,5 +1,3 @@
-"use client";
-
 import { cn } from "@/lib/cn";
 import { Bar, Stage } from "@/components/stage";
 

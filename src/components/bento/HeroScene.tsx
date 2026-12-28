@@ -1,5 +1,3 @@
-"use client";
-
 import { Stage, type Act } from "@/components/stage";
 
 import { KINDS } from "./BentoArt";

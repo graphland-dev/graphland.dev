@@ -1,5 +1,8 @@
 /**
- * Compiles `src/data/content` into `src/data/content.generated.ts`.
+ * Compiles `src/data/content` into two modules:
+ *
+ *   src/data/content.generated.ts   everything, read only on the server (src/lib/content.server.ts)
+ *   src/data/shared.generated.ts    the site's own details, the names in the menu and picture sizes; this one reaches the browser
  *
  *   bun scripts/content.ts            check everything and write the module
  *   bun scripts/content.ts --check    check only
@@ -17,6 +20,7 @@ import * as S from "../src/lib/content-schema";
 const ROOT = join(import.meta.dir, "..");
 const DIR = join(ROOT, "src/data/content");
 const OUT = join(ROOT, "src/data/content.generated.ts");
+const SHARED = join(ROOT, "src/data/shared.generated.ts");
 let problems: string[] = [];
 
 function check<T extends z.ZodType>(schema: T, value: unknown, where: string): z.infer<T> | null {
@@ -127,14 +131,23 @@ function build(write: boolean) {
   if (process.argv.includes("--words")) for (const [folder, d] of written) console.log(`  ${String(d.words).padStart(5)}  ${folder}/${d.slug}`);
   if (write && !problems.length) {
     const constant = (name: string, type: string, value: unknown) => `export const ${name}: ${type} = ${JSON.stringify(value, null, 1)};\n`;
+    const note = "// Written by scripts/content.ts. Edit src/data/content instead.\n/* eslint-disable */\n";
     writeFileSync(OUT, [
-      "// Written by scripts/content.ts. Edit src/data/content instead.\n/* eslint-disable */\n",
-      'import type { CaseStudy, Employee, FaqGroup, Industry, Package, Page, Post, Product, Service, Site, Tool } from "@/lib/content-schema";\n\n',
-      constant("site", "Site", site), constant("team", "Employee[]", team), constant("faqs", "FaqGroup[]", faqs),
+      note, 'import type { CaseStudy, Employee, FaqGroup, Industry, Package, Page, Post, Product, Service, Tool } from "@/lib/content-schema";\n\n',
+      constant("team", "Employee[]", team), constant("faqs", "FaqGroup[]", faqs),
       constant("tools", "Tool[]", tools), constant("products", "Product[]", products), constant("services", "Service[]", services),
       constant("industries", "Industry[]", industries), constant("packages", "Package[]", packages),
       constant("caseStudies", "CaseStudy[]", caseStudies), constant("posts", "Post[]", posts), constant("pages", "Page[]", pages),
-      constant("imageSizes", "Record<string, [number, number]>", imageSizes),
+    ].join(""));
+    const names: S.Names = {
+      products: products.map(({ slug, name, category, featured }) => ({ slug, name, category, featured })),
+      services: services.map(({ slug, title, group, icon }) => ({ slug, title, group, icon })),
+      industries: industries.map(({ slug, title, icon }) => ({ slug, title, icon })),
+      caseStudies: caseStudies.map(({ slug, title, client, icon }) => ({ slug, title, client, icon })),
+    };
+    writeFileSync(SHARED, [
+      note, 'import type { Names, Site } from "@/lib/content-schema";\n\n',
+      constant("site", "Site", site), constant("names", "Names", names), constant("imageSizes", "Record<string, [number, number]>", imageSizes),
     ].join(""));
   }
   return problems.length === 0;
