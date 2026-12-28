@@ -1,0 +1,143 @@
+// services/websites
+{
+  "slug": "websites",
+  "order": 10,
+  "title": "Websites",
+  "group": "build",
+  "icon": "globe",
+  "screen": "website",
+  "tagline": "Company and marketing sites in Bangla or English that your own team can edit.",
+  "summary": "A website that explains what you sell, loads quickly on a mid-range phone and brings enquiries to the person who answers them. Your team changes the text and photos without calling a developer.",
+  "body": "Most visitors reach a company website from a phone, often after seeing a Facebook post or getting a link from a friend. They want to know what you do, what it costs, where you are and whether anyone replies. We plan the pages around those questions before we discuss colours.\n\nWe start with the words. You send the brochure, the price list and the messages customers ask again and again. We turn them into a page list and a first draft, then design with that draft in place. A layout that looked fine with sample text often breaks when a real product name runs to nine words in Bangla, so we want the real name early.\n\nThe main decision is how the site will be edited. A site with a content editor lets your staff add a service or a news post in a few minutes, but the editor has to be set up, taught and kept updated. A site whose text lives in the code has fewer parts to maintain, and every change needs a developer. If you expect to change the site less than a few times a year, the second option is usually the better use of your money. We will ask you to choose before we price the work.\n\nWe build with Next.js and render pages on the server, so a search engine receives the full text. Page titles, descriptions, a sitemap and analytics are part of the build. We do not promise a position on Google, because nobody outside Google controls it. We can promise that the pages can be read, indexed and measured.",
+  "highlights": [
+    "Pages planned around the questions your customers already ask",
+    "Bangla and English, each with its own address",
+    "An editor for your team, or a simpler site without one",
+    "Enquiries sent to the inbox or phone you choose"
+  ],
+  "capabilities": [
+    {
+      "group": "Content and design",
+      "items": [
+        {
+          "title": "Page plan",
+          "text": "A list of pages with the purpose of each and the action a visitor can take there."
+        },
+        {
+          "title": "Copy editing",
+          "text": "We edit your brochure and notes into short pages, and you approve the wording."
+        },
+        {
+          "title": "Bangla typography",
+          "text": "Fonts, line height and spacing chosen for Bangla text, and checked on small screens."
+        }
+      ]
+    },
+    {
+      "group": "Build",
+      "items": [
+        {
+          "title": "Content editor",
+          "text": "A connected CMS where staff can add posts, services, photos and prices."
+        },
+        {
+          "title": "Enquiry forms",
+          "text": "Name, phone and message, with spam protection and a copy sent to your team."
+        },
+        {
+          "title": "Search basics",
+          "text": "Titles, descriptions, a sitemap and structured data, so each page can be indexed properly."
+        }
+      ]
+    },
+    {
+      "group": "After release",
+      "items": [
+        {
+          "title": "Moving an old site",
+          "text": "Old addresses are redirected to the new pages, so saved links keep working."
+        },
+        {
+          "title": "Analytics",
+          "text": "Visits and enquiries counted, with a short note on how to read the figures."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Collect",
+      "text": "You send the material you have. We list the pages and mark what is missing."
+    },
+    {
+      "title": "Write and design",
+      "text": "We draft the text and design the main pages with it, for a phone first."
+    },
+    {
+      "title": "Build",
+      "text": "You review the site on a private address and test the forms yourself."
+    },
+    {
+      "title": "Release",
+      "text": "We connect the domain, redirect the old addresses and show your team how to edit."
+    }
+  ],
+  "deliverables": [
+    "The live website on your own domain",
+    "Design files",
+    "The source code repository",
+    "An editing guide for your staff, if the site has an editor",
+    "Analytics and search console access in your own accounts"
+  ],
+  "good_fit": [
+    "Your current site is out of date and only one person can change it",
+    "You want one address to put on ads, cards and invoices",
+    "You need the same content in Bangla and English"
+  ],
+  "not_fit": [
+    "You mainly need to sell products online. Start with StoreOS, which includes the storefront, cart and orders.",
+    "You need a single sign-up or feedback form. NaiveForm is free and does that without a website project."
+  ],
+  "timeline": "Usually planned in weeks. The length depends on the number of page designs, the second language, and how soon the text and photos are ready.",
+  "tools": [
+    "nextjs",
+    "react",
+    "typescript",
+    "tailwind-css",
+    "figma",
+    "cloudflare"
+  ],
+  "package_slugs": [
+    "website-development"
+  ],
+  "work_slugs": [],
+  "product_slugs": [
+    "naiveform",
+    "storeos"
+  ],
+  "related": [
+    "ui-ux-design",
+    "ecommerce",
+    "support"
+  ],
+  "faqs": [
+    {
+      "q": "How much does a website cost?",
+      "a": "Our website development package is BDT 300,000. It covers a custom design, a connected content editor, search basics and analytics. If your site is much smaller or larger than that, we write a separate scope and price."
+    },
+    {
+      "q": "Can we update the site ourselves?",
+      "a": "Yes, if we include a content editor. Your staff can then change text, photos, services and posts. A new type of page still needs a developer."
+    },
+    {
+      "q": "Who writes the text?",
+      "a": "You supply the facts and we edit them into pages. If nothing is written yet, we work from a call and your existing messages to customers. You approve every page before release."
+    },
+    {
+      "q": "Do we own the domain and hosting?",
+      "a": "Yes. We ask you to register them in your company's name and give us access. If you leave, you remove our access and keep everything."
+    }
+  ],
+  "seo_title": "Website development in Dhaka, Bangladesh | Graphland",
+  "seo_description": "Company websites in Bangla and English, built with Next.js, with an editor for your team. See the package price, what is included and when you do not need one."
+}

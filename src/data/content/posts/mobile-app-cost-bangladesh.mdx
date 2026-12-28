@@ -1,0 +1,230 @@
+---
+slug: mobile-app-cost-bangladesh
+title: "What a mobile app costs in Bangladesh, to build and to keep"
+excerpt: "Our published prices, the fees Apple and Google charge, a two-year budget with every assumption shown, and a way to decide what belongs in the first release."
+category: Planning
+tags:
+  - Mobile apps
+  - Pricing
+  - Budget
+  - Planning
+service_slugs:
+  - mobile-apps
+  - backend-apis
+  - ui-ux-design
+faqs:
+  - q: "How much does Graphland charge for a mobile app?"
+    a: "Our published mobile app package is BDT 250,000 per project. It lists native or cross-platform development for iOS and Android, push notifications and offline support, store submission and 3 months of free support after launch. A new server behind the app and a separate design project have their own packages. The scope and price are agreed in writing before work starts."
+  - q: "How much do Apple and Google charge to publish an app?"
+    a: "Apple's Developer Program costs 99 US dollars a year. Google Play has a one-time registration fee of 25 US dollars. Both may also take a commission when you sell digital goods or subscriptions inside the app."
+  - q: "Is it cheaper to build only for Android first?"
+    a: "It saves Apple's yearly fee and the work of testing and submitting a second app. With a shared codebase, it does not halve the build, because the server, the design and most of the screens are the same. Look at which phones your current customers use before you decide."
+  - q: "What does an app cost each year after launch?"
+    a: "In our worked example, the second year comes to BDT 167,336: Apple's fee, a server with backups, and six hours of maintenance a month. Your figure depends mainly on how many hours of care you buy and how much traffic the server handles."
+  - q: "Can we start with a website and add an app later?"
+    a: "Yes, and it is often the sensible order. If the website is built on a proper API, the app can use the same accounts, products and orders, and part of the later work is already done."
+published_at: "2026-12-28"
+seo_title: "Mobile app cost in Bangladesh: build and running costs"
+seo_description: "What a mobile app costs in Bangladesh: published package prices, Apple and Google fees, a worked two-year budget in BDT, and how to choose the first release."
+---
+
+You run a grocery shop in Mirpur with a steady group of families who order by phone. The orders are written on the back of a calendar, and twice this month a bag went to the wrong flat. Your daughter says the shop should have an app. You would like to know what that costs before the idea goes any further, including what it costs in the years after it is built.
+
+**At Graphland, a mobile app starts from our published package price of BDT 250,000. If it needs its own server and a separate design stage, our packages for the three add up to BDT 530,000. In the example worked out below, keeping that app alive costs BDT 143,470 in the first year after launch and BDT 167,336 in the second.** Those are our prices and our assumptions. We do not know of a reliable public survey of what other companies in Bangladesh charge, so we will not give you a "market average".
+
+Most of this guide is about what moves the figure, because you control a large part of it.
+
+## What our prices include
+
+These are the packages on [our pricing page](/pricing) that usually matter for an app, as they stand in December 2026.
+
+| Package | Price | What it lists |
+| --- | --- | --- |
+| Mobile app development | BDT 250,000 per project | iOS and Android, push notifications, offline support, store submission, 3 months of free support after launch |
+| API and backend development | BDT 200,000 per project | The endpoints the app talks to, the database, login, rate limits, documentation |
+| UI / UX design | BDT 80,000 per project | Research, wireframes, a clickable prototype and a design system in Figma |
+| DevOps and cloud setup | BDT 120,000 per project | Automatic releases, cloud setup, monitoring and alerts |
+| Bug fixing and maintenance | BDT 1,500 per hour | Fixes, profiling and time logs |
+
+A package is a starting point for a project of ordinary size. Before any work begins we write down what the first release includes and what it costs, and you approve it. An app for a chain with nine branches and three kinds of staff is a bigger job than the package describes, and we would say so at that stage.
+
+You may not need every row. If you already have an online store with a good API, the app can use it. If you have an in-house designer, you may skip the design stage. Most new apps do need a server, and people are often surprised by that line, so we will look at it next.
+
+## The part you hold is the smaller part
+
+When you open a shopping app and see your last order, the phone has asked a server for it. The order is not stored in the app. If it were, you would lose it with the phone, and the shop would never have received it.
+
+```layers
+On the phone | Product list, Basket, Order history, Notifications
+On the server | Accounts, Prices, Stock, Orders, Permissions
+For your staff | Order screen, Product editor, Reports
+Outside services | Payments, SMS or WhatsApp, Maps, Courier
+```
+
+Four layers, and the customer sees one. The staff layer is the one that gets forgotten. Somebody has to change a price, mark an item as finished and see that an order has come in. If a quote covers only the customer's screens, ask how the shopkeeper will do these things. "We will update it for you" means paying for a developer each time the price of onions changes.
+
+This is also why "it is a simple app, only five screens" says little about cost. A calculator can have five screens and no server. A food ordering app can have five screens and a kitchen, a rider and a payment behind each one.
+
+## What moves the price
+
+### The number of different people who log in
+
+Count the kinds of user before you count the screens. A shop with customers and one admin has two. Add a delivery rider and you have three, and the rider needs their own screens, their own permissions and a phone that works in a stairwell with no signal.
+
+Each new kind of user brings rules about what they can see and change. This count tells you more about the size of a project than a long list of features. If you want to cut a budget, remove a role from the first release. The shop can phone the rider for the first two months.
+
+### Whether it must work without a connection
+
+Showing a saved list while offline is modest work. Letting people make changes offline is much harder. Two staff may edit the same stock while both are disconnected, and somebody has to decide whose number wins when they return.
+
+Decide which single task has to survive a lost signal. For a rider, it may be marking a parcel as delivered. For a customer, it may be reading an order number at a gate. Pay for that one task and let the rest show a polite message.
+
+### Payments
+
+Cash on delivery needs a total and an order status. Online payment adds a gateway account, a check that the money truly arrived, refunds, and a plan for the customer whose payment went through just as their phone lost its connection. The gateway company also has its own paperwork and charges, which you should ask it for directly. Our guide to [accepting online payments in Bangladesh](/blog/accept-online-payments-bangladesh) covers the routes.
+
+### Live location
+
+A map showing the shop is easy. A map showing a rider moving towards you needs location from the rider's phone in the background, permission from the rider, a server that receives constant updates, and care with the battery. A status such as "Rafiq has left the shop" gives customers much of the same comfort for far less money.
+
+### One codebase or two
+
+An app can be written twice, once in Apple's tools and once in Android's, or once with a shared framework such as [React Native](https://reactnative.dev/) or [Flutter](https://flutter.dev/). For shops, bookings and internal tools, we would normally suggest the shared way: one team, one set of fixes, two stores.
+
+The cost is that some work still has to be done and tested on each system, and an app that leans heavily on the camera, Bluetooth or new phone features may be better written separately.
+
+### Two languages
+
+Bangla and English together affect every button, error message and notification, and also the product names in your database. Ask for it on the first day. The screens need checking twice, because Bangla words can be longer or taller than the English ones they replace.
+
+### How ready your own material is
+
+A list of 400 products with clean names, prices and photos can be loaded in an afternoon. The same list in a notebook, with three spellings of one brand, is weeks of somebody's time. It does not have to be a developer's time. Preparing it yourself is one of the few ways to save money without losing anything.
+
+## Fees that somebody else sets
+
+These go to other companies whoever builds your app. We checked them on 28 December 2026.
+
+| Fee | Amount | Source |
+| --- | --- | --- |
+| Apple Developer Program | 99 US dollars a year | [Apple](https://developer.apple.com/programs/enroll/) |
+| Google Play registration | 25 US dollars, once | [Google](https://support.google.com/googleplay/android-developer/answer/6112435) |
+| Google's push notification service | No charge | [Firebase](https://firebase.google.com/pricing) |
+| Apple's commission on digital sales, small business rate | 15%, for developers who qualify | [Apple](https://developer.apple.com/app-store/small-business-program/) |
+| Google's fee on digital sales | Varies by programme and region, and being revised | [Google](https://support.google.com/googleplay/android-developer/answer/112622) |
+
+The last two rows do not affect a grocery shop. The commissions are for digital things such as a course, a subscription or extra lives in a game. [Apple tells apps that sell physical goods or outside services](https://developer.apple.com/app-store/review/guidelines/) to take payment by other means, and [Google keeps its billing system out of physical goods too](https://support.google.com/googleplay/android-developer/answer/9858738). Rice, haircuts and hotel rooms are paid for in the ordinary way.
+
+If you do sell something digital, put the commission in your price from the start. At 15%, a course sold for BDT 1,000 leaves BDT 850 before tax and other costs.
+
+Two conditions take time instead of money. To register as a company, [Apple](https://developer.apple.com/programs/enroll/) and [Google](https://support.google.com/googleplay/android-developer/answer/13634885) both ask for a D-U-N-S number, which identifies a business. Apple also wants a working company website and an email address on the company's own domain. If you use a personal Google account opened after 13 November 2023 instead, you must first [run a test with at least 12 people for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465). Begin the paperwork when design begins.
+
+**Open both accounts in your own company's name.** If the developer publishes your app under theirs, you will need their help to leave.
+
+## A worked budget for two years
+
+Take the grocery shop from the beginning. It wants an ordering app for Android and iPhone with cash on delivery. It has no website or server. Here are the assumptions, so you can replace any of them.
+
+- **Design, app and server** are bought as three of our packages, at the prices above, with no extra scope.
+- **Year one starts on launch day.** Server costs during the build are left out.
+- **The exchange rate is BDT 125.34 to the dollar**, the rate shown by [Bangladesh Bank](https://www.bb.org.bd/en/index.php/econdata/exchangerate) for 28 December 2026. Your bank's card rate will differ.
+- **The server** is one rented machine with 4 GB of memory at 24 dollars a month. Daily backups add 30%, or 7.20 dollars. Both are [DigitalOcean's listed prices](https://www.digitalocean.com/pricing/droplets). The total is 31.20 dollars a month, or 374.40 dollars a year.
+- **Care** is 6 hours a month at our hourly price, so 6 × 1,500 = BDT 9,000. We assume the 3 months of free support mean that nothing is paid in the first 3 months. A real agreement should say what free support covers.
+- **Left out:** VAT and other taxes, SMS and WhatsApp messages, payment gateway charges, photography, advertising and your own staff's time.
+
+| Item | Sum | Year one | Year two |
+| --- | --- | --- | --- |
+| UI / UX design | Package | BDT 80,000 | 0 |
+| Mobile app | Package | BDT 250,000 | 0 |
+| API and backend | Package | BDT 200,000 | 0 |
+| **Build subtotal** | | **BDT 530,000** | **0** |
+| Apple | 99 × 125.34 | BDT 12,409 | BDT 12,409 |
+| Google | 25 × 125.34 | BDT 3,134 | 0 |
+| Server and backups | 374.40 × 125.34 | BDT 46,927 | BDT 46,927 |
+| Care | 9 months, then 12 months | BDT 81,000 | BDT 108,000 |
+| **Running subtotal** | | **BDT 143,470** | **BDT 167,336** |
+| **Total** | | **BDT 673,470** | **BDT 167,336** |
+
+Amounts are rounded to the nearest taka. Over two years, the app costs BDT 840,806. The build is BDT 530,000 of that, and the remaining BDT 310,806 is the cost of keeping it.
+
+We would also keep a reserve. Ten per cent of the build is BDT 53,000, which brings the two-year figure to BDT 893,806. You will learn things in the first month that nobody could have known, and it is better to have money waiting for them.
+
+Now change an assumption and see what happens. If the shop already had a suitable API, the build would drop by BDT 200,000. If it bought 3 hours of care a month and not 6, two years of care would fall from BDT 189,000 to BDT 94,500. If it launched on Android alone, it would save BDT 24,818 in Apple fees over two years, plus some testing and submission work. The people and the server make up most of this budget. The store fees are small.
+
+### Does it pay for itself?
+
+Divide the cost by what one order earns you. Suppose the shop makes BDT 60 on an average order after paying for the goods and delivery. That figure is invented, so use your own. To cover BDT 840,806 over 24 months, it would need 840,806 ÷ 60, or about 14,014 orders that would not have happened without the app. That is roughly 584 a month, or 19 a day.
+
+The words "would not have happened" carry the calculation. A family that used to phone and now taps is a convenience, and it may save your staff some time, but it is not a new sale. If 19 extra orders a day sounds impossible, a mobile-friendly website or a better phone routine will serve you better this year.
+
+## Why an app costs money when nothing changes
+
+A printed sign stays printed. An app sits on two systems that change under it.
+
+Google sets a minimum Android version that apps must be prepared for, and raises it. Since [31 August 2026](https://developer.android.com/google/play/requirements/target-sdk), new apps and updates have had to target Android 16, and existing apps that fall too far behind stop being offered to new users on newer phones. Apple does something similar: since [28 April 2026](https://developer.apple.com/news/upcoming-requirements/), uploads have had to be built with Xcode 26 or later.
+
+Apple's yearly fee also matters more than its size suggests. [If the membership expires, your apps become unavailable in the App Store](https://developer.apple.com/help/account/access/resolving-access-issues/), though they stay on phones that already have them. Put the renewal date in the calendar of somebody who will still work there next year.
+
+Then there is ordinary care: libraries with security fixes, backups that somebody has tried to restore, a payment company that changes its system, and reviews that need an answer. Six hours a month is our assumption for a small app. A quiet month may need less, and the month of a new Android release may need more.
+
+## Deciding what goes in the first release
+
+The cheapest feature is the one you discover you did not need. The difficulty is choosing while everybody in the room is excited, so use a method that does not depend on mood.
+
+**Step one: write one sentence.** "A regular customer can order their weekly groceries and pay cash at the door." If a feature is not needed for that sentence to be true, it is not in the first release unless it wins its place in step three.
+
+**Step two: walk through one real order.** Follow it from the customer's sofa to the cash in your drawer, and write down every action, including the ones your staff take. This usually removes a few exciting features and adds a few dull ones, such as "the shop marks an item as out of stock".
+
+**Step three: ask four questions about everything left.**
+
+| Question | If yes | If no |
+| --- | --- | --- |
+| Does the order fail without it? | First release | Next question |
+| Does the law or a store rule require it? | First release | Next question |
+| Can a person do it by hand for two months? | Later | Next question |
+| Would we learn something important from it early? | Consider it | Later |
+
+Do not skip the second question. For example, [Apple requires an app that lets people create an account to let them delete it](https://developer.apple.com/app-store/review/guidelines/) from inside the app. Nobody asks for that feature in a planning meeting, and the app can be rejected without it.
+
+Here is where the grocery app might land.
+
+```compare
+First release | Wait for evidence
+Browse, search and reorder the last basket | Personal recommendations
+Cash on delivery | Online payment
+Order status in four steps | Live rider map
+Staff screen for orders and stock | Separate rider app
+Bangla product names and search | Loyalty points
+Delete my account | Refer a friend
+```
+
+The waiting list is a promise to look again with facts. After two months you will know how many people reorder, what they search for and do not find, and where they stop. Those answers should decide the second payment, and they may contradict everything you believed at the first meeting.
+
+```screen
+mobile
+A mobile app order screen, drawn with sample data
+```
+
+If you are not sure that people want the app at all, stop one step earlier. A clickable prototype on a phone, shown to ten regular customers, costs far less than an app. Give each one a task, such as ordering 5 kg of rice, and keep quiet while they try.
+
+## Reading a quote
+
+When quotes arrive, put them side by side and look for these lines.
+
+- Which kinds of user are included, by name.
+- Whether the server and the staff screens are included or priced separately.
+- Who owns the source code, the design files and the store accounts, and from which day.
+- Whether the price includes submitting to both stores and dealing with a rejection.
+- What "support" means: which problems, for how long, and how quickly someone answers.
+- What the same work costs per hour after that.
+- What is left out. A good quote has this section.
+
+If a low quote leaves out the server, add the price of one before you compare. You will have to buy it later in any case.
+
+Ask, too, for the name of an app the company has kept running for more than a year. Launching an app and looking after one are different skills.
+
+## What to do next
+
+Write your one sentence, list the kinds of user, and walk through one order on paper. That page will get you better quotes than a long list of features, from us or from anybody else.
+
+If you would like us to look at it, our [mobile app service](/services/mobile-apps) explains how we work, and you can [send us the page](/contact) as it is, handwriting included. For something larger, with riders, partners and an office behind the customer's app, the [DineBD case study](/work/dinebd) shows how such a system is divided. And if your orders arrive by chat today, moving [from a Facebook page to an online store](/blog/facebook-page-to-online-store) may be the better first step, with the app to follow when the regular customers have earned it.

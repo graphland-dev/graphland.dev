@@ -1,0 +1,18 @@
+// packages/website-development
+{
+  "slug": "website-development",
+  "order": 20,
+  "name": "Website Development",
+  "summary": "A marketing site, dashboard or web app built with Next.js and React, set up for speed and search.",
+  "service_slug": "websites",
+  "price": 300000,
+  "currency": "BDT",
+  "unit": "project",
+  "badge": "Popular",
+  "features": [
+    "Custom responsive UI/UX",
+    "SEO + Core Web Vitals optimization",
+    "CMS integration (Sanity, Strapi, etc.)",
+    "CI/CD + analytics setup"
+  ]
+}

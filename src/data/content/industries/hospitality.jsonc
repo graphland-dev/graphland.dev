@@ -1,0 +1,77 @@
+// industries/hospitality
+{
+  "slug": "hospitality",
+  "order": 10,
+  "title": "Hotels and hospitality",
+  "icon": "hotel",
+  "screen": "marcopolo",
+  "tagline": "Front desk, restaurant, stores, payroll and accounts working from one set of records.",
+  "summary": "Hotels sell rooms, food and services at the same time, and each has its own paper trail. We are building the Marco Polo hotel system so that all of them reach one ledger.",
+  "body": "A guest checks out at seven in the morning. The front desk needs the room charge, last night's dinner, the laundry and the advance already paid. If the restaurant bill is still on a slip in the kitchen, the hotel loses that money or argues with the guest.\n\nWe are building a system for Marco Polo Hotel. Accounting, stores, outlet bills, attendance and payroll work today, and the front desk is planned next. A purchase raises stock and the supplier's balance together. When a document is posted, the ledger entry is made at the same time.\n\nHotels have to decide between a packaged system and a custom one. A package is quicker to start and may already connect to booking sites. It will also have its own idea of how your restaurant, payroll and accounts should work. If rooms are nearly all of your business, look at packages first. Custom work suits a property with several outlets, company accounts on credit and an owner who wants daily figures from the whole building.\n\nStart with the front desk and accounts. Stores and payroll can follow once the folio is trusted.",
+  "problems": [
+    {
+      "title": "Charges that miss the bill",
+      "text": "Food, laundry and transport are recorded in different places and reach the front desk late.",
+      "icon": "receipt"
+    },
+    {
+      "title": "Stock without an owner",
+      "text": "Goods leave the store for the kitchen and nobody can say how much was used.",
+      "icon": "box"
+    },
+    {
+      "title": "Month-end by hand",
+      "text": "Accounts retype bills, salaries and purchases before the owner sees a result.",
+      "icon": "clock"
+    },
+    {
+      "title": "Company dues",
+      "text": "Corporate guests stay on credit, and collecting depends on one person's memory.",
+      "icon": "users"
+    }
+  ],
+  "systems": [
+    {
+      "title": "Hotel management system",
+      "text": "Reservations, folios, outlets, stores and staff in one console with a role for each department.",
+      "service_slug": "internal-tools"
+    },
+    {
+      "title": "Hotel accounting",
+      "text": "A double-entry ledger that room nights, purchases and payroll all post to.",
+      "service_slug": "accounting-pos"
+    },
+    {
+      "title": "Hotel website",
+      "text": "Rooms, photos, location and a direct enquiry or booking form.",
+      "service_slug": "websites"
+    },
+    {
+      "title": "Payments",
+      "text": "Advance payments and settlements by bKash or card, matched to the booking.",
+      "service_slug": "payments-integrations"
+    }
+  ],
+  "work_slugs": [
+    "marco-polo-hms"
+  ],
+  "product_slugs": [
+    "banik"
+  ],
+  "faqs": [
+    {
+      "q": "Can you connect to booking sites?",
+      "a": "It depends on the site and on the channel manager you use. Access is controlled by them. We check what they allow before we include it in a scope."
+    },
+    {
+      "q": "Can we keep our current front desk software?",
+      "a": "Yes, if it can export or share its data. We can build accounts and stores beside it and bring the daily totals across."
+    },
+    {
+      "q": "Do you have software for a small guest house?",
+      "a": "We do not have a ready-made product for guest houses. A simple booking package plus Banik for accounts will cost less than a custom system."
+    }
+  ],
+  "seo_title": "Hotel management software in Bangladesh | Graphland",
+  "seo_description": "Outlets, stores, payroll, accounts and the front desk in one system, from the team building the Marco Polo hotel management system."
+}

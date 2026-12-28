@@ -1,0 +1,434 @@
+---
+slug: dinebd
+order: 30
+title: "DineBD: eleven apps and seven services behind one food order"
+client: DineBD
+kind: client
+summary: "A food delivery and restaurant platform in Bangladesh. We built the customer, partner and rider apps, the web dashboards and the services behind them. This study explains how the parts fit, what each choice costs, and what to settle before you plan a platform like it."
+industry: food-delivery
+icon: bike
+screen: dinebd
+logo: null
+url: "https://www.dinebd.com"
+role: "Product design, mobile apps, web dashboards, backend services, testing and maintenance"
+status: "Live on Google Play and the web"
+facts:
+  - label: Client apps
+    value: "11: eight on the web, three on phones"
+  - label: Core services
+    value: "business, rider, identity"
+  - label: Integration services
+    value: "verification, geo, storage, bKash payout"
+  - label: Between services
+    value: "gRPC"
+  - label: Data and live updates
+    value: "MongoDB, Redis, Socket.IO"
+  - label: Region
+    value: "Dhaka, Bangladesh"
+challenges:
+  - title: Four parties, one meal
+    text: "A customer, a restaurant, a rider and an operations team all act on the same order, from different places, with different things to see and do."
+  - title: Five kinds of order
+    text: "Delivery, takeaway, table booking, homemade food and catering share one account and one app, but each follows its own path from request to finish."
+  - title: Many outside providers
+    text: "Text messages, maps, file storage and bKash belong to other companies. A fault in one of them should stay away from the rest of the platform."
+  - title: Money in both directions
+    text: "Customers pay in, while restaurants and riders have to be paid out. The two flows have different timing, rules and risks."
+layers:
+  - title: Client apps
+    text: "Eleven apps, one for each audience or task, all calling the same services over HTTPS."
+    bullets:
+      - "Customer, partner and rider apps built with Flutter"
+      - "Customer website and business, partner, rider and super admin dashboards"
+      - "Small web apps for joining, invoices and sign-in"
+  - title: Core services
+    text: "Three NestJS services hold the main rules and call each other over gRPC."
+    bullets:
+      - "business: orders, payments, content and refunds"
+      - "rider: dispatch, payouts and invoices"
+      - "identity: sign-in, tokens and roles"
+  - title: Integration services
+    text: "Each outside dependency sits behind a small service of its own."
+    bullets:
+      - "verification sends and checks one-time codes"
+      - "geo handles distance and geocoding"
+      - "storage is the gateway to files"
+      - "bkash-payout sends disbursements through bKash"
+  - title: Data and live updates
+    text: "One primary database, one fast store, and one channel for events that people are waiting to see."
+    bullets:
+      - "MongoDB as the primary database"
+      - "Redis for speed and caching"
+      - "Socket.IO for live tracking"
+results:
+  - value: "11"
+    label: "client apps on one set of services"
+  - value: "7"
+    label: "backend services: three core, four for integrations"
+  - value: "5"
+    label: "ways to order in one customer app"
+  - value: "3"
+    label: "apps live on Google Play"
+tools: [typescript, flutter, dart, nextjs, react, tailwind-css, nodejs, nestjs, grpc, socketio, mongodb, redis, bkash]
+service_slugs: [mobile-apps, backend-apis, payments-integrations, web-apps, ui-ux-design]
+product_slug: null
+published_at: "2026-12-28"
+seo_title: "DineBD case study: building a food delivery platform"
+seo_description: "How DineBD's eleven apps and seven services fit together, and what to know about dispatch, live tracking, payouts and releases before you build a delivery platform."
+---
+
+Order a plate of kacchi for dinner and you expect one thing: hot food at the right door. Behind that plate, a restaurant has to accept the order, a kitchen has to cook it, a rider has to find two addresses, and someone in an office has to sort it out when any of this goes wrong. They are all looking at the same order on different screens.
+
+[DineBD](https://www.dinebd.com) is a food platform in Bangladesh. One app offers delivery, takeaway, table booking, homemade food and catering. Graphland designed and built its customer, partner and rider apps, the web dashboards, and the backend that joins them.
+
+**The short version: DineBD runs eleven client apps on seven backend services. Orders, riders and identity each have a service of their own, and every outside provider sits behind a small service that can fail without taking the others with it.** Each group gets a tool made for its work, and the whole costs more to run than a single application would.
+
+> [!NOTE]
+> This study mixes two kinds of statement. Where we describe DineBD, we use our own project record and DineBD's public pages. Where we write "in a system like this", we are explaining general engineering practice and the reasons for it. Those parts do not describe how DineBD works inside.
+
+## Four people meet around one meal
+
+The customer wants to choose, pay and know when to go to the door.
+
+The restaurant has a tablet or a phone near a hot kitchen. Staff need to see new orders at once, accept them, change a menu item that has run out, and check at the end of the week what they earned.
+
+The rider is outdoors, often on a motorbike or a bicycle, with one hand free at most. They need the next stop, a clear button and a record of their earnings.
+
+The operations team sits at a desk. They approve new restaurants and riders, answer complaints and look across everything the other three can only see in part.
+
+You could put all four into one app with four modes. For a small trial that can be a sensible saving. The trouble arrives with growth. A rider would download restaurant menus they never edit. A change to the kitchen screen would mean a new release for every customer. The phone would ask customers for permissions that only a rider needs.
+
+DineBD gives each audience its own app instead.
+
+| Who | On the phone | On the web | Main job |
+| --- | --- | --- | --- |
+| Customer | Customer app | Customer website | Browse, order, book, track |
+| Restaurant, home chef or caterer | Partner app | Business and partner dashboards | Accept orders, edit the menu, read invoices |
+| Rider | Rider app | Rider dashboard | Go online, accept a delivery, see earnings |
+| Operations | None | Super admin | Oversee the whole platform |
+
+Three smaller web apps complete the eleven: a form for joining, a place for invoices, and a shared sign-in.
+
+![Two screens from the DineBD customer app: a restaurant's takeaway menu, and a cart with four dishes, prices in taka and a voucher box.](/deck/assets/dn-play3.webp)
+
+*Takeaway in the customer app, from DineBD's Google Play listing. The customer sees dishes, prices and distance, and nothing about riders or commission.*
+
+## The life of an order
+
+In software an order behaves like a parcel, passed from one pair of hands to the next. At every moment one party is responsible for the next move.
+
+The tracking screen in DineBD's store listing shows eight states to the customer: pending, accepted, preparing food, searching for a rider, rider on the way, rider has collected the order, rider arrived, and delivery confirmed. Here is the same path, shortened to six steps.
+
+```flow
+Order pending | The customer has ordered and the restaurant has yet to answer
+Accepted | The restaurant takes the order and starts cooking
+Searching for a rider | The platform looks for someone to carry it
+Rider on the way | A rider has accepted and heads to the restaurant
+Collected | The food leaves the kitchen with the rider
+Delivery confirmed | The customer has the meal
+```
+
+Each name answers a question a hungry person would otherwise ask by phone. "Preparing food" means the kitchen knows. "Searching for a rider" explains the wait.
+
+### What happens when someone does nothing
+
+The harder half of the design is silence. A restaurant that never answers leaves a customer holding a phone, perhaps with money already paid.
+
+DineBD's [public FAQ](https://www.dinebd.com/faq) sets out rules for this. An order cancels itself if the vendor does not respond within the time limit, and a refund applies. A pending order can still be edited or cancelled by the customer. If the rider cannot complete the delivery, they wait 10 to 15 minutes, and a refund may not apply. These are business policies, and DineBD can change them. For an engineer they are also the specification, because each sentence becomes a timer, a state and a message to somebody.
+
+In a system like this we would write the allowed moves down as a table before building any screen. A pending order may become accepted or cancelled. A collected order may never go back to pending. The server checks every request against that table. Without it, two people pressing buttons at the same moment can put an order into a state that makes no sense, such as cancelled and on its way.
+
+### Five services share the front door
+
+A table booking needs no rider. Takeaway ends at the restaurant counter. Catering works days ahead, and DineBD's FAQ asks for a cancellation 72 hours before the event if the customer wants a refund.
+
+So "order" is a family of related things. They share a customer, a vendor, a price and a payment, and they differ in how they finish. One long list of states for all five makes every screen harder to read, and five separate systems repeat the payment work five times. We would look for the middle: a shared core with a separate path for each kind.
+
+## Why the backend was split into services
+
+DineBD's backend is written with [NestJS](https://docs.nestjs.com/microservices/grpc) on Node.js. Three core services carry the rules of the business, and four smaller ones face the outside world.
+
+```layers
+Phone apps | Customer, Partner, Rider
+Web apps | Customer website, Business, Partner, Rider, Super admin, Join form, Invoices, Sign-in
+Core services | business, rider, identity
+Integration services | verification, geo, storage, bkash-payout
+Data and live updates | MongoDB, Redis, Socket.IO
+```
+
+The lines between the core services follow the lines between the people.
+
+The business service holds orders, payments, content and refunds.
+
+The rider service holds dispatch, rider payouts and invoices.
+
+The identity service holds sign-in, tokens and roles. The other two check against it, so the question "who is this, and what may they do?" has one home.
+
+A good test for a line like this is to ask what changes together. A new kind of voucher touches orders and payments, which sit together. A new way to offer jobs to riders touches dispatch. If most changes stay inside one service, the line is in a useful place. If every small feature needs three services released together, the line is wrong.
+
+Load is another reason. Ordering rises sharply at lunch and dinner. Settling a rider's week does not. With separate services, the busy one can be given more machines while the quiet one stays as it is.
+
+### What the split costs
+
+The split has a bill, and it arrives every month. The [microservices pattern](https://microservices.io/patterns/microservices.html) page lists the drawbacks openly: some operations become harder to understand and troubleshoot, and some need transactions that are only consistent after a delay.
+
+Take one completed delivery. The order must close, the rider must earn a fee and the restaurant must be owed its share. In a single application with a single database, all of that can be saved in one step. Across services, one part can succeed while another is unreachable, and the design has to notice and catch up.
+
+```compare
+One application | Several services
+One place to read the code and the logs | A request has to be followed across services
+One database step can save the whole change | Changes across services settle after a short delay
+Everything grows together | The busy part can grow alone
+A bad release can stop everything | A bad release is more likely to stay in one area
+A small team can run it | Hosting, monitoring and releases need steady attention
+```
+
+One known answer to the partial save is the [transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html). A service saves its change together with a note saying "tell the others". A separate worker sends the note, and sends it again if needed. The receiver must then accept the same note twice without acting twice. We will meet that idea again when we reach payouts.
+
+**Our advice to most new businesses is to begin with one well-organised application and split it when a real reason appears.** DineBD's scope holds several such reasons: three groups of outside users, a separate operations side, five kinds of order, and providers for messages, maps, files and payouts. If your plan has one group of users and one kind of order, you would be paying for complexity you will not use.
+
+## gRPC inside, HTTPS and sockets outside
+
+DineBD uses three ways of talking: HTTPS from the apps to the services, gRPC from one service to another, and Socket.IO events to a screen where somebody is waiting.
+
+### Between services
+
+Inside the backend, the services call each other with gRPC. With [gRPC](https://grpc.io/docs/what-is-grpc/introduction/) you write down each call and its fields in a small contract file, and tools generate the client and server code from it. If the rider service expects a field that the business service has never heard of, the mistake tends to show while the code is being built.
+
+The contract needs discipline of its own. The [Protocol Buffers guide](https://protobuf.dev/programming-guides/proto3/) says that a field's number cannot be changed once the message is in use, and that numbers should never be reused. Old and new versions of a service run side by side during a release, so in a system like this you add fields and leave the old ones alone until nothing reads them.
+
+There is one setting we would check on every call. By default [gRPC does not set a deadline](https://grpc.io/docs/guides/deadlines/), which means a client can end up waiting for an answer effectively forever. The documentation advises always setting a realistic one. In a chain of services, a missing deadline lets one slow part hold up all the others.
+
+### Between apps and services
+
+The apps use HTTPS. Browsers cannot speak plain gRPC, because they do not give web code enough control over the connection. The gRPC project offers a variant called [gRPC-Web](https://grpc.io/blog/state-of-grpc-web/), which needs a proxy to translate. For a public API that serves phones and browsers alike, ordinary HTTPS is easier to inspect, to test and to hand to another developer.
+
+### Between a service and a waiting person
+
+HTTPS waits to be asked. A customer who is watching a map wants to be told. DineBD uses Socket.IO for live tracking, so order and delivery events travel out to the apps as they happen.
+
+## Finding a rider, and finding the door
+
+Dispatch belongs to DineBD's rider service, and a separate geo service handles distance and geocoding. DineBD's FAQ says that riders are assigned automatically and that a customer cannot ask for a particular one. In the rider app, a new job appears with the fee, the distance to the pickup point and the drop-off, and the rider can accept or reject it.
+
+![Four screens from the DineBD rider app: going online, a new delivery with its fee and distance, a route from pickup to drop-off, and a weekly earnings chart.](/deck/assets/dn-app35.webp)
+
+*The rider app, from DineBD's Google Play listing, with sample data. The fee and distances are shown before the rider accepts.*
+
+### Nearest on the map is a first guess
+
+In a system like this, the first question is "which riders are close to the restaurant?", and databases answer it well. MongoDB has [geospatial indexes and queries](https://www.mongodb.com/docs/manual/geospatial-queries/) made for points on the earth's surface, and its [`$geoNear` stage](https://www.mongodb.com/docs/manual/reference/operator/aggregation/geoNear/) returns records in order from nearest to farthest. Redis can also [store coordinates and search within a radius](https://redis.io/docs/latest/develop/data-types/geospatial/), which suits positions that change every few seconds and need no history.
+
+The nearest rider in a straight line may still be a poor choice. They may be across a railway line, on the wrong side of a divided road, already carrying food, or low on battery. So a dispatcher usually works in two passes. The first is a cheap search for a handful of people nearby. The second scores that handful using travel time, current jobs and how long the food still needs.
+
+```flow
+Search nearby | Take a short list of online riders around the restaurant
+Remove | Drop anyone who is busy or whose position is old
+Score | Compare travel time with the time the food needs
+Offer | Send the job to one rider with a time limit
+Move on | If they decline or stay silent, offer it to the next
+```
+
+This is a general approach. DineBD's own scoring rules are outside this study.
+
+Timing is a decision for the business. Send the rider too early and they stand in a hot kitchen without earning. Send them too late and the food sits.
+
+### The address is a conversation
+
+A geocoder turns a written address into a point on a map. Google's [geocoding documentation](https://developers.google.com/maps/documentation/geocoding/guides-v3/requests-geocoding) shows that every result carries a location type, from a precise rooftop to an approximation placed between two known points. A program that ignores this field will treat a guess as a fact.
+
+Anyone who has guided a visitor by phone in Dhaka knows the gap between a point and a door. The directions run through a mosque, a pharmacy, the second lane, a green gate, then the fourth floor.
+
+DineBD's FAQ tells customers that a delivery which fails because of a wrong address may not be refunded, so it pays to get this right while they are still in the app.
+
+For a delivery product in this city we suggest:
+
+- Let the customer move the pin, and treat the pin as more reliable than the text.
+- Give a separate box for directions, with an example such as "opposite the pharmacy, green gate".
+- Save the pin after a successful delivery, so the second order is easier than the first.
+- Put a call button on the rider's screen.
+
+## Live status on a weak connection
+
+Demonstrations of live tracking happen on office Wi-Fi. Real tracking happens in a lift, a basement kitchen and on a crowded road where the signal comes and goes.
+
+Socket.IO helps with the first problem, which is getting connected at all. It can use a WebSocket and it can also fall back to [ordinary HTTP requests](https://socket.io/docs/v4/how-it-works/) where a WebSocket is blocked. Its [rooms](https://socket.io/docs/v4/rooms/) let a server send an event to a chosen set of connections. In a system like this, one room per order is a natural fit: the customer, the restaurant and the rider hear about that order, and nobody else does.
+
+It does not promise that every message arrives. The [Socket.IO documentation](https://socket.io/docs/v4/delivery-guarantees/) is direct about this. By default an event is delivered at most once, and a client that was disconnected will not receive what it missed. There is a [recovery feature](https://socket.io/docs/v4/connection-state-recovery) for short breaks, and its own page warns that recovery will not always succeed.
+
+This leads to a rule we would apply to any order screen. **The database holds the truth, and the socket only says that something changed.** When the app opens, or comes back from a lost signal, it asks the server for the current order over HTTPS and draws the screen from the answer. Live events then keep it fresh. A missed event costs a few seconds of delay.
+
+Some smaller habits help too:
+
+- Send an event number or a time with every update, so an old one that arrives late can be ignored.
+- Show when the position was last updated. A dot that has not moved for four minutes worries people less if the screen explains it.
+- Let the rider's button work offline. Save the tap on the phone, show it as waiting, and send it when the signal returns.
+
+### When the app is closed
+
+A customer will put the phone in a pocket. The Socket.IO documentation says the library is [not meant to run in a background service on phones](https://socket.io/docs/v4/), since it holds a connection open and can drain the battery. It recommends a messaging platform such as Firebase Cloud Messaging for that. So a delivery app needs sockets while the screen is open, and push notifications when it is closed.
+
+The rider app has to know where the rider is while the phone is in a pocket or on a handlebar. Android's documentation says background location can [significantly affect battery life](https://developer.android.com/develop/sensors-and-location/location/battery), and [Google Play restricts it](https://developer.android.com/develop/sensors-and-location/location/background) to apps that need it for their core purpose. A rider app has a fair claim, but it should follow the rider only while they are online, and say so clearly. It is also an argument for a separate app: customers never have to be asked.
+
+## Checking the people on both sides
+
+A delivery platform sends strangers to people's homes and asks families to eat food from kitchens they have never seen. Checking who joins is part of the product.
+
+DineBD publishes what it asks for. [Restaurants](https://www.dinebd.com/partner-with-us) supply a trade licence, a copy of a national ID, bank information and a food safety certificate. [Riders](https://www.dinebd.com/rider) need a valid national ID, a smartphone, a bicycle, motorbike or scooter, and basic knowledge of local maps. Both apply, upload documents and wait for a person to review them. DineBD's FAQ adds hygiene checks and quality reviews for restaurants.
+
+The technical parts are spread across the platform. A web form takes the application. The storage service is the gateway to files. The verification service sends one-time codes by text message and checks them. The identity service holds the role an account has been given.
+
+A one-time code proves very little on its own: somebody has that phone number in their hand today. It says nothing about whether a kitchen is clean or a licence is genuine. In a system like this we keep those facts apart, as "phone confirmed", "documents received" and "approved by a person". One tick marked "verified" hides which of them actually happened.
+
+Documents also get old, so store the expiry date of a licence and ask for the new one before it passes. Identity papers are a burden to hold: collect only what you will use, limit who can open it, and decide when it will be deleted.
+
+## Paying partners and riders out
+
+Taking a payment gets most of the attention because the customer sees it. The payout matters just as much. A rider who has worked all week will look at one number, and it has to be right.
+
+DineBD's FAQ lists cards, mobile wallets and partial cash on delivery for customers. On the other side, its partner page describes weekly settlements. The partner app shows weekly invoices, and the rider app shows daily and weekly earnings. In the backend, invoices and payouts belong to the rider service, and a separate service, bkash-payout, handles disbursement through bKash.
+
+bKash itself treats these as different products. Its [developer documentation](https://developer.bka.sh/docs/product-overview) describes disbursement as the reverse of collecting payments: sending money out to a customer, a business or an agent. It names vendor payouts among the common uses.
+
+### Why payouts get a service of their own
+
+```compare
+Money coming in | Money going out
+Started by the customer, one order at a time | Started by the platform, often many at once
+A failure is seen at once by the person paying | A failure may stay hidden until someone complains
+Taking a payment twice can be refunded | Sending money twice means asking for it back
+Must be open whenever the kitchen is open | Can wait an hour if something looks wrong
+```
+
+These differences justify a wall between them. A small payout service has few reasons to change, so it is released rarely. It can be paused by itself while customers go on ordering. The same thought is behind all four of DineBD's integration services: if a provider is slow or down, the fault stays there.
+
+The price is one more program to host and watch, and one more place where a payment can be waiting. A platform that pays five restaurants by hand every Sunday does not need this yet.
+
+### The payout that might have worked
+
+Your server asks the provider to send BDT 4,300 to a rider. The connection drops before the answer comes back, and nobody knows whether the money went.
+
+If you try again and the first request had worked, the rider is paid twice. If you give up and it had failed, the rider is not paid at all.
+
+The remedy is idempotency: making a repeated request have the same effect as a single one. [Stripe's API reference](https://docs.stripe.com/api/idempotent_requests) explains the idea well. The caller attaches a unique key to the request, and a retry with the same key does not perform the operation a second time. Stripe is a different provider, and you should check what your own provider supports. You can still apply the principle on your side of the line.
+
+In a system like this, a payout should follow an order such as the one below.
+
+```flow
+Fix the amount | Close the period and store one payout record per person
+Give it a key | One permanent reference, created before anything is sent
+Mark as sending | Save this first, then call the provider
+Read the answer | Paid, failed or unknown, and unknown is a real state
+Ask before retrying | For unknown, look up the transaction first
+Match the books | Compare your records with the provider's statement
+```
+
+The key has to come from the thing being paid, for example this rider and this week. A key made from the current time is new on every attempt and protects nobody.
+
+A short example shows the shape. It is written for this article and is not DineBD's code.
+
+```ts
+const reference = `payout:${riderId}:${periodId}`;
+
+// A unique index on `reference` lets only one record exist.
+const payout = await payouts.findOrCreate({ reference, amount });
+
+if (payout.state === "paid") return payout;
+if (payout.state !== "new") return lookUpWithProvider(payout);
+
+// Only one worker can win this change of state.
+const claimed = await payouts.move(reference, "new", "sending");
+if (!claimed) return;
+
+await sendToProvider(payout);
+```
+
+The database refuses a second record for the same week, and only one worker can move the record from "new" to "sending". Anything uncertain is looked up, and a person can step in when the answer is unclear.
+
+The same care applies to what the numbers mean. Keep every line that led to the total: fees, bonuses, commission, refunds, cash already collected. When a restaurant asks why this week is lower than last week, the invoice should answer. We go deeper into this in [double-entry ledgers in software](/blog/double-entry-ledger-in-software).
+
+## Three phone apps with one toolkit
+
+The customer, partner and rider apps are built with [Flutter](https://docs.flutter.dev/resources/faq), which produces apps for Android and iOS from a single codebase. For three audiences on two systems, that means three apps to write and maintain where separate native work would mean six.
+
+Three apps is still the right count. Each has its own rhythm and its own idea of a good screen.
+
+- The customer app should invite browsing, with photographs, filters and vouchers.
+- The partner app should be calm and dense, with new orders at the top.
+- The rider app should have large buttons, few words and strong contrast for sunlight.
+
+In a system like this, some code should be shared and some should not. Sign-in, API calls, money formatting and error messages behave the same everywhere, so they can live in common packages. Screens should mostly stay separate. A card shared by three apps soon collects switches for each of them, until nobody dares to change it.
+
+Flutter has its costs. New features in Android or iOS may take time to reach it, and work close to the phone, such as background location, can still need native code. An app that depends mainly on such features may be better served by native development.
+
+The web side uses Next.js and React, with Tailwind CSS for styling. Dashboards belong there. An operations person with forty orders on a wide monitor should not be limited to what fits on a phone.
+
+## Releasing eleven apps
+
+DineBD's apps are released separately, so an update to one does not touch the others. They still have to agree with the services they share.
+
+On the web, the next page load brings the new version. Phones are different. A store has to accept the update, and then each person has to install it. Some wait for weeks. So on any given evening, a new server is talking to several ages of app.
+
+In a system like this, we hold to a few rules:
+
+1. The server changes first and stays compatible. Add the new field, release the server, then release the app that uses it. Remove the old field much later.
+2. Every app sends its version. Then you know when an old one has really gone, and you can ask people to update when you must.
+3. Updates go out slowly. Google Play's [staged rollouts](https://support.google.com/googleplay/android-developer/answer/6346149) send an update to a percentage of users, which you raise when it looks healthy.
+4. Rules live on the server. Fees, time limits and opening hours should change without a new app.
+5. Names are chosen with care. Google says that [package names are unique and permanent](https://support.google.com/googleplay/android-developer/answer/9859152), so the name you type on the first day stays with you.
+
+All three phone apps are live, and still being updated. This is what Google Play showed when we checked on 28 December 2026.
+
+| App | Installs shown | Last updated |
+| --- | --- | --- |
+| [Dinebd](https://play.google.com/store/apps/details?id=com.dinebd.customerapp) (customer) | 5,000+ | 15 December 2026 |
+| [Dinebd Partner](https://play.google.com/store/apps/details?id=com.dinebd.partnerapp) | 500+ | 16 December 2026 |
+| [Dinebd Rider](https://play.google.com/store/apps/details?id=com.dinebd.rider) | 100+ | 30 November 2026 |
+
+Google shows installs as rounded steps, and an install is not the same as an active user. We quote the numbers so you can judge the size of the platform for yourself.
+
+## What we gave up
+
+If you are weighing a similar design, these are the trades to look at.
+
+We chose separate apps over one app. People get a tool that fits, and permissions stay narrow. In return there are more store listings, more screens to design and more versions to support.
+
+We chose services over a single application. Faults and load can be contained. In return the platform needs more hosting and more monitoring, and a problem may have to be traced through several logs.
+
+We chose gRPC over HTTPS inside the backend. Contracts are strict and code is generated. In return, a developer cannot simply open an internal call in a browser, and the team keeps two styles of interface.
+
+We chose MongoDB as the primary database. Menus are a good example of what suits documents: one dish has sizes, another has spice levels, a third has neither. In return, rules that a relational database would enforce by itself need more care in the code. For ledgers and stock in other projects we often choose PostgreSQL for exactly that reason.
+
+## If you are planning a delivery platform
+
+This is the order we would work in.
+
+### Start with one area and one kind of order
+
+Delivery in two neighbourhoods will teach you more than five services across a country.
+
+### Write the unhappy paths first
+
+Take a sheet of paper and answer: what if the restaurant does not reply, the rider's phone dies, the customer is not at home, the food is wrong, the bridge is closed? Decide who pays in each case.
+
+### Do the first dispatches by hand
+
+A person with a phone and a list of riders can run a small area. You will learn which rules matter, and then you can automate the ones you trust.
+
+### Settle payouts early
+
+Agree the day, the method, the commission and what an invoice shows. Ask your payment provider about disbursement at the beginning. Fees and rules change, so read the provider's current terms.
+
+### Give operations a proper screen from the first release
+
+Every problem lands there, and without it your staff will ask a developer to change the database.
+
+### Budget for the second year
+
+Phones, stores and payment providers all change. Set money aside for updates, hosting, text messages and map requests, and ask for each of these as a separate line. Our guide to [app costs in Bangladesh](/blog/mobile-app-cost-bangladesh) explains what drives the price.
+
+### A sensible first release
+
+For many founders, the first release is a customer website or app, a simple partner screen and an admin panel, all on one backend. A rider app follows when you have enough riders that phone calls no longer work. Eleven apps would be a hard place to begin.
+
+If you are working on something like this, look at how we approach [mobile apps](/services/mobile-apps) and [payments and integrations](/services/payments-integrations), or [tell us about your plan](/contact). Bring the sheet of unhappy paths with you.

@@ -1,0 +1,18 @@
+// packages/code-review
+{
+  "slug": "code-review",
+  "order": 80,
+  "name": "Code Review & Consulting",
+  "summary": "A senior engineer reads your code, points out the risks and writes a plan for improving it.",
+  "service_slug": "support",
+  "price": 3000,
+  "currency": "BDT",
+  "unit": "hour",
+  "badge": null,
+  "features": [
+    "Architecture & security review",
+    "Refactor & modernization plan",
+    "1:1 video walkthrough",
+    "Written report with priorities"
+  ]
+}

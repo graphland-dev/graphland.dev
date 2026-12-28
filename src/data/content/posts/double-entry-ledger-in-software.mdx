@@ -1,0 +1,393 @@
+---
+slug: double-entry-ledger-in-software
+title: "Double-entry ledgers in software: why you need one and how to build it in PostgreSQL"
+excerpt: If your system takes payments, holds balances or pays people, a balance column will let you down. Here is a small double-entry ledger in PostgreSQL, with the constraints, the posting code and the tests.
+category: Engineering
+tags:
+  - PostgreSQL
+  - Accounting
+  - TypeScript
+  - Data modelling
+featured: true
+service_slugs:
+  - accounting-pos
+  - backend-apis
+product_slugs:
+  - banik
+seo_title: "Double-entry ledger in PostgreSQL: a practical guide"
+seo_description: Build a double-entry ledger in PostgreSQL. Vouchers and lines, draft then post, reversals, idempotent posting, constraints, and the trial balance as a test.
+published_at: "2026-12-28"
+faqs:
+  - q: Do I need a double-entry ledger if I already use accounting software?
+    a: If your own system only records sales and an accountant enters daily totals elsewhere, you may not. Once your system holds balances, such as customer dues, wallet money or supplier credit, keep a ledger inside it and send summaries to the accounting package.
+  - q: Should I store money as an integer or as numeric in PostgreSQL?
+    a: Both are exact. Use bigint counts of the smallest unit when you work in one currency or a few with known decimals. Use numeric with a fixed scale when you need fractions of a paisa, such as unit costs, or when people query the tables by hand. Never use float or real.
+  - q: Can I calculate balances from the lines every time?
+    a: Yes, and you should start that way. With an index on the account column, summing lines is quick for most businesses. If a report becomes slow, store month-end balances in a separate table that can be rebuilt from the lines.
+  - q: How do I correct a posted entry?
+    a: Post a second voucher with the debits and credits swapped, linked to the first one, and then post the correct entry. The mistake and its correction both stay visible.
+  - q: Does a ledger need event sourcing or a special database?
+    a: No. Three ordinary tables, a few constraints and two triggers are enough to begin. PostgreSQL transactions already make a group of lines succeed or fail together.
+---
+
+A customer of your shop owes BDT 4,300. The number sits in a `balance` column on the customers table. The customer says it should be 3,800. You open the database, and the column says 4,300. It cannot tell you why.
+
+That column is where most business systems begin. A sale adds to it, a payment subtracts from it, and each feature has its own line of code that does the arithmetic. One day a payment request is sent twice, or a refund updates the customer and forgets the cash drawer. The number is now wrong, and nothing in the system can show when it went wrong.
+
+**Any system that handles money should record each movement as a balanced entry in a double-entry ledger, and work out balances from those entries.** Every entry says where the money came from and where it went. The two sides must be equal, or the database refuses it. You can build this with three tables and two triggers in PostgreSQL, and this post shows how.
+
+All the SQL and TypeScript below was run on PostgreSQL 18 with Bun before we published it. The company and amounts are samples.
+
+## What double entry gives a programmer
+
+Forget the word "accounting" for a moment. Double entry is a rule about data: money never appears or disappears, it moves between named places. Those places are called accounts. Cash is an account. So are "money customers owe us", "VAT we must hand over" and "sales".
+
+Each entry has at least two lines. One or more lines are debits and the others are credits. For each entry, total debits equal total credits.
+
+Say a shop sells goods for BDT 1,000 plus BDT 150 of VAT, paid in cash. The entry looks like this.
+
+| Account | Type | Debit | Credit |
+| --- | --- | --- | --- |
+| Cash | Asset | 1,150 | |
+| Sales | Income | | 1,000 |
+| VAT payable | Liability | | 150 |
+| **Total** | | **1,150** | **1,150** |
+
+Debit and credit do not mean good and bad. They are the left and right columns. Asset and expense accounts normally grow on the debit side. Liability, equity and income accounts normally grow on the credit side. That one rule covers most of what a developer needs to read an entry.
+
+Compare this with the balance column.
+
+```compare
+A balance column | A double-entry ledger
+Shows the latest number | Shows every movement behind the number
+A half-finished update looks normal | An entry with one side missing is refused
+A repeated request changes the total twice | A repeated request finds the first entry
+A fix overwrites the past | A fix is a new entry, linked to the old one
+Each feature does its own arithmetic | Each feature posts through one path
+```
+
+There is a cost. You write more rows, developers have to learn which account to use, and someone must own the list of accounts. For a to-do app with a monthly fee handled by a payment provider, that is too much. For a shop, a hotel, a marketplace, a wallet or a payroll system, the cost is small beside a month spent hunting for a missing 500 taka.
+
+## The three tables
+
+A **voucher** is one business event: a sale, a salary payment, a supplier bill. A **line** is one debit or credit inside it. An **account** is a place money can be.
+
+```sql
+create table accounts (
+  id   bigint generated always as identity primary key,
+  code text not null unique,
+  name text not null,
+  type text not null
+       check (type in ('asset', 'liability', 'equity', 'income', 'expense'))
+);
+
+create table vouchers (
+  id          bigint generated always as identity primary key,
+  entry_date  date not null,
+  memo        text not null,
+  status      text not null default 'draft' check (status in ('draft', 'posted')),
+  source_key  text unique,
+  reverses_id bigint unique references vouchers (id),
+  posted_at   timestamptz
+);
+
+create table voucher_lines (
+  id         bigint generated always as identity primary key,
+  voucher_id bigint not null references vouchers (id),
+  account_id bigint not null references accounts (id),
+  debit      bigint not null default 0 check (debit >= 0),
+  credit     bigint not null default 0 check (credit >= 0),
+  check ((debit > 0) <> (credit > 0))
+);
+
+create index on voucher_lines (voucher_id);
+create index on voucher_lines (account_id);
+```
+
+A few details in this schema do most of the work.
+
+- `check ((debit > 0) <> (credit > 0))` means a line has exactly one side. A line of zero, or a line with both sides filled, is refused.
+- Amounts are never negative. If money goes the other way, it goes in the other column. This keeps reports easy to read.
+- `source_key` is unique. It is how we stop the same sale from being posted twice.
+- `reverses_id` is unique too, so a voucher can be reversed only once.
+
+Some teams use a single signed `amount` column, with debits positive and credits negative. That works, and the balance check becomes "the sum is zero". We prefer two columns because accountants read them without a translation. Pick one form and keep it.
+
+### Integer minor units or numeric
+
+Floating-point types are out. The PostgreSQL manual calls them [inexact](https://www.postgresql.org/docs/current/datatype-numeric.html) and says to use `numeric` where exact storage is needed, with money as its example. In JavaScript, `0.1 + 0.2` is not equal to `0.3`, for the same reason.
+
+That leaves two good choices.
+
+| | `bigint` in minor units | `numeric(14, 2)` |
+| --- | --- | --- |
+| BDT 1,150.50 is stored as | `115050` | `1150.50` |
+| Exact | Yes | Yes |
+| Speed of arithmetic | Fast | The manual calls it very slow beside integers |
+| Fractions of a paisa | No, you must round first | Yes, if you give it a larger scale |
+| Main risk | Someone forgets to divide by 100 | A driver or a developer turns it into a float |
+| Good for | Payments, wallets, sales totals | Unit costs, exchange rates, hand-written reports |
+
+This post uses `bigint` and counts paisa. Payment companies do the same. Stripe, for example, asks for amounts in the [currency's minor unit](https://docs.stripe.com/currencies), and its list is a useful warning: some currencies have no decimals at all, so "multiply by 100" is a fact about taka and dollars, and wrong for yen. If you handle several currencies, store the currency with each amount and never add two currencies together.
+
+PostgreSQL also has a type called `money`. We avoid it, because its number of decimals [depends on a database locale setting](https://www.postgresql.org/docs/current/datatype-money.html).
+
+Whichever you choose, round in one place, on purpose. In TypeScript, use `BigInt` and parse the text the user typed, so the amount never passes through a float. When you divide an amount, share out what is left over.
+
+```ts
+export function toPaisa(input: string): bigint {
+  const match = /^(\d+)(?:\.(\d{1,2}))?$/.exec(input.trim());
+  if (!match) throw new Error(`Not an amount: ${input}`);
+  return BigInt(match[1]!) * 100n + BigInt((match[2] ?? "").padEnd(2, "0"));
+}
+
+export function split(total: bigint, parts: number): bigint[] {
+  const n = BigInt(parts);
+  const extra = Number(total % n);
+  return Array.from({ length: parts }, (_, i) => total / n + (i < extra ? 1n : 0n));
+}
+```
+
+`split(100000n, 3)` returns 33334, 33333 and 33333. The three parts add up to the original thousand taka. If you had rounded each third on its own, one paisa would have vanished, and the ledger would have refused the entry.
+
+## Draft first, then post
+
+People make mistakes while typing. They pick the wrong supplier or type a zero too many. So a voucher has two states. A **draft** can be edited or thrown away, and it changes no balance. A **posted** voucher counts, and it is fixed.
+
+```flow
+Draft | Staff enter the voucher and correct it freely
+Check | The database compares total debits with total credits
+Posted | The voucher counts in every balance and can no longer change
+Reversed | If it was wrong, a linked voucher cancels it
+```
+
+The balance rule covers several rows, so an ordinary `check` constraint cannot express it. The moment of posting is the natural place to enforce it. The trigger below does that, and it also locks posted vouchers.
+
+```sql
+create function guard_voucher() returns trigger language plpgsql as $$
+declare
+  n int; d numeric; c numeric;
+begin
+  if tg_op = 'INSERT' then
+    if new.status <> 'draft' then
+      raise exception 'a voucher starts as a draft';
+    end if;
+    return new;
+  end if;
+
+  if old.status = 'posted' then
+    raise exception 'voucher % is posted, reverse it instead', old.id;
+  end if;
+  if tg_op = 'DELETE' then return old; end if;
+
+  if new.status = 'posted' then
+    select count(*), sum(debit), sum(credit) into n, d, c
+      from voucher_lines where voucher_id = new.id;
+    if n < 2 or d <> c then
+      raise exception 'voucher % does not balance: debit %, credit %', new.id, d, c;
+    end if;
+    new.posted_at := now();
+  end if;
+  return new;
+end $$;
+
+create trigger guard_voucher before insert or update or delete on vouchers
+  for each row execute function guard_voucher();
+
+create function guard_line() returns trigger language plpgsql as $$
+declare
+  v_id bigint := coalesce(new.voucher_id, old.voucher_id);
+  v_status text;
+begin
+  if tg_op = 'UPDATE' and new.voucher_id <> old.voucher_id then
+    raise exception 'a line cannot move to another voucher';
+  end if;
+  select status into v_status from vouchers where id = v_id for share;
+  if v_status = 'posted' then
+    raise exception 'voucher % is posted, its lines are fixed', v_id;
+  end if;
+  return coalesce(new, old);
+end $$;
+
+create trigger guard_line before insert or update or delete on voucher_lines
+  for each row execute function guard_line();
+```
+
+It is worth reading `guard_line` twice, because it closes a gap that is easy to miss. Imagine that one person posts a voucher while another adds a line to it. Without a lock, both could succeed: the total is checked, the late line lands, and you have a posted voucher that does not balance. Here, adding a line takes a shared lock on the voucher row, and posting needs a stronger lock on the same row. One of them waits for the other. We tested that case by holding a line open in one transaction while a second one tried to post, and the post was refused once the line was committed.
+
+This relies on PostgreSQL's default isolation level, Read Committed, where [each statement sees a fresh snapshot](https://www.postgresql.org/docs/current/transaction-iso.html). If you run at a higher level, test the race again under that level.
+
+> [!NOTE]
+> You can also enforce the balance with a [deferred constraint trigger](https://www.postgresql.org/docs/current/sql-createtrigger.html), which runs at commit time. That suits systems with no draft state, where lines are inserted and counted at once. With drafts, checking on post is easier to follow and gives a clearer error.
+
+Triggers do not cover everything. The owner of a table can switch them off, and `truncate` does not fire row triggers. Let your application connect with a role that owns nothing and has no `truncate` right. Keep the owner role for migrations.
+
+## Post once, even when the request arrives twice
+
+A cashier presses Pay and the network drops. The app tries again. A payment provider sends the same notification three times. These are normal days, so posting has to be **idempotent**: doing it twice must have the same effect as doing it once.
+
+The method is to give each business event a key that comes from the event itself, such as `sale:118` or `bkash:<transaction id>`. The unique constraint on `source_key` does the rest.
+
+```ts
+import postgres from "postgres";
+
+const sql = postgres(process.env.DATABASE_URL!);
+
+type Line = { account: string; debit?: bigint; credit?: bigint };
+type Entry = { key: string; date: string; memo: string; lines: Line[] };
+
+export async function post(entry: Entry) {
+  return sql.begin(async (tx) => {
+    const [voucher] = await tx`
+      insert into vouchers (entry_date, memo, source_key)
+      values (${entry.date}, ${entry.memo}, ${entry.key})
+      on conflict (source_key) do nothing
+      returning id`;
+
+    if (!voucher) {
+      const [first] = await tx`select id from vouchers where source_key = ${entry.key}`;
+      return { id: first!.id as string, created: false };
+    }
+
+    for (const line of entry.lines) {
+      const added = await tx`
+        insert into voucher_lines (voucher_id, account_id, debit, credit)
+        select ${voucher.id}, id, ${String(line.debit ?? 0n)}, ${String(line.credit ?? 0n)}
+          from accounts where code = ${line.account}`;
+      if (added.count !== 1) throw new Error(`Unknown account ${line.account}`);
+    }
+
+    await tx`update vouchers set status = 'posted' where id = ${voucher.id}`;
+    return { id: voucher.id as string, created: true };
+  });
+}
+```
+
+Everything happens in one transaction. If an account code is wrong or the totals differ, the error rolls back the voucher and all its lines, and the key is free to be used again. We sent the same sale ten times at once in a test. One call created the voucher, and the other nine returned its id.
+
+Three choices here deserve a note.
+
+- The key must come from the caller. If the server makes up a new key for each request, a retry looks like a new sale.
+- We pass amounts as strings and let PostgreSQL turn them into `bigint`. A JavaScript number is exact only up to [9,007,199,254,740,991](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number/MAX_SAFE_INTEGER). You may never reach that in paisa, but using `BigInt` everywhere removes the need to think about it.
+- The function returns the first voucher without comparing the contents. A stricter version also stores a hash of the request and raises an error when the same key arrives with different amounts. [Stripe's API does this](https://docs.stripe.com/api/idempotent_requests), and it catches real bugs.
+
+Post the ledger entry in the same transaction as the business record. If the sale is saved first and the voucher later, a crash between the two leaves a sale that the books have never heard of. When the two live in different databases, write a row to an outbox table in the first transaction and let a worker post it, using the same key.
+
+## Reverse a mistake, do not edit it
+
+A voucher was posted to the wrong customer last Tuesday. The tempting fix is an `update`. But a report was printed on Wednesday, and someone has made a decision with it. If you change the row, the report no longer matches the system, and nobody can say why.
+
+Instead, post a second voucher with the sides swapped. The pair adds up to zero. Then post the correct voucher. Martin Fowler describes this as [reversal adjustment](https://martinfowler.com/eaaDev/ReversalAdjustment.html), and is fair about the price: each correction leaves three entries where there was one, and readers may want a filter to hide cancelled pairs.
+
+```sql
+create function reverse_voucher(p_id bigint, p_date date, p_reason text)
+returns bigint language plpgsql as $$
+declare
+  v_new bigint;
+begin
+  insert into vouchers (entry_date, memo, reverses_id)
+    select p_date, p_reason, id from vouchers
+     where id = p_id and status = 'posted'
+    returning id into v_new;
+  if v_new is null then
+    raise exception 'voucher % is missing or still a draft', p_id;
+  end if;
+
+  insert into voucher_lines (voucher_id, account_id, debit, credit)
+    select v_new, account_id, credit, debit
+      from voucher_lines where voucher_id = p_id;
+
+  update vouchers set status = 'posted' where id = v_new;
+  return v_new;
+end $$;
+```
+
+The new voucher keeps a link to the old one, so a screen can show "reversed by voucher 214" beside the original. A second attempt fails on the unique constraint.
+
+Decide with your accountant which date the reversal should carry. If the month is still open, the original date may be right. If the month has been closed and reported, use today's date, so that last month's figures stay as they were. A closed period is easy to add: keep a "books closed up to" date and make the trigger refuse to post any voucher dated on or before it.
+
+Some businesses do want to correct a posted entry directly, for example when the owner and the accountant share one office and catch the slip an hour later. If you allow it, treat it as an exception with its own permission. Record who did it, the reason, and the values before and after, and make sure the edited voucher is checked for balance again. You give up the guarantee that a printed report can always be reproduced from the vouchers alone.
+
+## The trial balance is your best test
+
+A trial balance lists every account with its balance, debits in one column and credits in the other. Because every voucher balances, the two columns must have equal totals. If they do not, something has gone around your rules.
+
+```sql
+select a.code, a.name,
+       greatest(sum(l.debit) - sum(l.credit), 0) as debit,
+       greatest(sum(l.credit) - sum(l.debit), 0) as credit
+  from voucher_lines l
+  join vouchers v on v.id = l.voucher_id and v.status = 'posted'
+  join accounts a on a.id = l.account_id
+ where v.entry_date <= '2026-12-31'
+ group by a.id
+ order by a.code;
+```
+
+For our sample sale, posted once, it returns this (in paisa).
+
+| Code | Account | Debit | Credit |
+| --- | --- | --- | --- |
+| 1000 | Cash | 115000 | 0 |
+| 2100 | VAT payable | 0 | 15000 |
+| 4000 | Sales | 0 | 100000 |
+| | **Total** | **115000** | **115000** |
+
+Use it in three places. Run it at the end of your automated tests, after a mix of sales, refunds, retries and failed requests. Run it on a schedule in production, and alert a person if the totals differ. Run it after every data import, since old data is where strange entries come from.
+
+```screen
+ledger
+A ledger screen with vouchers and running totals, drawn with sample data
+```
+
+A balanced trial balance does not prove the books are right. If a taxi fare was posted as office rent, both columns still match. You need a second check that compares the ledger with the world outside it:
+
+- the Cash account against the notes in the drawer
+- the bank account against the bank statement
+- the customer dues account against the list of unpaid invoices
+- the stock account against a count of the shelves
+
+These comparisons are called reconciliation. A ledger makes them possible, because each account has one answer and a list of movements behind it.
+
+## Where the ledger sits in your system
+
+Other parts of the software should not write to these tables on their own. Give them one function to call, like `post` above, and keep the rules about accounts in one place.
+
+```layers
+What people use | Shop counter, Invoices, Payroll, Purchases
+Posting rules | Which accounts each event debits and credits
+Ledger | Vouchers, Lines, Accounts
+Reports | Trial balance, Profit and loss, Customer dues
+```
+
+The posting rules layer is where the business knowledge lives. "A cash sale debits Cash and credits Sales and VAT payable" should be written once and reviewed by an accountant. We build it this way in [accounting and POS systems](/services/accounting-pos). In the [Marco Polo hotel system](/work/marco-polo-hms), purchases, payroll and company bills feed one ledger, and staff prepare a document as a draft before it affects the books.
+
+For customer or supplier balances, avoid creating a separate account for each person in the chart. Keep one "Customer dues" account and add a `customer_id` column to the lines. You can then sum by customer, and the chart stays short enough to read.
+
+## Common mistakes
+
+1. Keeping a balance column as the source of truth. A stored balance is fine as a cache. It must be possible to delete it and rebuild it from the lines.
+2. Posting outside a transaction. Header first, lines later, with a network call in between, will one day leave a header with no lines.
+3. Calling a payment provider inside the transaction. The database holds its locks while you wait for someone else's server. Call first or afterwards, and use the key to join the two.
+4. Recording the net amount from a payment provider. If a customer pays 1,000 and the provider keeps 20, post 1,000 of sales, 20 of fee expense and 980 to the bank. Posting 980 as sales hides both the fee and the real revenue.
+5. Treating VAT as income. Tax you collect is money you owe. It belongs in a liability account until you pay it.
+6. Mixing up the day it happened and the day it was typed. Keep both. `entry_date` drives the reports, and `posted_at` tells you when the system learned about it.
+7. Deleting an account that has history. Mark it inactive so that nobody can choose it, and leave the old lines alone. The foreign key above already blocks the delete.
+8. Letting drafts into reports. Every report must filter on posted vouchers. Put that filter in a view, so nobody has to remember it.
+
+## What to do next
+
+If you are starting a new system, create the three tables this week, before the first feature that touches money. It takes far less effort now than after a year of balance updates.
+
+If you already have a system with balance columns, you can move in steps.
+
+- [ ] List every place in the code that changes a balance.
+- [ ] Write the chart of accounts with your accountant. Twenty accounts are often enough to begin.
+- [ ] Choose a start date and post one opening voucher with the balances on that date.
+- [ ] Post new events to the ledger, and keep updating the old columns for a while.
+- [ ] Compare the two every night, and fix each difference at its source.
+- [ ] When they have agreed for a full month, read from the ledger and retire the columns.
+
+The nightly comparison is the most useful part of that list. It usually finds an old bug or two that nobody knew about.
+
+If you would like someone to look at your design, or to build this part with you, our [backend and API service](/services/backend-apis) covers it. Shop owners who want the result without the engineering can look at [Banik](/products/banik), or read [how to move from a paper khata to a POS](/blog/paper-khata-to-pos).

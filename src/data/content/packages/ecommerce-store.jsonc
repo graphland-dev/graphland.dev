@@ -1,0 +1,18 @@
+// packages/ecommerce-store
+{
+  "slug": "ecommerce-store",
+  "order": 30,
+  "name": "E-commerce Store",
+  "summary": "An online store with payments, stock and order management, ready to take orders when it opens.",
+  "service_slug": "ecommerce",
+  "price": 450000,
+  "currency": "BDT",
+  "unit": "project",
+  "badge": null,
+  "features": [
+    "Product catalog & inventory",
+    "Payment gateway integration (bKash, Nagad, cards)",
+    "Order & shipping management",
+    "Customer accounts & analytics"
+  ]
+}

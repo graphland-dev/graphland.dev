@@ -1,38 +1,35 @@
+import type { Metadata, Viewport } from "next";
+import { Hind_Siliguri, Newsreader } from "next/font/google";
+import type { ReactNode } from "react";
+import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { MENU } from "@/components/site/menu";
+import { site } from "@/lib/content";
+import { JsonLd, organizationLd, websiteLd } from "@/lib/seo";
 import "./globals.css";
 
-import type { Metadata } from "next";
-
-import Footer from "@/components/Footer";
-import Navigation from "@/components/Navigation";
+const bangla = Hind_Siliguri({ subsets: ["bengali"], variable: "--font-bangla", weight: ["400", "600"], preload: false });
+/** One italic phrase in the home page headline. */
+const display = Newsreader({ subsets: ["latin"], style: "italic", weight: "400", variable: "--font-newsreader" });
 
 export const metadata: Metadata = {
-  title: "Graphland - Custom Solutions",
-  description:
-    "Custom solutions for websites, mobile apps, and desktop applications. Crafted with precision.",
-  openGraph: {
-    siteName: "Graphland",
-    phoneNumbers: ["+8801836980760"],
-    emails: ["contact@graphland.dev"],
-    images: [{ url: "/og.png" }],
-  },
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  alternates: { types: { "application/rss+xml": "/blog/feed.xml" } },
 };
+export const viewport: Viewport = { themeColor: "#fcfdf6" };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <head>
-        <meta name="color-scheme" content="dark" />
-        <meta name="theme-color" content="#dff948" />
-      </head>
-      <body className="antialiased">
-        <Navigation />
-        <main className="pt-16">{children}</main>
+    <html lang="en" className={`${bangla.variable} ${display.variable}`}>
+      <body>
+        <a href="#main" className="sr-only z-[60] rounded-full bg-gray-900 px-5 py-3 text-white focus:not-sr-only focus:!fixed focus:left-4 focus:top-4">Skip to content</a>
+        <Header menu={MENU} />
+        <main id="main">{children}</main>
         <Footer />
-        {/* <SmoothCursor /> */}
+        <JsonLd data={organizationLd} />
+        <JsonLd data={websiteLd} />
       </body>
     </html>
   );

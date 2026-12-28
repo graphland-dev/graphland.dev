@@ -1,0 +1,18 @@
+// packages/mobile-app-development
+{
+  "slug": "mobile-app-development",
+  "order": 10,
+  "name": "Mobile App Development",
+  "summary": "A native or cross-platform app for iOS and Android, designed, built and submitted to both stores.",
+  "service_slug": "mobile-apps",
+  "price": 250000,
+  "currency": "BDT",
+  "unit": "project",
+  "badge": "Popular",
+  "features": [
+    "Native iOS + Android, or cross-platform (React Native / Flutter)",
+    "Push notifications & offline support",
+    "App Store + Play Store submission",
+    "3 months of free post-launch support"
+  ]
+}

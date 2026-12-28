@@ -1,0 +1,136 @@
+// services/ui-ux-design
+{
+  "slug": "ui-ux-design",
+  "order": 50,
+  "title": "UI and UX design",
+  "group": "build",
+  "icon": "pen",
+  "screen": "design",
+  "tagline": "Screens and prototypes your team can try before anyone writes code.",
+  "summary": "We design apps, dashboards and websites in Figma, using your real names, prices and forms. You get a clickable prototype to test and a file developers can build from.",
+  "body": "Changing a screen in a design file takes minutes. Changing it after the database, the API and three other screens depend on it can take days. We design first so that you can disagree with us while it is cheap.\n\nThe work begins with the person who will use the screen. A cashier has a queue in front of them and needs large buttons and few steps. An accountant wants forty rows visible at once and a keyboard shortcut for each action. The same style does not suit both. We ask to watch the job being done, or to see a recording and the paper form in use today.\n\nWe put your own content into the design. Real product names are long, real tables have empty cells, and Bangla text takes more height than English. We draw the empty screen, the error message and the slow connection too, because users will meet all of them in the first week.\n\nYou will have to decide how much of a system you need. For one product with a handful of screens, a page of colours, text styles and buttons is enough. If you have several products, or developers in different teams, a full component library in Figma saves repeated work and keeps the screens alike. It also needs an owner who keeps it up to date, or it falls behind the live product within a few releases. We ask who that person will be before we recommend one.\n\nYou can take the finished files to your own developers or to another company. If we build it, the same people stay on the project, and questions about a screen are answered by whoever drew it.",
+  "highlights": [
+    "A prototype you can test on your own phone",
+    "Real names, prices and long Bangla words in every screen",
+    "Empty, loading and error states included",
+    "Unlimited design revisions in the package"
+  ],
+  "capabilities": [
+    {
+      "group": "Understanding the job",
+      "items": [
+        {
+          "title": "Interviews",
+          "text": "Short conversations with the people who will use the screen, and notes you can keep."
+        },
+        {
+          "title": "Flow map",
+          "text": "Each step from the first screen to the finished job, including where people give up."
+        },
+        {
+          "title": "Review of a live product",
+          "text": "A list of problems in your current screens, in the order we would fix them."
+        }
+      ]
+    },
+    {
+      "group": "Design",
+      "items": [
+        {
+          "title": "Wireframes",
+          "text": "Plain layouts that settle what goes where before colour is discussed."
+        },
+        {
+          "title": "Interface design",
+          "text": "Finished screens for phone and desktop."
+        },
+        {
+          "title": "Prototype",
+          "text": "Linked screens for testing with customers or showing to a partner."
+        }
+      ]
+    },
+    {
+      "group": "Handover",
+      "items": [
+        {
+          "title": "Component library",
+          "text": "Buttons, fields, tables and dialogs with their states and rules."
+        },
+        {
+          "title": "Accessibility checks",
+          "text": "Contrast, text size, keyboard order and touch areas reviewed on each main screen."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Watch",
+      "text": "We see how the job is done now and list what slows it down."
+    },
+    {
+      "title": "Sketch",
+      "text": "Wireframes for the main flow, reviewed together on a call."
+    },
+    {
+      "title": "Design and test",
+      "text": "Finished screens in a prototype. You try them with a few real users."
+    },
+    {
+      "title": "Hand over",
+      "text": "Files, components and notes prepared for the developers."
+    }
+  ],
+  "deliverables": [
+    "Figma files in your own account",
+    "Clickable prototype",
+    "Text styles, colours and components",
+    "Notes on behaviour for developers"
+  ],
+  "good_fit": [
+    "You are about to pay for development and want to see the product first",
+    "Staff or customers keep asking how to use a screen you already have",
+    "You need a prototype to show to investors or a first customer"
+  ],
+  "not_fit": [
+    "You need a logo or printed material only. A brand designer will serve you better.",
+    "You are building on StoreOS with a ready theme. The screens are already designed."
+  ],
+  "timeline": "Usually planned in weeks. It depends on the number of distinct screens, whether we interview users, and how quickly your side can review.",
+  "tools": [
+    "figma",
+    "radix-ui",
+    "tailwind-css",
+    "react"
+  ],
+  "package_slugs": [
+    "ui-ux-design"
+  ],
+  "work_slugs": [
+    "storeos",
+    "marco-polo-hms"
+  ],
+  "product_slugs": [],
+  "related": [
+    "web-apps",
+    "mobile-apps",
+    "websites"
+  ],
+  "faqs": [
+    {
+      "q": "How much does design cost on its own?",
+      "a": "The UI/UX design package is BDT 80,000. It covers research, wireframes, an interactive prototype and a design system in Figma, with unlimited revisions."
+    },
+    {
+      "q": "Can another company build from your files?",
+      "a": "Yes. You receive the Figma file with components and notes. We can also answer questions from their developers, billed by the hour."
+    },
+    {
+      "q": "Do you design in Bangla?",
+      "a": "Yes. We set the Bangla text in the design from the start, because line height and word length affect the layout."
+    }
+  ],
+  "seo_title": "UI/UX design services in Dhaka | Graphland",
+  "seo_description": "App, dashboard and website design in Figma with a clickable prototype, Bangla layouts and notes for developers. Fixed package price, unlimited revisions."
+}

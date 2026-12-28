@@ -1,0 +1,74 @@
+// industries/retail-wholesale
+{
+  "slug": "retail-wholesale",
+  "order": 30,
+  "title": "Retail and wholesale",
+  "icon": "shop",
+  "screen": "banik",
+  "tagline": "Counter sales, stock, customer dues and supplier accounts, in Bangla if you prefer.",
+  "summary": "Shops and traders need to know what was sold, what is left and who owes them. Banik, our own product, covers most of it. We build custom systems for the rest.",
+  "body": "A wholesaler in Dhaka may know every customer by voice and still not know the total they are owed. The figure is in a khata, spread over many pages, and the person who can read it is at lunch.\n\nWe made Banik for this. It keeps sales, purchases, expenses, stock and the account of each customer and supplier, in Bangla. Staff have their own access, and reminders for dues can go by WhatsApp or SMS. Most single shops, and many traders, do not need anything built for them.\n\nConsider custom work if you have several branches with transfers between them, prices that differ by dealer, sales representatives who take orders on the road, or a production step before the goods can be sold.\n\nYou will have to decide how to treat the old khata. Copying every past entry takes weeks and introduces mistakes. We recommend that you choose a date, enter the closing balance of each customer and supplier on that day, count the stock, and keep the book on a shelf for questions. You lose the history inside the software and gain a clean start. Choose a quiet week for the stock count, away from Eid.",
+  "problems": [
+    {
+      "title": "Dues spread over pages",
+      "text": "Finding out what one customer owes means turning back through the book.",
+      "icon": "ledger"
+    },
+    {
+      "title": "Stock by guesswork",
+      "text": "An item is ordered again while two cartons sit in the back room.",
+      "icon": "box"
+    },
+    {
+      "title": "One person knows",
+      "text": "The shop slows down when the owner or the senior salesperson is away.",
+      "icon": "key"
+    }
+  ],
+  "systems": [
+    {
+      "title": "POS and bookkeeping",
+      "text": "Banik for most shops, or a custom counter and ledger for unusual needs.",
+      "service_slug": "accounting-pos"
+    },
+    {
+      "title": "Branch and warehouse system",
+      "text": "Transfers, purchasing and approvals across several locations.",
+      "service_slug": "internal-tools"
+    },
+    {
+      "title": "Online sales",
+      "text": "A StoreOS shop, or a dealer portal with each buyer's own prices.",
+      "service_slug": "ecommerce"
+    },
+    {
+      "title": "Due reminders",
+      "text": "Polite WhatsApp or SMS reminders with the correct balance.",
+      "service_slug": "messaging-automation"
+    }
+  ],
+  "work_slugs": [
+    "banik"
+  ],
+  "product_slugs": [
+    "banik",
+    "storeos",
+    "waland"
+  ],
+  "faqs": [
+    {
+      "q": "Is Banik enough for my shop?",
+      "a": "For one shop that needs sales, stock, dues and staff salaries, usually yes. Try it with a week of real sales. If you find something it cannot do, tell us and we will say whether custom work is worth the cost."
+    },
+    {
+      "q": "Can salespeople take orders outside the shop?",
+      "a": "A custom order app can do that, with the customer's price and due shown on the phone. Banik runs in the browser, and its own mobile app is planned but not released."
+    },
+    {
+      "q": "Do we need a new computer?",
+      "a": "Banik runs in a web browser, so check your present computer first. For a custom counter we agree the printer and barcode scanner models with you and test them before release."
+    }
+  ],
+  "seo_title": "POS and inventory software for shops and wholesale | Graphland",
+  "seo_description": "Sales, stock, customer dues and supplier accounts in Bangla with Banik, and custom systems for wholesalers with branches, dealers or field sales."
+}

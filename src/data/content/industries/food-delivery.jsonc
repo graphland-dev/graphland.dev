@@ -1,0 +1,77 @@
+// industries/food-delivery
+{
+  "slug": "food-delivery",
+  "order": 20,
+  "title": "Food and delivery",
+  "icon": "bike",
+  "screen": "dinebd",
+  "tagline": "Ordering, kitchen, rider and payout software for restaurants and delivery platforms.",
+  "summary": "We built DineBD: apps for customers, restaurants and riders, with dashboards for the people who run the platform. We build for single restaurants and for marketplaces.",
+  "body": "A food order involves three people who cannot see each other. The customer is hungry, the cook has eight tickets and the rider is stuck at a signal. Each needs a different screen, and all three must show the same status.\n\nDineBD is the largest example of our work in this area. It has customer, partner and rider apps, along with web dashboards, and it covers delivery, takeaway, table booking and catering. Orders, riders and identity run as separate services. Riders and restaurants see their earnings in their own apps.\n\nA restaurant owner should first decide whether to run their own delivery. The big platforms bring customers and take a commission. Your own ordering page keeps the customer's phone number and the margin, and you must find the customers and the riders. Many restaurants do both: the platforms for new customers and their own page for regulars. One restaurant does not need three apps. A web ordering page and a kitchen screen are enough to learn if people will order from you directly.\n\nIf you are planning a marketplace, pick one area of the city and make delivery work there before you add features.",
+  "problems": [
+    {
+      "title": "Orders in several places",
+      "text": "Phone, Messenger and two platforms, with one person reading them all aloud to the kitchen.",
+      "icon": "phone"
+    },
+    {
+      "title": "Riders you cannot see",
+      "text": "Customers call to ask where the food is, and staff call the rider.",
+      "icon": "map"
+    },
+    {
+      "title": "Payout disputes",
+      "text": "Restaurants and riders question the weekly figure, and nobody can show how it was made.",
+      "icon": "receipt"
+    },
+    {
+      "title": "Menus out of date",
+      "text": "An item is finished in the kitchen and still on sale online.",
+      "icon": "file"
+    }
+  ],
+  "systems": [
+    {
+      "title": "Customer and rider apps",
+      "text": "Ordering, live tracking and delivery steps on iPhone and Android.",
+      "service_slug": "mobile-apps"
+    },
+    {
+      "title": "Order and dispatch backend",
+      "text": "One status for each order, shared by the customer, kitchen and rider.",
+      "service_slug": "backend-apis"
+    },
+    {
+      "title": "Restaurant dashboard",
+      "text": "Menus, opening hours, orders and earnings for each branch.",
+      "service_slug": "web-apps"
+    },
+    {
+      "title": "Payments and payouts",
+      "text": "Online payment, cash collected by riders, and payouts with a clear breakdown.",
+      "service_slug": "payments-integrations"
+    }
+  ],
+  "work_slugs": [
+    "dinebd"
+  ],
+  "product_slugs": [
+    "flame"
+  ],
+  "faqs": [
+    {
+      "q": "Do we need apps for one restaurant?",
+      "a": "No. Begin with a web ordering page that opens from your Facebook page or a QR code. Consider an app when regular customers order often."
+    },
+    {
+      "q": "Can you copy a large delivery platform for us?",
+      "a": "We can build the ordering, rider and restaurant parts. The hard part is having enough riders and restaurants in one area, and software does not solve that. We would suggest a small first release."
+    },
+    {
+      "q": "Can the kitchen print tickets?",
+      "a": "Yes, with a supported printer. We test with your exact model before release, because printers behave differently."
+    }
+  ],
+  "seo_title": "Food delivery app development in Bangladesh | Graphland",
+  "seo_description": "Customer, restaurant and rider apps, dispatch, live tracking and payouts, from the team that built DineBD. Advice for single restaurants and marketplaces."
+}

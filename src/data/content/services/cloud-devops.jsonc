@@ -1,0 +1,144 @@
+// services/cloud-devops
+{
+  "slug": "cloud-devops",
+  "order": 120,
+  "title": "Cloud and DevOps",
+  "group": "care",
+  "icon": "cloud",
+  "screen": "pipeline",
+  "tagline": "Automatic releases, monitoring and tested backups, so any developer on your team can release.",
+  "summary": "We set up hosting, automatic releases, monitoring and backups for software you already have. Your team can release without a late night, and you can see what happened when something fails.",
+  "body": "In many teams one person knows how to release the software. They connect to the server, run some commands from memory and hope. If they are ill, nothing goes out. If they leave, nobody is sure which passwords they had.\n\nWe replace that with a release anyone on the team can start. A change is tested automatically, goes to a staging copy where you can look at it, and then goes live. If something is wrong, the previous version can be put back. The steps are written in a file in your repository, so they can be read and reviewed like the rest of the code.\n\nYou will need to choose where the software runs. Managed platforms such as Cloudflare or Vercel take care of the machines, and you pay for use and accept their limits. Your own cloud server gives you more control and a predictable bill, and someone must install updates and answer when it fails at night. For a small team we normally suggest managed services. A steady, heavy workload or a rule about where data is kept can change that advice. We compare the likely monthly cost of both using your real traffic.\n\nBackups need a decision as well. Ask how much work you could afford to lose: a day, an hour or nothing. An hour costs more than a day. We set it up to match your answer and then restore a copy with you watching, so you know it works and how long it takes.\n\nSecrets are the last part. Passwords and keys sent in chat are hard to take back. We move them into proper storage. Our own product, envland, keeps .env files encrypted and shared across a team, and the hosting platform's own secret store is a good choice if you use a single platform.",
+  "highlights": [
+    "Any developer on the team can release",
+    "The previous version can be put back",
+    "A backup restored in front of you",
+    "All accounts in your company's name"
+  ],
+  "capabilities": [
+    {
+      "group": "Releases",
+      "items": [
+        {
+          "title": "Automatic checks",
+          "text": "Tests and builds run on every change before it can go live."
+        },
+        {
+          "title": "Staging and production",
+          "text": "Two separate environments with separate data and keys."
+        },
+        {
+          "title": "Roll back",
+          "text": "A written and tested way to return to the last good version."
+        }
+      ]
+    },
+    {
+      "group": "Running",
+      "items": [
+        {
+          "title": "Monitoring",
+          "text": "Alerts for downtime, errors and full disks, sent to people who can act."
+        },
+        {
+          "title": "Logs",
+          "text": "Searchable in one place, and kept for a period you choose."
+        },
+        {
+          "title": "Backups",
+          "text": "Scheduled copies stored away from the main server, with a test restore."
+        }
+      ]
+    },
+    {
+      "group": "Control",
+      "items": [
+        {
+          "title": "Secrets",
+          "text": "Keys taken out of code and chat, with access by person."
+        },
+        {
+          "title": "Cost review",
+          "text": "Unused servers and storage found and listed with their monthly price."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Take stock",
+      "text": "We list the servers, domains, accounts and who has access to each."
+    },
+    {
+      "title": "Plan",
+      "text": "You choose the hosting, the backup interval and who is alerted."
+    },
+    {
+      "title": "Set up",
+      "text": "We build the pipeline and staging, then move production at a quiet hour."
+    },
+    {
+      "title": "Practise",
+      "text": "Your team makes a release, rolls it back and restores a backup with us."
+    }
+  ],
+  "deliverables": [
+    "Release pipeline in your repository",
+    "Staging and production environments",
+    "Monitoring and alerts",
+    "Backup schedule and a completed test restore",
+    "A written guide for releases and incidents"
+  ],
+  "good_fit": [
+    "Releases depend on one person",
+    "You have no staging copy, or nobody has tried the backup",
+    "Your cloud bill grows and nobody can explain it"
+  ],
+  "not_fit": [
+    "Your site is on a hosted builder such as StoreOS. The platform runs the servers for you.",
+    "You need round-the-clock operations staff. We do setup and agreed support, and a dedicated operations company suits that better."
+  ],
+  "timeline": "Usually planned in weeks. It depends on the number of applications, how they are hosted today and whether a move can happen during working hours.",
+  "tools": [
+    "cloudflare",
+    "docker",
+    "github-actions",
+    "playwright",
+    "redis"
+  ],
+  "package_slugs": [
+    "devops-setup"
+  ],
+  "work_slugs": [
+    "dinebd",
+    "storeos"
+  ],
+  "product_slugs": [
+    "envland"
+  ],
+  "related": [
+    "support",
+    "backend-apis",
+    "web-apps"
+  ],
+  "faqs": [
+    {
+      "q": "What is in the DevOps package?",
+      "a": "For BDT 120,000 we set up the release pipeline, hosting on Cloudflare, AWS or Vercel, monitoring and alerts, and separate staging and production environments. Hosting bills are paid by you to the provider."
+    },
+    {
+      "q": "Will there be downtime when you move us?",
+      "a": "We plan for none or for a short window at a quiet hour. Moving a live database is the hard part, and we tell you the expected pause before you agree."
+    },
+    {
+      "q": "Do we need Kubernetes?",
+      "a": "Most small and medium systems do not. It helps when you run many services on many machines, and it needs people who know it."
+    },
+    {
+      "q": "Who holds the cloud accounts?",
+      "a": "You do. We work with our own logins, which you can remove at any time."
+    }
+  ],
+  "seo_title": "Cloud and DevOps setup in Bangladesh | Graphland",
+  "seo_description": "Automatic releases, staging, monitoring and tested backups on Cloudflare, AWS or Vercel. Fixed package price and accounts in your own name."
+}

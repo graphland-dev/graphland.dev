@@ -1,0 +1,194 @@
+{
+  "slug": "waland",
+  "order": 40,
+  "name": "waland",
+  "category": "WhatsApp messaging API",
+  "tagline": "Send order updates and one-time codes from your own WhatsApp number.",
+  "summary": "waland links your WhatsApp number to your software. Send codes, order updates and files through an API, and let your system know when a customer replies.",
+  "url": "https://waland.dev",
+  "status": "live",
+  "featured": true,
+  "logo": null,
+  "screen": "waland",
+  "for": [
+    "Online shops that send order updates",
+    "Apps that confirm phone numbers with a code",
+    "Agencies that connect numbers for their clients"
+  ],
+  "body": "A customer places an order and asks in chat, an hour later, whether it went through. Someone on your team looks it up and types the answer. The software already knew, but it had no way to say so on the app the customer reads.\n\nwaland gives your software that way. You link a WhatsApp number by scanning a QR code, create an API key, and your server can then send a text, an image, a document, a location, a contact or a poll. For login codes there is a separate call with ready message templates in Bangla and English. Your system can be told when a message is delivered, read or answered, if your plan includes webhooks.\n\nPlease read this part before you choose it. waland links a normal WhatsApp account as a linked device, much like WhatsApp Web. It is not Meta's official WhatsApp Business Platform. The link can drop if the phone is offline for a long time or you change the phone, and you then have to connect again. WhatsApp can also block a number, and waland cannot promise that it won't. Use a separate number for this work, write only to people who expect to hear from you, and keep SMS as a second way to deliver login codes.\n\nwaland suits a shop or an app that wants to send order updates and codes from its own number at a fixed monthly price. It also suits an agency, which can send a client a link to connect their number without a waland account.\n\nIt does not suit a bank, a hospital or any service that must have an official Meta channel. It is also the wrong tool for messages to bought phone lists. The API must be called from your server, so a website with no backend cannot use it directly.",
+  "features": [
+    {
+      "title": "Several kinds of message",
+      "text": "Send text, images, video, documents, locations, contact cards and polls through one API.",
+      "icon": "chat"
+    },
+    {
+      "title": "One-time codes",
+      "text": "Send a code of 4 to 8 digits with a Bangla or English template and your brand name.",
+      "icon": "lock"
+    },
+    {
+      "title": "Number check",
+      "text": "Ask whether a phone number is on WhatsApp before you send to it.",
+      "icon": "phone"
+    },
+    {
+      "title": "Replies and delivery events",
+      "text": "Webhooks tell your server when a message arrives, is delivered, is read or fails. Not included in Silver.",
+      "icon": "bell"
+    },
+    {
+      "title": "Safe retries",
+      "text": "Add your own key to a request. If it times out and you repeat it within 24 hours, the customer does not get the message twice.",
+      "icon": "shield"
+    },
+    {
+      "title": "Client libraries",
+      "text": "Use the packages for Node.js, PHP, Go and Rust, or call the REST API directly.",
+      "icon": "plug"
+    },
+    {
+      "title": "Campaigns",
+      "text": "Schedule one message to many customers from the console. Included from Pro.",
+      "icon": "users"
+    },
+    {
+      "title": "Connect a client's number",
+      "text": "Send your client a link. They scan the code and need no waland account.",
+      "icon": "key"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Link your number",
+      "text": "Add an account in the console and scan the QR code from Linked devices in WhatsApp."
+    },
+    {
+      "title": "Create an API key",
+      "text": "Copy the key when it appears, because it is shown only once. Keep it on your server."
+    },
+    {
+      "title": "Send a test message",
+      "text": "Use the playground to write to your own phone, then check the message log."
+    },
+    {
+      "title": "Add it to your software",
+      "text": "Copy the sample into your backend and send your first real order update."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Connection",
+      "value": "A normal WhatsApp account, linked by QR code"
+    },
+    {
+      "label": "Relation to Meta",
+      "value": "Not Meta's official WhatsApp Business Platform"
+    },
+    {
+      "label": "Client libraries",
+      "value": "Node.js, PHP, Go and Rust"
+    },
+    {
+      "label": "Code templates",
+      "value": "Bangla and English"
+    },
+    {
+      "label": "Where it runs",
+      "value": "Server to server only"
+    },
+    {
+      "label": "Service status",
+      "value": "Public page at waland.dev/status"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free (Sandbox)",
+      "price": "Free",
+      "period": null,
+      "summary": "For building and testing. No card is needed.",
+      "features": [
+        "1 WhatsApp connection",
+        "100 messages a month",
+        "3 people a month",
+        "5 requests a minute",
+        "1 team member",
+        "Webhooks"
+      ]
+    },
+    {
+      "name": "Silver",
+      "price": "BDT 480",
+      "period": "month",
+      "summary": "For one number and steady order updates. BDT 4,032 when billed yearly. 2-day free trial.",
+      "features": [
+        "1 WhatsApp connection",
+        "1,200 messages a month",
+        "Unlimited people",
+        "10 requests a minute",
+        "1 team member",
+        "No webhooks or campaigns"
+      ]
+    },
+    {
+      "name": "Pro",
+      "price": "BDT 975",
+      "period": "month",
+      "summary": "For several numbers, replies and campaigns. BDT 8,190 when billed yearly. 2-day free trial.",
+      "features": [
+        "5 WhatsApp connections",
+        "40,000 messages a month",
+        "Unlimited people",
+        "100 requests a minute",
+        "10 team members",
+        "Webhooks, campaigns and AI message generation"
+      ]
+    },
+    {
+      "name": "Enterprise",
+      "price": "Custom",
+      "period": null,
+      "summary": "Priced around your message volume.",
+      "features": [
+        "Custom number of WhatsApp connections",
+        "Custom message volume and rate limits",
+        "Everything in Pro",
+        "Dedicated support"
+      ]
+    }
+  ],
+  "plans_note": "Prices were read on 28 December 2026 from the public pricing on waland.dev. They can change, so treat waland.dev as the reference. Six-month billing is also offered there.",
+  "tools": [
+    "whatsapp"
+  ],
+  "case_study": null,
+  "service_slugs": [
+    "messaging-automation",
+    "backend-apis"
+  ],
+  "faqs": [
+    {
+      "q": "Is waland the official WhatsApp API?",
+      "a": "No. It links a normal WhatsApp account by QR code, in the same way as WhatsApp Web. If you need Meta's official platform, use the WhatsApp Business Platform instead."
+    },
+    {
+      "q": "Can WhatsApp block my number?",
+      "a": "Yes, that risk exists. Use a separate number, message only people who expect it, and offer SMS as a second way to receive a code."
+    },
+    {
+      "q": "Does my phone have to stay on?",
+      "a": "Keep it online and charged. If it is offline for a long time the link can drop. waland emails the owner when a number disconnects."
+    },
+    {
+      "q": "Can my system read customer replies?",
+      "a": "Yes, through webhooks. The Free and Pro plans include them. Silver does not."
+    },
+    {
+      "q": "Can I call waland from my website or mobile app?",
+      "a": "Only through your own server. The API key must never be placed in a web page or an app."
+    }
+  ],
+  "seo_title": "waland: WhatsApp messages from your software | Graphland",
+  "seo_description": "Send order updates and login codes from your own WhatsApp number through an API. Read how waland connects, what the risks are and what each plan includes."
+}

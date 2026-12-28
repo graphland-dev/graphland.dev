@@ -1,0 +1,69 @@
+// Used only to check an ID card at /verify; nobody is listed on the site. Keep dates of birth, phone numbers and emails out of this file.
+[
+  {
+    "id": "GL-21-EXC-001",
+    "name": "Md Raihan",
+    "designation": "CTO & Founder",
+    "photo": "/images/employee/GL-21-EXC-001.jpeg"
+  },
+  {
+    "id": "GL-22-SWE-001",
+    "name": "Maruf Ahmed Robin",
+    "designation": "Software Engineer",
+    "photo": "/images/employee/GL-22-SWE-001.jpeg"
+  },
+  {
+    "id": "GL-22-SWE-002",
+    "name": "Mehedi Hasan Rafiz",
+    "designation": "Software Engineer",
+    "photo": "/images/employee/GL-22-SWE-002.jpeg"
+  },
+  {
+    "id": "GL-25-BDE-001",
+    "name": "Omar Faruk",
+    "designation": "CEO",
+    "photo": "/images/employee/GL-25-BDE-001.jpeg"
+  },
+  {
+    "id": "GL-25-DES-001",
+    "name": "Pritom Mondal",
+    "designation": "UI/UX Designer",
+    "photo": "/images/employee/GL-25-DES-001.jpeg"
+  },
+  {
+    "id": "GL-25-DOP-001",
+    "name": "MD Rakibul Hasan",
+    "designation": "DevOps Engineer",
+    "photo": "/images/employee/GL-25-DOP-001.jpeg"
+  },
+  {
+    "id": "GL-25-SQA-001",
+    "name": "Hossain Amrin Orchie",
+    "designation": "QA Engineer",
+    "photo": "/images/employee/GL-25-SQA-001.jpeg"
+  },
+  {
+    "id": "GL-25-SQA-002",
+    "name": "Noman Shahriar",
+    "designation": "QA Engineer",
+    "photo": "/images/employee/GL-25-SQA-002.jpeg"
+  },
+  {
+    "id": "GL-25-SWE-003",
+    "name": "Sabbir Bin Abdul Latif",
+    "designation": "Software Engineer",
+    "photo": "/images/employee/GL-25-SWE-003.jpeg"
+  },
+  {
+    "id": "GL-25-SWE-004",
+    "name": "MD Mehedi Hasan",
+    "designation": "Software Engineer",
+    "photo": "/images/employee/GL-25-SWE-004.jpeg"
+  },
+  {
+    "id": "GL-26-SWE-005",
+    "name": "Arman Ali",
+    "designation": "Software Engineer",
+    "photo": "/images/employee/GL-26-SWE-005.jpeg"
+  }
+]

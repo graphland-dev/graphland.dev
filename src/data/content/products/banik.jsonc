@@ -1,0 +1,156 @@
+{
+  "slug": "banik",
+  "order": 20,
+  "name": "Banik",
+  "category": "Accounts and point of sale",
+  "tagline": "Sales, stock, dues, expenses and wages for a shop, in one workspace.",
+  "summary": "Banik replaces the paper khata and the spare spreadsheet. Record sales at the counter, follow stock and customer dues, manage staff and wages, and read the reports in your browser.",
+  "url": "https://banik.app",
+  "status": "live",
+  "featured": true,
+  "logo": "/deck/assets/banik-logo.svg",
+  "screen": "banik",
+  "for": [
+    "Retail shops and traders",
+    "Small and medium businesses that sell on credit",
+    "Service businesses with staff and expenses to track"
+  ],
+  "body": "In many shops the sales are in a khata, the stock is in someone's memory and the dues are in a phone. Each record may be right on its own, but nobody can say on a Thursday evening how much is owed, what is left on the shelf and whether the month made a profit.\n\nBanik keeps those records together. A sale at the counter goes through the point of sale and the stock changes with it. Purchases, expenses and payments go into the ledger. Every customer and supplier has an account, so you can open a name and see what is due. You can upload a photo of a paper bill, export an invoice or a statement as a PDF, and send a payment reminder by WhatsApp or SMS.\n\nOwners rarely work alone, so you can add staff and decide what each person may see and do. Staff profiles, attendance and wages are in the same workspace. The Banik website is in Bangla.\n\nMany owners also mix shop money with family money. Banik has a place for personal income, expenses, savings and debts, so both can be followed clearly.\n\nBanik suits a shop, a retail or service business, or a trader who has outgrown the paper khata and wants to see sales, stock and dues without adding up pages.\n\nIt runs on the web today. The iPhone and Android apps are marked as coming soon, so it is not the right choice if you need an installed phone app now. A new system also takes some work at the start: you have to enter your products, opening stock and existing dues before the reports mean anything.",
+  "features": [
+    {
+      "title": "Point of sale",
+      "text": "Record a sale at the counter, and the stock count updates with it.",
+      "icon": "shop"
+    },
+    {
+      "title": "Ledger and transactions",
+      "text": "Enter sales, purchases and expenses, and open any entry to see its details.",
+      "icon": "ledger"
+    },
+    {
+      "title": "Customer and supplier accounts",
+      "text": "Keep a running account for each person you sell to or buy from, including what is due.",
+      "icon": "users"
+    },
+    {
+      "title": "Stock",
+      "text": "Follow products and quantities as goods come in and go out.",
+      "icon": "box"
+    },
+    {
+      "title": "Payment reminders",
+      "text": "Send a reminder about a due payment by WhatsApp or SMS.",
+      "icon": "bell"
+    },
+    {
+      "title": "Staff and wages",
+      "text": "Keep staff profiles, attendance and wages together.",
+      "icon": "receipt"
+    },
+    {
+      "title": "Roles and permissions",
+      "text": "Add staff and control what each person can see and change.",
+      "icon": "key"
+    },
+    {
+      "title": "Reports and PDF export",
+      "text": "Read business reports as charts and tables, and share invoices or statements as PDF files.",
+      "icon": "chart"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Open a workspace",
+      "text": "Start the free trial from banik.app. No payment is needed to begin."
+    },
+    {
+      "title": "Enter what you have now",
+      "text": "Add your products with their stock, then your customers and suppliers with their current dues."
+    },
+    {
+      "title": "Add your staff",
+      "text": "Give each person an account and choose what they may see and do."
+    },
+    {
+      "title": "Record the day's work",
+      "text": "Enter sales, purchases and expenses as they happen, then read the report at closing time."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Made by",
+      "value": "Designed, built and maintained by Graphland"
+    },
+    {
+      "label": "Website language",
+      "value": "Bangla"
+    },
+    {
+      "label": "Works on",
+      "value": "Web browser"
+    },
+    {
+      "label": "Phone apps",
+      "value": "iOS and Android, coming soon"
+    },
+    {
+      "label": "Reminders",
+      "value": "WhatsApp and SMS"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Lifetime cloud",
+      "price": "BDT 30,000",
+      "period": "one-time payment",
+      "summary": "Use Banik on our cloud without managing a server.",
+      "features": [
+        "Cloud hosting",
+        "Software updates and maintenance",
+        "Prepared for small and medium businesses"
+      ]
+    },
+    {
+      "name": "Lifetime source code and infrastructure",
+      "price": "BDT 800,000",
+      "period": "one-time payment",
+      "summary": "For a company with its own team, custom changes or on-premise hosting.",
+      "features": [
+        "Full source code access",
+        "Guidance on setting up the infrastructure",
+        "Freedom to use your own branding and make changes"
+      ]
+    }
+  ],
+  "plans_note": "Prices were read on 28 December 2026 from the public pricing on banik.app. They can change, so treat banik.app as the reference. The site also offers a free trial. Check its current length when you sign up.",
+  "tools": [],
+  "case_study": "banik",
+  "service_slugs": [
+    "accounting-pos",
+    "web-apps"
+  ],
+  "faqs": [
+    {
+      "q": "Is there a phone app?",
+      "a": "Not yet. Banik works in a web browser today. The site lists iOS and Android apps as coming soon."
+    },
+    {
+      "q": "Can my staff use it without seeing everything?",
+      "a": "Yes. You add each person and set what they can see and do."
+    },
+    {
+      "q": "Can I send customers a reminder for their dues?",
+      "a": "Yes. Banik can send payment reminders by WhatsApp and SMS."
+    },
+    {
+      "q": "Can we host Banik ourselves?",
+      "a": "Yes. The source code plan includes the full code and guidance on the infrastructure. You need people who can run it after that."
+    },
+    {
+      "q": "Can I track my personal money too?",
+      "a": "Yes. Banik has personal income, expenses, savings and debts, so you can follow them alongside the shop accounts."
+    }
+  ],
+  "seo_title": "Banik: shop accounts, stock and point of sale | Graphland",
+  "seo_description": "Banik keeps sales, stock, customer dues, expenses and wages in one web workspace. See the features, the lifetime plans and what to prepare first."
+}

@@ -1,0 +1,140 @@
+// services/ai-features
+{
+  "slug": "ai-features",
+  "order": 110,
+  "title": "AI features",
+  "group": "systems",
+  "icon": "spark",
+  "screen": "chat",
+  "tagline": "Assistants, search and document reading inside your software, with a person in control.",
+  "summary": "We add language features to products and office systems: answering from your documents, reading bills, sorting requests and drafting replies. Each one is tested on your own examples first.",
+  "body": "The useful AI projects we see are narrow. A clerk types supplier bills into a system all day. A support team searches a long policy file for the same answers. A manager wants to ask for last week's sales in a sentence. Each of these has a clear input, a clear result and someone who can say if the result is right.\n\nWe begin with examples. You give us real bills, questions or messages, together with the correct answers. We run a small test and show you where it succeeds and where it fails. If the results are poor, you have spent little and you know the reason. If they are good, the same examples become the test we run before each release.\n\nYour main decision is what the software may do without asking. A model can suggest, and a person accepts. That is slower and safe enough for accounts, contracts and anything medical. It can also act on its own within limits, such as answering a price question or tagging a message. We ask what a wrong answer costs. When the cost is a small apology, let it act. When it is money or someone's safety, keep a person in the step.\n\nLanguage models can state false things in a confident voice. We reduce this by making the assistant answer from your own records, show where the answer came from, and say it does not know when nothing matches. We cannot remove it completely, and you should be wary of anyone who says they can.\n\nThere are running costs too. The model provider charges for use, and text you send leaves your servers. We set a spending limit, send only the fields needed for the task, and agree with you in writing which data must never be sent.",
+  "highlights": [
+    "A small test on your own examples before the full build",
+    "Answers that show their source",
+    "A person approves anything that costs money",
+    "Spending limits and a list of data that is never sent"
+  ],
+  "capabilities": [
+    {
+      "group": "Answering",
+      "items": [
+        {
+          "title": "Questions over documents",
+          "text": "Staff or customers ask in plain language and get an answer with its source."
+        },
+        {
+          "title": "Chat with handover",
+          "text": "The assistant replies to simple questions and passes the rest to your team."
+        },
+        {
+          "title": "Bangla and English",
+          "text": "Tested with the way your customers write, including Bangla in English letters."
+        }
+      ]
+    },
+    {
+      "group": "Office work",
+      "items": [
+        {
+          "title": "Reading documents",
+          "text": "Dates, amounts and names taken from bills and forms, then checked by a person."
+        },
+        {
+          "title": "Sorting",
+          "text": "Messages and requests tagged and sent to the right desk."
+        },
+        {
+          "title": "Drafting",
+          "text": "First versions of replies and summaries that staff edit and send."
+        }
+      ]
+    },
+    {
+      "group": "Safety",
+      "items": [
+        {
+          "title": "Assistant access",
+          "text": "An assistant works with your system through permissions you control, using the Model Context Protocol."
+        },
+        {
+          "title": "Evaluation",
+          "text": "A fixed set of examples run before each release, with the score kept."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Pick one task",
+      "text": "We choose a task with a clear right answer and collect examples."
+    },
+    {
+      "title": "Test",
+      "text": "A small trial on those examples, with the failures shown to you."
+    },
+    {
+      "title": "Build it in",
+      "text": "The feature goes into the screen your staff already use."
+    },
+    {
+      "title": "Watch",
+      "text": "We review real results, cost and corrections, and adjust."
+    }
+  ],
+  "deliverables": [
+    "The feature inside your product or system",
+    "Your example set and the test results",
+    "Limits on cost, data and permitted actions",
+    "Source code and prompts",
+    "A guide on when staff should not trust it"
+  ],
+  "good_fit": [
+    "People spend hours reading, sorting or retyping text",
+    "You have a product and one clear place where language would help",
+    "You can supply real examples with correct answers"
+  ],
+  "not_fit": [
+    "You want automatic replies on a Facebook page. Flame already does that.",
+    "A fixed rule or a better search box would solve it. That is cheaper and always gives the same answer.",
+    "The task needs medical, legal or financial judgement without a person checking."
+  ],
+  "timeline": "A trial is usually planned in days to weeks. The full feature depends on the number of data sources and how much checking the task needs.",
+  "tools": [
+    "claude",
+    "mcp",
+    "typescript",
+    "nodejs",
+    "postgresql"
+  ],
+  "package_slugs": [],
+  "work_slugs": [],
+  "product_slugs": [
+    "flame"
+  ],
+  "related": [
+    "messaging-automation",
+    "internal-tools",
+    "backend-apis"
+  ],
+  "faqs": [
+    {
+      "q": "Is our data used to train a model?",
+      "a": "That depends on the provider and the plan. We go through the provider's current terms with you before any real data is sent, and we send only what the task needs."
+    },
+    {
+      "q": "How much does it cost to run?",
+      "a": "The provider charges by use, so it depends on volume and text length. We measure the cost on your examples during the trial and set a monthly limit."
+    },
+    {
+      "q": "What does the trial cost?",
+      "a": "There is no fixed package. We quote for the trial once we have seen a few examples, and you can stop after it."
+    },
+    {
+      "q": "Can it work with our existing software?",
+      "a": "Usually, if the software has an API or database we may read. We prefer to put the feature in the screen people already use."
+    }
+  ],
+  "seo_title": "AI features and assistants for business software | Graphland",
+  "seo_description": "Document reading, search and assistants built into your software, tested on your own examples, with a person in control. By the makers of Flame."
+}

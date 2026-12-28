@@ -1,0 +1,251 @@
+---
+slug: accept-online-payments-bangladesh
+title: How to accept online payments in Bangladesh, explained for business owners
+excerpt: bKash, cards and gateways in plain words. What papers to prepare, which fees to ask about, what happens between "paid" and money in the bank, and how to test refunds.
+category: Payments
+tags:
+  - bKash
+  - Payment gateway
+  - Settlement
+  - Bangladesh
+service_slugs:
+  - payments-integrations
+  - ecommerce
+product_slugs:
+  - storeos
+faqs:
+  - q: Can I accept online payments without a trade licence?
+    a: Sometimes, for a small business. SSLCOMMERZ lists a "Facebook Merchant" category whose documents do not include a trade licence, and Bangladesh Bank allowed personal retail accounts for small traders without one in 2022. Ask the provider whether that type of account can be connected to a website.
+  - q: How long does settlement take?
+    a: It depends on the provider, the payment method and your agreement, so ask for it in writing. For online sales it may also depend on proof that the goods were delivered. SSLCOMMERZ's terms say the net amount is released on proof of delivery.
+  - q: Why does my website say pending when the customer has paid?
+    a: The message from the payment company may be late or may have failed to reach your site. Your website should ask the payment company for the status before it decides. Never tell the customer to pay again until that check is done.
+  - q: Can I refund only part of a payment?
+    a: Yes with the providers we checked. bKash's developer documents allow up to 10 partial refunds on a payment within 60 days. SSLCOMMERZ lets you enter a smaller amount in the refund request. Check the limits for the product you have signed up for.
+  - q: Is it safe to keep customers' card numbers for next time?
+    a: Do not store card numbers yourself. Send the customer to the payment company's own page. If you want saved payments, ask whether the provider offers a stored token, which works only through them.
+published_at: "2026-12-28"
+seo_title: How to accept online payments in Bangladesh
+seo_description: A plain guide to bKash, cards, payment gateways and settlement in Bangladesh, with the papers, the fees to ask about, refunds and a test list.
+---
+
+A customer sends a screenshot: "Paid, please ship." It shows BDT 2,400 and a transaction number. You open your own phone and scroll through forty messages to find it. You think you see it. You pack the order.
+
+That works until the evening when the screenshot is an old one, or two customers send the same amount, or your brother has the phone.
+
+**To accept online payments properly, you need a merchant arrangement in your business's name, either directly with a wallet such as bKash or through a payment gateway that brings wallets and cards together. Your website sends the customer to the payment company's page, the company tells your website that the money was paid, and the amount reaches your bank account later, after fees.**
+
+The last part catches people out. "Paid" on the website and "received" in the bank are two events, sometimes days apart, and a good setup keeps track of both.
+
+This guide is for the owner who has to sign the forms and answer for the money. We write software, so treat the legal points as a starting list. Fees and rules change: confirm them with the provider, Bangladesh Bank or your accountant.
+
+## Who is involved in one payment
+
+Four parties touch a payment, and it helps to know who to call when something goes wrong.
+
+```layers
+Your customer | bKash or another wallet, Bank card, Bank app
+Your website | Order, Amount, Payment status
+Payment company | Payment page, Checks, Merchant panel, Settlement report
+Banks | The customer's bank, Settlement account, Your business account
+```
+
+**The customer's side** is the wallet or the bank that issued their card. If a card is declined, this is usually where the answer is.
+
+**Your website** knows the order and the amount. It asks for money and records what happened. It should never see a PIN, a one-time code or a full card number.
+
+**The payment company** shows the page where the customer pays, checks the payment and holds the records. This may be the wallet company itself or a gateway.
+
+**The banks** move the money. Under Bangladesh Bank's 2023 guidelines on merchant acquiring and escrow, [as The Daily Star reported them](https://www.thedailystar.net/business/economy/news/e-commerce-face-more-scrutiny-bb-makes-rules-stop-fraud-3428806), customers' payments go into special settlement accounts held with banks, and the seller is paid after the customer has the goods.
+
+## Direct wallet or payment gateway?
+
+You can connect to a wallet directly, or sign with a gateway that offers many methods through one connection.
+
+```compare
+Direct with one wallet | Through a payment gateway
+One method, such as bKash | Wallets, cards and bank payments together
+One agreement for each wallet you add | One agreement for all of them
+A payment page customers of that wallet know well | A page where the customer picks a method first
+A separate report for each wallet | One report, with the methods mixed together
+Suits a shop whose buyers nearly all use one wallet | Suits a shop with card buyers or larger orders
+```
+
+**bKash direct.** The customer chooses bKash on your site and is taken to a bKash page. There they enter the wallet number, a one-time code and their PIN. [bKash's FAQ for its payment gateway](https://developer.bka.sh/docs/faq) describes the ordinary checkout, and a tokenized version where a returning customer enters only the PIN. The second suits shops with frequent repeat orders. There is also a way to [reserve an amount first and charge it later](https://developer.bka.sh/docs/tokenized-auth-capture), which is handy for hotels and for orders where stock must be checked.
+
+**A gateway.** SSLCOMMERZ is one of several. Its customers pay by card, mobile wallet or bank, and you get one merchant panel. If you expect customers abroad to pay with foreign cards, ask about that separately, because it may need extra approval and carries more risk of disputes.
+
+Many shops start with one of these and add the other later. If you do, make sure your website records which company took each payment, or the monthly check becomes a guessing game.
+
+### What about "Send Money" to a personal number?
+
+It is quick, and a lot of small pages begin there. The weaknesses show as orders grow. A person has to match each payment by hand. The customer types the amount, so it can be wrong. There is no refund button. A personal account is also meant for personal use. If this is where you are today, treat it as temporary and check every payment in your own wallet history, never in the customer's screenshot.
+
+## The papers to prepare
+
+Providers have to know who they are paying. The 2023 guidelines tell them to collect the owner's identity, addresses, bank or wallet account numbers, licence, digital business ID and a list of what you sell.
+
+As an example, this is what [SSLCOMMERZ's onboarding page](https://sslcommerz.com/onboarding-requirements/) asks for from three kinds of business. We read it in December 2026.
+
+| Document | Sole proprietor | Limited company | Facebook merchant |
+| --- | --- | --- | --- |
+| Trade licence | Yes | Yes | Not listed |
+| Owner's or signatory's NID and photo | Yes | Yes | Yes |
+| TIN certificate | Yes | Yes | Not listed |
+| BIN or VAT certificate | Listed on part of the page | Yes | Not listed |
+| Company bank account and cheque leaf | Yes | Yes | Not listed |
+| Incorporation papers, memorandum, Form XII | No | Yes | No |
+| Digital Business Identification (DBID) | Yes | Yes | Yes |
+| Signed merchant enrolment form | Yes | Yes | Ask them |
+| Extra licence for medicine, travel and similar | If it applies | If it applies | Ask them |
+
+The page also asks for the same merchant name on every document. That is where many applications slow down. If the licence says "Rupa Fashion House" and the bank account says "Rupa Fashion", correct one of them before you apply.
+
+Very small sellers have another door. In 2022, [The Financial Express reported](https://thefinancialexpress.com.bd/trade/showing-trade-license-not-mandatory-for-small-traders-to-open-bank-accounts-1663504958) that Bangladesh Bank lets small traders open a personal retail account with an NID and proof of their work, without a trade licence. The report gave a monthly limit of BDT 10 lakh. Ask whether the figure still holds, and whether the account can be used on a website or only at a counter.
+
+### Your website is also checked
+
+A provider may look at your site before it switches on real payments. [SSLCOMMERZ's website conditions](https://sslcommerz.com/terms-and-conditions/) include these:
+
+- [ ] Terms, privacy policy and return policy linked in the footer
+- [ ] A refund timeline written in the return policy
+- [ ] An About page with company details
+- [ ] The registered address, matching the trade licence
+- [ ] The trade licence or TIN number shown
+- [ ] Delivery times for inside and outside Dhaka
+- [ ] Stock shown on the product page
+- [ ] An empty box at checkout that the customer ticks to accept the terms
+- [ ] A finished site, since demo or maintenance pages are refused
+
+Have these ready while the papers are being reviewed. A shop with a missing return policy can lose a week over two paragraphs of text.
+
+## The fees to ask about
+
+The percentage on each payment is the fee everyone compares. There are others.
+
+| Ask this | Why it matters |
+| --- | --- |
+| What is the percentage for each method? | Cards, wallets and American Express may differ |
+| Is there a setup fee or a yearly fee? | It changes the real cost for a small shop |
+| Is VAT added on top of the fee? | It appears on the invoice later |
+| Do I get the fee back when I refund? | If not, each refund costs you money |
+| What does a dispute cost, and who pays? | One expensive item can wipe out a week's profit |
+| Is there a minimum amount before you pay me? | Low sales could sit there for weeks |
+| Is there a charge to send money to my bank? | Small transfers feel it most |
+
+SSLCOMMERZ publishes a starting point. Its [pricing page](https://sslcommerz.com/pricing/), read on 28 December 2026, shows 2.5% for each successful transaction, 3.5% for American Express, and a one-time setup fee of BDT 25,500 that is not refunded. Your offer may differ, so use the written quote.
+
+We have not been able to confirm bKash's current merchant charges from a public page, so we give no figure here. Ask bKash for its rate in writing, along with any limits on your account type.
+
+When you compare two offers, use your own month. Take the number of online orders, the average amount and the share paid by card, then work out the total for a year with the setup fee included. A lower percentage with a large yearly charge can cost a small shop more.
+
+## From "paid" to money in the bank
+
+Here is the path of a single payment.
+
+```flow
+Customer pays | On the payment company's own page, by wallet or card
+Company tells your site | A message goes from their server to yours
+Your site checks | It asks the company to confirm the amount and the order
+Order is released | Your staff see it as paid and pack it
+Delivery is shown | The payment company may want proof before it pays you
+Settlement | The amount, less fees, reaches your business account
+```
+
+### Why your website has to check twice
+
+After paying, the customer's browser returns to your site. It is tempting to mark the order paid at that moment. That is unsafe in both directions. A clever visitor can open the "thank you" address without paying. An honest one can pay, lose their connection and never come back.
+
+So payment companies send a second message, from server to server. SSLCOMMERZ calls it an instant payment notification, and [its developer guide](https://sandbox.sslcommerz.com/docs) tells you to confirm each payment with a further request and to compare the amount and the order number with your own records. bKash offers a [query for the current state of a payment](https://developer.bka.sh/docs/query-payment) for the times when an answer never arrives.
+
+You do not need to know how to build this. You should ask your developer one question: "If a customer pays and closes the browser, what happens to the order?" A good answer mentions the server message and a check that runs again later.
+
+SSLCOMMERZ also marks a payment with a risk level. Its guide tells merchants to hold the service on a high-risk payment and verify the customer. Make sure somebody sees that flag before the parcel leaves.
+
+### When the money arrives
+
+Ask each provider these questions and save the reply:
+
+1. How many working days after payment, or after delivery, do you settle?
+2. Is it the same for cards and wallets?
+3. What proof of delivery do you need, and how do I send it?
+4. What can cause a hold?
+
+The third question comes from regulation. In June 2021, Bangladesh Bank told payment providers how to handle online orders, and [a law firm's summary](https://mahbub-law.com/bangladesh-bank-issues-guidelines-on-settling-payments-in-e-commerce-transactions) says some sellers must hand over delivery details, which the provider checks before it releases money. The 2023 guidelines continued in that direction. [SSLCOMMERZ's merchant terms](https://signup.sslcommerz.com/term-condition) also say the net amount is released on proof of delivery. Keep your courier's delivery records in order from the first day.
+
+A sudden jump in sales can cause a hold as well. The Daily Star's report says a provider must ask an online seller for an explanation when sales grow by more than 30% from one month to the next, with festival periods such as Eid left out. If you plan a large campaign, tell your account manager beforehand.
+
+### Match three lists every week
+
+Money goes missing quietly. A refund is counted twice, a payment is stuck, a fee is higher than you agreed. The way to notice is to compare three lists: paid orders in your store, the settlement report from the payment company, and the bank statement.
+
+An example with **made-up amounts**. In one week, a shop has 42 paid orders worth BDT 63,000. It has agreed a fee of 2.5%, and it refunded one order of BDT 1,500.
+
+| Line | Amount |
+| --- | --- |
+| Paid orders | BDT 63,000 |
+| Fee at 2.5% | - BDT 1,575 |
+| One refund | - BDT 1,500 |
+| **Expected in the bank** | **BDT 59,925** |
+
+If BDT 57,525 arrives, the gap is BDT 2,400. You look for an order of that amount and find one paid on Thursday night that will be settled next week. Write it down and tick it off when it comes. If nobody is watching, the same gap could be a real loss.
+
+Record the full sale of BDT 63,000 and the fee of BDT 1,575 as separate entries in your accounts. If you enter only what reached the bank, your sales will look smaller than they were and the cost of payments will be invisible. We go further into this in [double-entry ledgers in software](/blog/double-entry-ledger-in-software).
+
+## Refunds and disputes
+
+A refund is something you start. A dispute, often called a chargeback, is started by the customer through their bank.
+
+**Refunds.** Send the money back through the same method the customer used. The time limits differ:
+
+- bKash's developer documents give [60 days from the payment](https://developer.bka.sh/docs/refund-transaction), with up to 10 partial refunds.
+- SSLCOMMERZ says the customer sees the money [5 to 7 working days](https://sslcommerz.com/faq/) after you start the refund.
+- When a customer cancels after paying, Bangladesh Bank's 2023 policy requires the refund within three days, [according to The Business Standard](https://www.tbsnews.net/node/707838).
+
+Those last two do not measure the same thing, and your agreement may add its own terms. Ask your provider which clock applies to you, and start refunds on the day you agree to them.
+
+Decide who in your team may refund. One person requests it, another approves it, and the reason stays on the order. Keep enough money in the account too, since a provider may take refunds from your next settlement.
+
+> [!TIP]
+> Tell the customer the date you started the refund, the amount and the usual waiting time in one message. Most "where is my money" calls come from people who were only told "it is done".
+
+**Disputes.** A customer may tell their bank that they did not make the payment or never got the goods. SSLCOMMERZ says it will then ask for proof of delivery, and its terms allow a charge to be reversed within 180 days. They also make the merchant responsible for delivering to the address on the order and for keeping receipts. For expensive items paid by card, get a signature or a delivery code, and do not change the address after payment because of a phone call.
+
+## Keep card details away from your site
+
+There is an international security standard for anyone who handles card data, called PCI DSS. The council that runs it [explains the difference](https://www.pcisecuritystandards.org/faqs/1292/) between two designs. If the whole payment page comes from an approved payment company, the merchant's own duties are lighter. If any part of the card form comes from your website, they grow.
+
+For almost every shop the choice is easy: send the customer to the provider's page. Your designer may dislike leaving the site for a moment. It is still the better trade.
+
+The same caution applies in the inbox. Never ask for a PIN, a one-time code or a photo of a card, and tell customers that you never will.
+
+## Test it before the first real customer
+
+Providers give you a test system, often called a sandbox, where no real money moves. SSLCOMMERZ publishes test card numbers in its guide, and bKash has test addresses for its services. Ask your developer to show you each of these while you watch:
+
+1. A successful payment. The order becomes paid once, and one message goes out.
+2. A cancelled payment. The order stays unpaid, the item goes back on sale and the customer can try again.
+3. A failed payment, with a message that says what to do next.
+4. A payment where you close the browser before returning. The order should still become paid.
+5. The pay button pressed twice. There should be one charge.
+6. A changed amount. Your site should refuse to mark the order paid.
+7. A full refund, then a partial one. Both should appear on the order.
+
+After that, make one small real payment with each method, refund it, and wait until it has reached the bank or the wallet. Only then do you know the settlement account is right.
+
+```screen
+payment
+A checkout with several ways to pay, with sample data
+```
+
+## Keep cash on delivery beside it
+
+Online payment will not replace cash at once, and you do not need it to. Offer both. Put the wallet first for returning customers, and use a small advance for orders that carry more risk, which we describe in [cutting refused parcels](/blog/cash-on-delivery-returns). Then watch what people choose for a month before you spend money on offers.
+
+Every account in this guide should be in your business's name, with your own email and phone number on it. Your developer needs the technical keys. The login that can move money or change the bank account should stay with you.
+
+## What to do next
+
+This week, put your papers in one folder and read the business name on each of them aloud. Fix any difference first. Then send the fee questions and the settlement questions to two providers, and compare the written answers using last month's sales.
+
+If your store already runs on [StoreOS](/products/storeos), you can connect bKash, SSLCOMMERZ and other gateways with your own merchant account on a paid plan. For a website, an app or a system that needs its own connection, see how we handle [payments and integrations](/services/payments-integrations). The agreement and the money stay between you and the payment company. We build the part in the middle and test it with you.

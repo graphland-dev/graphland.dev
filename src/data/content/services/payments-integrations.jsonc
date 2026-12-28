@@ -1,0 +1,143 @@
+// services/payments-integrations
+{
+  "slug": "payments-integrations",
+  "order": 90,
+  "title": "Payments and integrations",
+  "group": "systems",
+  "icon": "plug",
+  "screen": "payment",
+  "tagline": "bKash, SSLCOMMERZ, couriers and SMS connected to your system, with records that match.",
+  "summary": "We connect your site, app or office software to payment gateways, couriers, messaging and accounts. We plan for the failed callback and the late refund as well as the payment that works.",
+  "body": "Taking a payment on a test page is quick. The work is in what happens when a customer pays with bKash and closes the browser before your site hears about it. The money has moved and the order still says unpaid. Then the customer calls.\n\nWe build for that call. The server asks the gateway for the result and does not rely on the customer's browser. Each payment has one reference that can be searched. A payment that is still unclear is checked again later, and a daily list shows any transaction where your records and the gateway's do not agree.\n\nOne early decision is whether to connect directly to a wallet such as bKash or to use a gateway like SSLCOMMERZ, which brings cards, bank payments and several wallets into one connection. The gateway means one contract, one report and less code. A direct connection can give a smoother payment screen for the method most of your customers use, and it is a second system to maintain. Many businesses start with the gateway and add a direct wallet when volume justifies it. Fees are set in your agreement with the provider, so ask each one for a current quote.\n\nThe merchant account must be in your company's name, and approval depends on your papers. Apply before we start building. We can test in the provider's sandbox while you wait, but you cannot take real money until approval arrives.\n\nCouriers, SMS, accounting software and government or bank files follow the same pattern. We read the provider's documentation, find out how it fails, and keep the connection in its own part of your system. If you change couriers next year, the order screen stays the same. We used this approach for DineBD, where maps, phone codes, file storage and bKash payouts each sit behind a separate small service.",
+  "highlights": [
+    "Payment results confirmed on the server",
+    "A daily list of transactions that do not match",
+    "Merchant accounts in your name",
+    "Each provider kept separate, so it can be replaced"
+  ],
+  "capabilities": [
+    {
+      "group": "Payments",
+      "items": [
+        {
+          "title": "bKash and SSLCOMMERZ",
+          "text": "Checkout, result checks and refunds, where your merchant account allows them."
+        },
+        {
+          "title": "Payouts",
+          "text": "Payments to riders, sellers or partners, with an approval step and a record."
+        },
+        {
+          "title": "Matching",
+          "text": "Orders, gateway records and bank deposits compared."
+        }
+      ]
+    },
+    {
+      "group": "Delivery and messages",
+      "items": [
+        {
+          "title": "Couriers",
+          "text": "Parcel booking, status updates and cash on delivery amounts."
+        },
+        {
+          "title": "SMS and WhatsApp",
+          "text": "Phone codes and order updates, with delivery results saved."
+        }
+      ]
+    },
+    {
+      "group": "Business systems",
+      "items": [
+        {
+          "title": "Accounting sync",
+          "text": "Sales and payments sent to your accounts without retyping."
+        },
+        {
+          "title": "Legacy systems",
+          "text": "File imports or a small connector when the old software has no API."
+        },
+        {
+          "title": "Webhooks",
+          "text": "Signed messages received once, even if the provider sends them three times."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Check access",
+      "text": "We confirm which accounts, documents and approvals you need, and you apply."
+    },
+    {
+      "title": "Test the failures",
+      "text": "We try declined, late and repeated payments in the sandbox."
+    },
+    {
+      "title": "Connect",
+      "text": "The integration goes to staging, then to live with a small real transaction."
+    },
+    {
+      "title": "Match the first days",
+      "text": "We compare the first days of live records with the provider's report."
+    }
+  ],
+  "deliverables": [
+    "The working integration, live in your accounts",
+    "A screen or report for transactions that do not match",
+    "Source code and setup notes",
+    "A guide for staff on refunds and unclear payments"
+  ],
+  "good_fit": [
+    "Staff check a wallet statement by hand to confirm orders",
+    "You sell on a site and retype sales into accounts",
+    "You pay many riders, sellers or partners"
+  ],
+  "not_fit": [
+    "You want bKash on a small shop. StoreOS already connects it.",
+    "You do not have a trade licence or bank account yet. Providers will ask for papers before anything technical matters."
+  ],
+  "timeline": "The technical work is usually planned in days to weeks per provider. The total depends on provider approval, which can take longer than the code.",
+  "tools": [
+    "bkash",
+    "sslcommerz",
+    "nodejs",
+    "nestjs",
+    "redis",
+    "whatsapp"
+  ],
+  "package_slugs": [],
+  "work_slugs": [
+    "dinebd",
+    "storeos"
+  ],
+  "product_slugs": [
+    "storeos",
+    "waland"
+  ],
+  "related": [
+    "ecommerce",
+    "backend-apis",
+    "accounting-pos"
+  ],
+  "faqs": [
+    {
+      "q": "Do you hold our customers' money?",
+      "a": "No. The provider pays into your own account. We connect the systems and never stand between you and the payment."
+    },
+    {
+      "q": "Which gateway should we choose?",
+      "a": "It depends on how your customers pay and what each provider quotes you. SSLCOMMERZ covers many methods in one contract. A direct bKash connection suits a business where most customers use bKash."
+    },
+    {
+      "q": "Is there a fixed price?",
+      "a": "There is no separate package for one integration. We quote after reading the provider's documentation. Payment integration is included in the e-commerce store package."
+    },
+    {
+      "q": "Can you connect software that has no API?",
+      "a": "Often, through file exports or a small program beside it. It is less dependable than an API, and we will explain the limits before you decide."
+    }
+  ],
+  "seo_title": "bKash, SSLCOMMERZ and API integration | Graphland",
+  "seo_description": "Payment gateways, couriers, SMS and accounting connected to your system, with failed and repeated payments handled. For businesses in Bangladesh."
+}

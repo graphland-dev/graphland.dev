@@ -1,0 +1,18 @@
+// packages/bug-fixing
+{
+  "slug": "bug-fixing",
+  "order": 70,
+  "name": "Bug Fixing & Maintenance",
+  "summary": "An experienced engineer works on your bug, broken build or production problem, billed by the hour.",
+  "service_slug": "support",
+  "price": 1500,
+  "currency": "BDT",
+  "unit": "hour",
+  "badge": null,
+  "features": [
+    "Triage & root-cause analysis",
+    "Production hot-fixes",
+    "Performance profiling",
+    "Hourly reporting & time logs"
+  ]
+}

@@ -1,0 +1,76 @@
+// industries/software-startups
+{
+  "slug": "software-startups",
+  "order": 60,
+  "title": "Software startups",
+  "icon": "rocket",
+  "screen": "webapp",
+  "tagline": "A first release, a second pair of hands or an honest review of the code you have.",
+  "summary": "We build and run our own software products from Dhaka, so we know the bills and support messages that come after launch. We help founders decide what to build first and what to leave.",
+  "body": "A founder usually comes to us with a long feature list and a short budget. The useful conversation is about the one customer who would pay next month and the single thing they need the software to do.\n\nWe have to make these choices for our own software. StoreOS, Banik, Flame and waland are our products, and we answer their support messages and pay for their hosting. When we suggest a simpler design, we are thinking about who will maintain it a year from now.\n\nYou need to decide how you will work with us. In a fixed project, we agree a scope and a price, and new ideas wait or are quoted separately. It protects a small budget and suits a first release. Working by the hour lets you change direction each week, and the total is harder to predict. Early on, choose the fixed scope and keep it small.\n\nYou also need to think about hiring. If you plan to bring development inside, tell us which technology your future team will know. We will use common tools, write notes as we go and hand over to your first developer. On full payment the final deliverables are yours. Open-source libraries and tools we already had stay with their owners.",
+  "problems": [
+    {
+      "title": "The first version keeps growing",
+      "text": "Each week adds a feature, and no customer has used the product.",
+      "icon": "clock"
+    },
+    {
+      "title": "Code from three freelancers",
+      "text": "It runs, and every change breaks something in another corner.",
+      "icon": "bug"
+    },
+    {
+      "title": "Keys in the group chat",
+      "text": "Passwords for the live server are in messages to people who have left.",
+      "icon": "key"
+    }
+  ],
+  "systems": [
+    {
+      "title": "MVP and SaaS build",
+      "text": "Sign-in, billing, an admin dashboard and the one flow that proves the idea.",
+      "service_slug": "web-apps"
+    },
+    {
+      "title": "Product design",
+      "text": "A clickable prototype to show customers and investors before you build.",
+      "service_slug": "ui-ux-design"
+    },
+    {
+      "title": "Code review and rescue",
+      "text": "A written report on an existing codebase, with risks in order.",
+      "service_slug": "support"
+    },
+    {
+      "title": "Release pipeline",
+      "text": "Staging, tests, monitoring and backups from the first month.",
+      "service_slug": "cloud-devops"
+    }
+  ],
+  "work_slugs": [
+    "storeos",
+    "banik"
+  ],
+  "product_slugs": [
+    "envland",
+    "waland",
+    "naiveform",
+    "storeos"
+  ],
+  "faqs": [
+    {
+      "q": "Will you sign an NDA?",
+      "a": "Yes, we can sign a mutual NDA on request. Tell us before you share the details."
+    },
+    {
+      "q": "Can you join our existing team?",
+      "a": "Yes, for a defined part of the product or by the hour. We work in your repository and follow your review process."
+    },
+    {
+      "q": "How much is a first release?",
+      "a": "The SaaS MVP package is BDT 500,000, and the design package is BDT 80,000 if you want a prototype first. A different scope gets its own quote."
+    }
+  ],
+  "seo_title": "MVP and SaaS development for startups | Graphland",
+  "seo_description": "First releases, product design, code reviews and release pipelines for founders, from a Dhaka company that runs its own software products."
+}

@@ -1,0 +1,316 @@
+---
+slug: multi-tenant-saas-design
+title: "Multi-tenant SaaS design: how to keep each customer's data apart"
+excerpt: One product, many customers, and one mistake that can show a stranger someone else's orders. How to choose a data model, use row-level security, and test the boundary everywhere data travels.
+category: Engineering
+tags:
+  - SaaS
+  - PostgreSQL
+  - Security
+  - Architecture
+featured: false
+service_slugs:
+  - web-apps
+  - backend-apis
+  - cloud-devops
+product_slugs:
+  - storeos
+seo_title: "Multi-tenant SaaS design: keeping customer data apart"
+seo_description: Shared tables, schemas or separate databases? A guide to multi-tenant SaaS design with PostgreSQL row-level security, tenant lookup, limits, jobs, files and tests.
+published_at: "2026-12-28"
+faqs:
+  - q: What is a tenant in SaaS?
+    a: A tenant is one customer account whose data must stay separate from the others, usually a company or a shop. A tenant can have many users, and one person can belong to several tenants.
+  - q: Which multi-tenant model should a new SaaS product use?
+    a: For most first releases, use shared tables with a tenant key on every row, and row-level security in PostgreSQL as a second check. Move to a database for each customer only when a contract, a regulation or their size demands it.
+  - q: Is row-level security enough on its own?
+    a: No. It protects rows in PostgreSQL when the application connects with a normal role and sets the tenant correctly. It does not protect caches, files, search indexes, logs or background jobs, and superusers bypass it.
+  - q: Does row-level security slow queries down?
+    a: The policy adds a condition to each query, much like a WHERE clause you would write yourself. Put the tenant key first in your indexes, and compare query plans with your own data before and after.
+  - q: Can I move one customer to their own database later?
+    a: Yes, if every table has a tenant key, IDs do not clash between databases and the application looks up where each tenant lives. Try the move with a test tenant early, because the first attempt will show you what you forgot.
+---
+
+A shop owner logs in to your product on a Sunday morning and sees 14 orders from a shop they have never heard of. Names, phone numbers, addresses. You find the cause in ten minutes: a new report was missing one condition in its query. Explaining it to both shops will take much longer.
+
+That is the main risk of multi-tenant software, where many customers, called tenants, share one running product. Sharing is why the product can be cheap to run and why every customer gets a fix on the same day. It also means that the walls between customers are made of code.
+
+**For most new products, put all tenants in shared tables with a tenant key on every row, make the database enforce that key as well as the application, and write tests that try to cross the boundary.** Give a customer a separate database or their own deployment when there is a clear reason, such as a contract, a law or their size.
+
+The rest of this post explains the choices and shows where data leaks outside the database. The SQL and TypeScript were run on PostgreSQL 18. They are a general example, and not the code of any product of ours.
+
+## Three ways to divide the data
+
+Think of a storage building. You can put everyone's boxes in one large hall with a name on each box. You can give each customer a locked room in the same building. Or you can rent each of them a building of their own.
+
+| | Shared tables with a tenant key | A schema for each tenant | A database for each tenant |
+| --- | --- | --- | --- |
+| Where the wall is | A column on every row | A namespace in one database | A separate database and login |
+| Adding a customer | Insert a row | Create all the tables again | Create a database and a connection |
+| Changing a table | One migration | One migration for each schema | One migration for each database |
+| Restoring one customer | Hard, you must pick out their rows | Possible with care | Simple |
+| Reports across customers | Easy | Awkward | Needs a separate copy |
+| A forgotten condition | Leaks data unless the database also checks | Usually reads the wrong schema or fails | Reads one customer only |
+| Suits | Many small and similar customers | A modest number who need some distance | Few large customers, or strict contracts |
+
+These can be mixed. Microsoft's guide to [tenancy models](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models) describes isolation as a spectrum, and includes the arrangement many products reach in the end: most customers share, and a few who need more get their own.
+
+A schema for each tenant looks like a comfortable middle. In practice it brings much of the work of both sides. With 600 customers and 80 tables you have 48,000 tables, and every migration runs 600 times and can fail on number 412. It fits when the number of customers is small and will stay small.
+
+Our usual advice is the first column. The second and third make the wall easier to see, and you pay for that on every release.
+
+## Shared tables, done carefully
+
+Every table that belongs to a customer gets a `tenant_id`, and so does every key and every foreign key. This last part is often skipped, and the example below shows why it should not be.
+
+```sql
+create table tenants (
+  id   uuid primary key default gen_random_uuid(),
+  name text not null
+);
+
+create table products (
+  tenant_id uuid not null references tenants (id),
+  id        uuid not null default gen_random_uuid(),
+  sku       text not null,
+  primary key (tenant_id, id),
+  unique (tenant_id, sku)
+);
+
+create table orders (
+  tenant_id  uuid not null references tenants (id),
+  id         uuid not null default gen_random_uuid(),
+  product_id uuid not null,
+  primary key (tenant_id, id),
+  foreign key (tenant_id, product_id) references products (tenant_id, id)
+);
+
+alter table products enable row level security;
+alter table products force row level security;
+create policy tenant_only on products
+  using (tenant_id = current_setting('app.tenant_id')::uuid);
+
+alter table orders enable row level security;
+alter table orders force row level security;
+create policy tenant_only on orders
+  using (tenant_id = current_setting('app.tenant_id')::uuid);
+
+create role app_user login nosuperuser nobypassrls;
+grant select, insert, update, delete on products, orders to app_user;
+```
+
+Several things in this schema are there for a reason.
+
+The unique rule is `(tenant_id, sku)`. If you make `sku` unique on its own, two shops cannot both sell `TEA-1`. The error message would also tell the second shop that somebody else already does.
+
+The foreign key from orders to products includes the tenant. We tried the simpler version with only a product id, and PostgreSQL let shop B create an order that pointed at a product of shop A. The documentation explains it: foreign key and unique checks [always bypass row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html). With the tenant inside the key, the same attempt fails.
+
+The primary key starts with `tenant_id`, so one shop's rows are found together through the index. Most queries in this kind of product ask about one shop.
+
+### What row-level security adds
+
+Your application should add `where tenant_id = ...` to its queries, preferably in one shared data layer. Row-level security, or RLS, is the second lock. The [PostgreSQL manual](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) covers it in detail. A policy is a condition that the database applies to every query on the table, including the one your colleague writes in a hurry on Thursday.
+
+The exceptions matter as much as the rule.
+
+- Superusers and roles with `BYPASSRLS` skip every policy.
+- A table's owner normally skips them too, unless you add `force row level security`, as we did above.
+- If RLS is on and no policy exists, nothing is visible. That is a safe default.
+- A normal view runs with the rights of the person who created it. Use the [`security_invoker`](https://www.postgresql.org/docs/current/sql-createview.html) option if the view should respect the caller's policies.
+- When a table has several ordinary policies, a row needs to pass [only one of them](https://www.postgresql.org/docs/current/sql-createpolicy.html). A generous second policy can therefore open what the first one closed.
+
+So let the application connect as `app_user`, which owns nothing. Keep a different role for migrations. If your app connects as the owner or a superuser today, turning on RLS may change nothing at all, and your tests may still be green.
+
+### Setting the tenant for each request
+
+The policy reads a setting called `app.tenant_id`. Set it inside a transaction, so that it disappears when the transaction ends.
+
+```ts
+import postgres from "postgres";
+
+const sql = postgres(process.env.APP_DATABASE_URL!);
+
+export function withTenant<T>(
+  tenantId: string,
+  work: (tx: postgres.TransactionSql) => Promise<T>,
+) {
+  return sql.begin(async (tx) => {
+    await tx`select set_config('app.tenant_id', ${tenantId}, true)`;
+    return work(tx);
+  });
+}
+```
+
+The `true` in [`set_config`](https://www.postgresql.org/docs/current/functions-admin.html) means "for this transaction only". Web applications reuse a small pool of database connections. A setting that outlives its transaction would still be there when the next customer's request picks up the same connection. If you use PgBouncer in transaction mode, session-level `SET` is [listed as unsupported](https://www.pgbouncer.org/features.html) for the same reason.
+
+We tested what happens when a developer forgets `withTenant`. On a new connection, PostgreSQL raised an error because the setting did not exist. On a connection used earlier, the setting was an empty string and the conversion to `uuid` failed. Both are the result you want: an error in the log, and no rows on a screen.
+
+There is a cost here too. Every read now runs in a transaction, and a developer who opens the database by hand must set the tenant first. We think it is worth it.
+
+## Finding the tenant
+
+Before any of this works, each request needs an answer to one question: whose data is this? Different callers are identified in different ways.
+
+```flow
+Request arrives | From a browser, an app or another server
+Identify | Domain, session or API key names a tenant
+Verify | The server checks that the caller belongs there
+Set | The tenant is fixed for the whole request
+Work | Queries, cache, files and jobs all use it
+```
+
+### By domain
+
+A public shop page has no logged-in user, so the address decides. `rahim.example.com` or the shop's own domain maps to a tenant in a table. Accept only domains whose ownership has been checked, and give an unknown domain an error page. Never fall back to a default tenant. In [StoreOS](/products/storeos), our shop platform, each shop has an address of its own and can connect a custom domain on a paid plan.
+
+### By session
+
+In an admin console, a person logs in and may belong to several tenants. The one they chose can appear in the URL, but it is only a request. The server must look up their membership on each call, since someone may have been removed from the team an hour ago.
+
+### By API key
+
+Tie each key to one tenant and work out the tenant from the key. The [StoreOS documentation](https://storeos.dev/docs/guides/api-keys) describes this publicly: the gateway finds the store from the key and ignores a tenant header sent by the caller. Keys also carry read or write scopes, so a stock display does not need the right to change prices. Store a hash of the key, show the full key once and allow it to be revoked.
+
+### The rule behind all three
+
+It is stated in OWASP's [multi-tenant security cheat sheet](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html): **treat a tenant ID sent by the client as a selection, and check it against an identity that your server has verified.** If the tenant is missing, stop.
+
+Be careful with what you say when the check fails. If shop B asks for an order that belongs to shop A, answer "not found". Answering "forbidden" confirms that the order exists.
+
+## The places outside the database
+
+Teams protect the tables and then leak through something else. Go through the whole path of a request.
+
+```layers
+Edge | Domain lookup, API keys, Per-tenant limits
+Application | Verified tenant, Permissions, Data layer
+Side paths | Cache, Queues, Files, Search, Email, Logs
+Database | Tenant keys, Row-level security, Backups
+```
+
+### Caches
+
+A cache key without a tenant is a common way to leak. `product:42` or `settings` will one day be filled by shop A and read by shop B. Build keys in one function that requires a tenant, for example `t:{tenant}:product:42`, and do not let anyone write raw keys.
+
+Look at the caches you do not control as well. If a CDN stores a page by its path and ignores the host name, two shops share one `/cart`. Private pages should not be stored in a shared cache at all.
+
+### Background jobs
+
+A job has no browser, session or domain. Put the tenant ID in the job when you create it, and have the worker start with the same `withTenant` step as a web request.
+
+Check again when the job runs. A report scheduled on Monday may run on Friday, after the customer has closed their account or the person who asked has left the company. Nightly jobs that loop over all tenants should handle each one in its own transaction, so that one shop's bad data does not stop the rest.
+
+### Files
+
+Store files under a tenant prefix, such as `tenants/{id}/invoices/118.pdf`, and keep the bucket private. The prefix helps you organise, but it does not decide who may read. Your server should check the tenant and the permission, then create a link that expires.
+
+Watch the uploads too. A file name typed by a user should never become part of the path without cleaning.
+
+### Search, email and logs
+
+A separate search engine knows nothing about your PostgreSQL policies. Add the tenant filter on the server, in one place. In email, the sender's name, the logo and the links must all come from the same tenant. In logs, record the tenant ID with every line, and leave out the personal data. When someone reports a problem, you want to filter by shop without reading their customers' addresses.
+
+## Limits for each tenant
+
+One shop imports 90,000 products on the morning of another shop's Eid sale. Nothing leaks, but the second shop's checkout becomes slow. This is known as the noisy neighbour problem, and separate rows do nothing for it.
+
+Limits come in two kinds, and it helps to keep them apart in the code.
+
+Plan limits are part of what you sell: how many products, staff accounts or messages. StoreOS, for example, lists 50 products on its free plan and 550 on Silver on its [public site](https://storeos.dev). Check these on the server when something is created. Lock the tenant's row before you count, or two requests at the same moment can both slip under the limit.
+
+Safety limits protect the system: requests per minute, rows per export, running jobs, and time per query. Set them for each tenant as well as for each user and IP address. Return status 429 with a `Retry-After` header, so a well-made client knows when to come back. For queues, allow each tenant a fixed number of running jobs. The big import still finishes, a little later, and everyone else's messages go out on time.
+
+Measure usage by tenant from the start, even if you do not enforce anything yet. You will need those numbers to choose sensible limits, and to see which customer costs more than they pay.
+
+## Exports and deletion
+
+A customer will ask for all their data, and one day a customer will leave. Both are much easier if every table has a tenant key.
+
+Keep a list of every table and storage location that holds tenant data, in the code, where a test can check it. The export walks through the list and writes files that other software can open. The deletion walks through the same list. A new table that is missing from the list should fail the build.
+
+For deletion, work in steps.
+
+1. Disable the account, revoke its keys and stop its jobs.
+2. Offer a final export and wait for a period stated in your terms.
+3. Delete rows, files, cache entries and search records.
+4. Keep only what the law makes you keep, such as invoices, and write down why.
+5. Record that it was done, without keeping the data in the record.
+
+Backups are the part that people forget to explain. You usually cannot remove one customer from last week's backup. Say in your terms how long backups live, and keep a list of deleted tenants, so that restoring an old backup does not bring them back to life.
+
+Test the opposite case as well: a customer deletes something by accident and wants yesterday's data. With shared tables, you restore the backup to a separate database, copy out that one tenant's rows and load them back. Practise this once before anyone needs it.
+
+## Tests that try to cross the wall
+
+Ordinary tests check that shop A can see its products. You also need tests in which shop B tries to reach them and fails. Here is the shape of one.
+
+```ts
+test("tenant B cannot read, change or point at tenant A's product", async () => {
+  await withTenant(b, async (tx) => {
+    expect(await tx`select * from products where id = ${aProduct}`).toHaveLength(0);
+    const changed = await tx`update products set sku = 'X' where id = ${aProduct}`;
+    expect(changed.count).toBe(0);
+  });
+
+  const steal = withTenant(b, (tx) =>
+    tx`insert into orders (tenant_id, product_id) values (${b}, ${aProduct})`);
+  await expect(steal).rejects.toThrow("foreign key");
+
+  const plant = withTenant(b, (tx) =>
+    tx`insert into products (tenant_id, sku) values (${a}, 'FAKE')`);
+  await expect(plant).rejects.toThrow("row-level security");
+});
+```
+
+It covers reading, changing, pointing at another tenant's row, and planting a row in another tenant's account. Run it with the same database role as production. A test that connects as a superuser proves nothing, because RLS does not apply.
+
+Then add a test that watches the schema. This query lists tables that have a `tenant_id` column without enforced row security.
+
+```sql
+select c.oid::regclass as table_name
+  from pg_class c
+  join pg_attribute a on a.attrelid = c.oid
+                     and a.attname = 'tenant_id' and not a.attisdropped
+ where c.relkind in ('r', 'p')
+   and not (c.relrowsecurity and c.relforcerowsecurity);
+```
+
+It should return no rows. When we added a careless table to our example, it was caught on the next run. The query cannot see a table where someone forgot the `tenant_id` column altogether, so compare all tables with the list you keep for exports.
+
+Repeat the idea one level up, through the API. Create two tenants with similar data. Log in as the second, and call every endpoint with IDs that belong to the first. Expect "not found" each time. Include the less visible doors: file links, exports, search, webhooks and the endpoint behind the autocomplete box.
+
+> [!WARNING]
+> Your own support tools cross the wall by design. An "open as customer" button should need a separate permission, ask for a reason, show a clear banner and leave a record that the customer could be shown.
+
+## When a customer should have their own deployment
+
+Some requests for "our own server" come from habit, and a clear explanation of your walls will settle them. Others are real.
+
+```compare
+Stay shared | Give them their own
+They want assurance about privacy | A contract or regulator requires separation
+Their load is normal for the product | Their load regularly slows other customers
+They want a feature that others could use | They need changes no other customer should get
+They accept your release dates | They must control when updates happen
+The plan price covers the service | They will pay for hosting and extra operations
+```
+
+A separate deployment multiplies the daily work: monitoring, backups, certificates, migrations and support. Microsoft's guide makes the same warning about cost, and advises keeping one codebase. Follow that advice firmly. **A separate deployment should run the same version of the same code with different settings.** The day you copy the repository for one customer, you own two products.
+
+To keep the option open, store the location of each tenant in a small table: tenant, region, database. Even if every row says the same thing today, your code learns to ask. Use IDs that cannot clash, such as UUIDs, and the move becomes an export and an import that you have already tested.
+
+Sometimes a single-customer system is the right design from the first day. We built the [Marco Polo hotel system](/work/marco-polo-hms) for one property, with no tenant switcher, because it follows the way that hotel works. A tenant key there would have added work and helped nobody.
+
+## What to do next
+
+If you are starting, make these decisions before the first customer signs up, because they are hard to add later:
+
+- [ ] `tenant_id` is on every customer table, and in the unique and foreign keys.
+- [ ] The application uses a database role that owns nothing.
+- [ ] One function sets the tenant, and it stops when there is none.
+- [ ] Cache keys, file paths and jobs cannot be created without a tenant.
+- [ ] The crossing tests run on every change.
+
+If you already have customers, begin with the tests. Create two sample tenants and spend an afternoon trying to reach one from the other. Fix what you find, then add row-level security one table at a time, starting with the table that would hurt most.
+
+Our [StoreOS case study](/work/storeos) shows how these ideas fit into one product. If you are planning a product of your own, our [web app service](/services/web-apps) covers this kind of design, and we are glad to [read through your plan](/contact) first.

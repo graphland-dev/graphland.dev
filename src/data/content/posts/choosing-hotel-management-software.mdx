@@ -1,0 +1,249 @@
+---
+slug: choosing-hotel-management-software
+title: "Choosing hotel management software: a guide for hotel owners in Bangladesh"
+excerpt: Follow one guest from booking to the owner's report, and you will know what to test. A plain guide to demos, data, power cuts, VAT invoices, attendance and accounts, and to buying or building.
+category: Operations
+tags:
+  - Hotels
+  - Hotel software
+  - Accounting
+  - Buying guide
+featured: false
+service_slugs:
+  - internal-tools
+  - accounting-pos
+seo_title: "Hotel management software in Bangladesh: how to choose"
+seo_description: How to choose hotel management software in Bangladesh. What to test in a demo, questions about data, offline use, VAT invoices, attendance and accounts.
+published_at: "2026-12-28"
+faqs:
+  - q: What is hotel management software?
+    a: It is the system a hotel uses to take bookings, check guests in and out, keep each guest's bill and close the day. Many people call the front desk part a PMS, short for property management system. Larger systems also cover the restaurant, stock, staff and accounts.
+  - q: Does a small hotel need it?
+    a: A guest house with a few rooms can manage with a good register and a shared calendar. Software starts to help when more than one person takes bookings, when guests charge meals to the room, or when companies stay now and pay later.
+  - q: Can hotel software issue a VAT invoice in Bangladesh?
+    a: Some systems can. Ask the seller to print a Mushak-6.3 with your details, and show the printout to your VAT consultant before you sign. Rates and forms change, so ask who updates the system when they do.
+  - q: Should I choose cloud software or software installed at the hotel?
+    a: Cloud software lets you see the hotel from anywhere, and the provider handles backups. Installed software keeps working without the internet, but someone must look after the computer and the backups. Many hotels do well with a cloud system, two internet connections and a written plan for outages.
+  - q: How long should I run the old register beside the new system?
+    a: Plan for one full month, including a month-end close. Compare the two every day and write down the reason for each difference. Stop the register when a whole week passes without one.
+---
+
+It is one in the morning. A guest wants to leave early for the airport. The night clerk opens the register, adds two nights and a dinner, and forgets the laundry slip that is still in a drawer behind the desk. The guest pays and goes. At noon you ask how much the hotel earned yesterday, and three people give you three answers.
+
+Good hotel software fixes that moment. **Choose the system that can take one real guest from booking to your morning report without anyone copying a number by hand.** The number of features on the brochure matters far less. For most hotels a ready-made product is the right first choice. Consider a custom system when your way of working, your mix of businesses or your reports do not fit any product you have tried.
+
+This guide follows one guest through the hotel, and then turns that walk into a demo script and a list of questions. We are a software company that built a hotel system for one property, so we have an interest here. We will say where a ready product is the better buy.
+
+## Follow one guest
+
+Take a sample guest who stays two nights in March. The room costs BDT 4,000 a night. They pay a deposit of BDT 2,000 when booking, eat one dinner for BDT 1,200 and send laundry for BDT 300. To keep the sums short, VAT and service charge are left out here.
+
+```flow
+Booking | Dates, room type, rate and deposit are recorded
+Check-in | ID is taken, a room is given, a bill opens
+Stay | Dinner and laundry join the same bill
+Night audit | Tonight's room charge is added and the day closes
+Checkout | One bill, less the deposit, paid or sent to a company
+Owner's report | Income, cash, dues and occupancy for the day
+```
+
+### Booking
+
+The clerk needs to see which rooms are free on both nights, and the system must refuse to sell the same room twice for the same night. That sounds basic. Test it anyway, with two people booking at the same time.
+
+The BDT 2,000 deposit is the first interesting moment. The hotel has the cash, but it has not earned anything yet. If the guest cancels, you may have to give it back. The system should hold the deposit as money owed to the guest until they stay. If it shows up as March income on the day of booking, your reports will be wrong from the first day.
+
+### Check-in
+
+The clerk records the guest's ID, gives them a room and opens a **folio**, which is the running bill for the stay. A returning guest should not have to spell their name again.
+
+Foreign guests bring a legal duty as well. Section 7 of the [Foreigners Act, 1946](https://bdlaws.minlaw.gov.bd/act-details-216.html) says that whoever keeps premises offering paid lodging must submit prescribed information about foreign guests, and must keep a record that is open to police inspection. Ask your local police station what they want and in which form today, then ask the seller to produce that list from the system.
+
+### The stay
+
+Dinner is served in the restaurant and the laundry is counted in the basement. Both bills must reach the folio while the guest is still in the building. **The place where hotels lose money is the gap between departments**, such as the slip in the drawer.
+
+Look at how a waiter charges a meal to a room. The screen should show the guest's name for that room number, so the waiter can confirm it. It should refuse a room whose guest has already checked out.
+
+### The night audit
+
+A hotel never closes, so somebody has to decide when one business day ends. The night audit does that. Rooms are charged for the night, cashiers count their drawers, open problems are settled and the date moves forward.
+
+For a picture of a full version, read the [end of day procedures](https://docs.oracle.com/en/industries/hospitality/opera-cloud/23.1/ocsuh/c_endofday_procedures.htm) in Oracle's OPERA Cloud manual. It checks for arrivals who never came and departures who never left, closes the cashiers, updates the business date and then posts the room and tax charges. It also states that charges are not duplicated if the procedure runs more than once. A small hotel needs fewer steps, but it needs that last promise. Night clerks press buttons twice.
+
+### Checkout
+
+Our guest's bill is two nights at 4,000, a dinner at 1,200 and laundry at 300. That is BDT 9,500. With the deposit taken off, they owe BDT 7,500.
+
+They may pay part in cash and part by card or bKash. They may work for a company that settles once a month. In the second case the bill moves to the company's account, which hotels call the **city ledger**. The guest leaves and the debt stays, under the right name.
+
+### The owner's report
+
+Here is what a correct system would show for this one guest.
+
+| Day | Income earned | Money received | Still owed by the guest |
+| --- | --- | --- | --- |
+| Day of booking | 0 | 2,000 | Hotel holds a 2,000 deposit |
+| First night | 5,200 (room 4,000, dinner 1,200) | 0 | 3,200 |
+| Second night | 4,300 (room 4,000, laundry 300) | 0 | 7,500 |
+| Checkout | 0 | 7,500 | 0 |
+| **Total** | **9,500** | **9,500** | **0** |
+
+The two totals agree at the end, yet no single day matches. Earned income and received money are different facts, and an owner needs both. If a system shows you only "today's sales", ask which one it means.
+
+## Run the demo yourself
+
+A seller will show you the screens that look best. Bring your own script instead. Send it two days before the meeting, so that nobody can say they were not ready, and ask to hold the mouse for part of it.
+
+Use the guest above, then add the awkward cases. Every hotel has them, and a demo rarely shows them.
+
+| Test | What you want to see |
+| --- | --- |
+| Two clerks book the last room for the same night | The second one is refused with a clear message |
+| A guest moves to another room on the second day | One bill, with the right rate for each night |
+| A guest stays one more night | The rate and the availability both change |
+| Run the night audit twice | No second room charge |
+| A dinner was charged to the wrong room | It can be moved, and the system shows who moved it |
+| A guest leaves without paying for the minibar | The late charge can be added and followed up |
+| A company guest checks out | The bill goes to the company, with the guest's name on it |
+| The company pays only half | The balance and its age are correct |
+| A clerk gives a 30% discount | It needs permission, or at least a reason and a name |
+| A cancelled booking had a deposit | The refund or forfeit is recorded properly |
+| Yesterday's cash is BDT 500 short | The shortage is recorded, and yesterday's figures stay put |
+| You ask for last month's report again | It gives the same numbers as last month |
+
+Score each test as done with the normal screens, done with a workaround, or not possible. Be strict with "we can add that". A promised feature is worth something only when it has a date and a price in the contract.
+
+> [!TIP]
+> Bring the night clerk to the demo and let them try the checkout. They will use this system at one in the morning, tired, with a taxi waiting outside. Their opinion counts for more than ours, or the seller's.
+
+## Questions about your data
+
+Your guest list, rates and history belong to your hotel. The software only keeps them. Ask these questions before you talk about the price.
+
+- Can I export everything today, without asking you? That means guests, stays, bills, payments and company balances, in files that open in a spreadsheet. Ask to see the export during the demo, then open the file.
+- What happens to my data if I stop paying? Get the number of days in writing.
+- Where is it stored, who makes the backups, and when was one last restored as a test?
+- Who at your company can see my guests' ID copies?
+- Can I see a history of changes, with the old value, the new value and the name?
+
+That last question protects your staff as well as you. When BDT 3,000 is missing, a clear history can show that a clerk made an honest typing mistake.
+
+Guest IDs deserve particular care. A folder of passport photos on the reception computer, open to every shift, is a problem waiting for a bad day. Collect only what you must, limit who can open it, and ask how old copies are removed. The rules on personal data in Bangladesh have been changing, so check with a lawyer what applies to you.
+
+## Power cuts, internet cuts and the night shift
+
+Ask every seller the same plain question: "The internet is down and a guest wants to check out. What do I do?" There are three honest answers.
+
+The first is a cloud system with no offline mode. You need a second connection, such as a mobile router with another operator's SIM, a UPS for the front desk computer, and a paper form for the gap. This is often good enough.
+
+The second is a system installed on a computer at the hotel. It works without the internet. It stops when that computer fails, so ask where the backup goes and how long it takes to set up a replacement.
+
+The third is a cloud system with an offline mode. Ask exactly which jobs work offline. Taking a restaurant order offline is fairly safe. Selling a room offline is risky, because another desk or a booking website may sell the same room before you reconnect.
+
+Whichever you choose, print two lists each evening: who is in the house with their room and balance, and who arrives tomorrow. Two sheets of paper will carry a front desk through a bad night. If the system cannot print them quickly, mark it down.
+
+## Staff who come and go
+
+Front desk staff change, and the software has to survive it. Look for four things.
+
+Each person needs their own login. If a whole shift shares "reception", the change history is useless. Removing a person who leaves should take one minute.
+
+Rights should follow the job. A waiter can charge a meal to a room and cannot see salaries. A clerk can take a payment and cannot delete one.
+
+A new person should be able to learn a check-in within a shift. Test this at the demo: hand the mouse to someone who has never seen the system, and say nothing for five minutes.
+
+Finally, look for help in the language your staff read. Bangla labels, or at least a short Bangla guide with pictures, will do more than a thick English manual.
+
+## VAT invoices and tax records
+
+Tax rules are the part of this guide most likely to change, so treat this section as a list of things to ask. Confirm each one with your VAT consultant or the [National Board of Revenue](https://nbr.gov.bd).
+
+The [VAT and Supplementary Duty Act, 2012](https://bdlaws.minlaw.gov.bd/act-print-1106.html) requires a registered or enlisted business to issue a tax invoice on or before the date the tax becomes payable (section 51). The usual form is Mushak-6.3. The Act tells businesses to keep their records for five years, and longer while a case is still open (section 107). The same section lets you keep these records in ERP or approved VAT software, with proper security. KPMG's summary of the 2026 changes also says that a Mushak-6.3 [can be issued through a registered business's own ERP system](https://assets.kpmg.com/content/dam/kpmg/bd/pdf/Tax/Bangladesh_Tax_2026.pdf).
+
+For the software, that turns into practical questions.
+
+- Can it print or save a Mushak-6.3 that your consultant accepts?
+- Can rooms, food and other services each have their own rate, with a start date? When a rate changes on 1 July, a guest who arrived on 30 June should have the right rate for each night.
+- Is VAT kept apart from income in the accounts? It is money you hold for the government.
+- How does it correct an invoice that was already issued? The Act describes credit and debit notes for this (section 52), so a silent edit is the wrong answer.
+- Can you pull the invoices of a whole month in a few minutes?
+
+We have not listed VAT rates here on purpose. They differ by type of service and have moved with the budget. Do not trust a blog for them, and do not trust a default setting in the software either.
+
+## Attendance, salary and stock
+
+A hotel runs in shifts, so attendance is harder than it is in an office. A night guard who comes at 10 pm and leaves at 6 am has worked one shift across two dates. Ask the seller to show you exactly that case.
+
+If you already own a fingerprint device, ask for its model to be connected during the trial. In our own hotel project, the device sat on the building's local network, where a website could not reach it. We wrote a small desktop app that reads the punches and sends them on. A second lesson came from the punches themselves: people forget to press the finger on the way out. The system marks such a day for review and leaves the decision to a person.
+
+Then follow attendance into salary. Late days, leave and advances should reach the salary sheet without retyping. One person should prepare the salary and another should approve it. If you use a separate payroll tool, check that its file can be imported.
+
+Stock deserves one test. Buy 20 kilograms of rice on credit, use 5 in the kitchen, and look at three screens: the stock should say 15, the supplier should be owed for 20, and the kitchen's cost should show 5.
+
+## Accounts: the part that decides whether you trust it
+
+Many systems have a page called Accounts. Some of them only list cash in and cash out. Your accountant needs more: a list of accounts, balanced entries, a trial balance, profit and loss, and dues by company and by supplier.
+
+Ask your accountant to sit through one test. Post the stay from this guide and open the trial balance. The two columns should match, the deposit should be cleared, and the income should sit on the two nights. Then pick any number on the profit and loss report and ask to see what is behind it. You should reach the original bill in a few clicks. If you are curious why this works, we explain it in [double-entry ledgers in software](/blog/double-entry-ledger-in-software).
+
+If the hotel system has no real accounts, that can still be fine. Check that it exports a daily summary your accounting software accepts, and that someone is named to import it.
+
+```screen
+marcopolo
+The Marco Polo hotel system, drawn with sample data
+```
+
+## Ready-made or custom
+
+```compare
+A ready-made product | A system built for you
+You can start within weeks | You wait for the first part to be built
+Many hotels have already found the common faults | You and the builder find them together
+You follow its way of working | It follows yours, for better or worse
+The maker pays for updates out of many fees | You pay for every change and for upkeep
+Links to booking websites may already exist | Each link is separate work
+You leave with an export, if it is good | You keep the code and the data, if the contract says so
+```
+
+**Buy a ready product when your main need is the front desk**: rooms, rates, booking websites, check-in and checkout. This work is similar in most hotels, and mature products do it well. Try at least two with the script above.
+
+Think about a custom system in cases like these:
+
+- The hotel is one part of a business with a restaurant, a hall, a shop or transport, and you want one set of accounts.
+- Your approval steps for buying and salaries are strict, and the products you tried ignore them.
+- You have tried two products for real, and staff still keep a private spreadsheet beside both.
+- You have a person who will own the system inside the hotel, and a yearly budget for its care.
+
+There is also a middle road. Keep a ready product at the front desk and build a small system behind it for buying, staff and reports, joined by a daily import. Ask first whether the product has an API or a scheduled export, because the plan depends on it.
+
+### What we learned from building one
+
+[Marco Polo](/work/marco-polo-hms) is a hotel system we are building for one property. We started from the back of the house. Accounts, stock, outlet bills, attendance and payroll share one ledger today. The front desk screens for rooms, check-in and night charges are planned and have not been built yet. We say so because it shows the real cost of going custom: you receive the system in parts, and you choose which part comes first.
+
+Three choices from that project are worth asking any seller about.
+
+A document starts as a draft and counts only when someone posts it. Staff are interrupted all day, and a half-typed bill should not disturb a report.
+
+Income and collection are separate. A company lunch in April belongs to April, even if the money comes in May.
+
+Preparing a salary run and approving it are different permissions. The person who calculates the pay does not release it alone.
+
+## The price beyond the monthly fee
+
+Ask for one written figure for the first year and another for the second. It should include setup, data entry, training, extra users, extra outlets, message charges, the fingerprint connection, support at night and any commission on bookings. Then ask what the price was two years ago.
+
+Support hours matter more to a hotel than to most businesses. Call the support number at 11 pm before you sign. You will learn more from that call than from the meeting.
+
+## What to do next
+
+- [ ] Write down one real stay from last month, with everything that went wrong in it.
+- [ ] Add your three most awkward cases to the test table above.
+- [ ] Ask your accountant and your night clerk for one demand each.
+- [ ] Invite two or three sellers and give them all the same script.
+- [ ] Export the data during the trial and open the files.
+- [ ] Show the sample VAT invoice to your consultant.
+- [ ] Talk to a hotel of your size that has used the system for a year.
+- [ ] Run the old register and the new system together for one full month.
+
+If two products pass your tests, take the one your night clerk prefers. If none does, write down exactly where each failed, because that page is the best brief a builder can receive. You can [send it to us](/contact), and we will tell you whether we think it needs custom work. Our pages on [hospitality systems](/industries/hospitality) and [internal tools](/services/internal-tools) show what we take on.

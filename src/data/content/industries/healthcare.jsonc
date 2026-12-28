@@ -1,0 +1,68 @@
+// industries/healthcare
+{
+  "slug": "healthcare",
+  "order": 50,
+  "title": "Healthcare",
+  "icon": "heart",
+  "screen": "remy",
+  "tagline": "Portals, mobile apps and office systems for health businesses, built with care for the data.",
+  "summary": "We worked on Remy Health, a platform for wearable devices and member health data, where we rebuilt an old system in phases. We build the software around care and leave clinical decisions to clinicians.",
+  "body": "In a health business, a wrong phone number can matter as much as a wrong price does in a shop. Records are sensitive, staff are busy and the software cannot be switched off for a weekend while it is replaced.\n\nRemy Health had that problem. The platform manages wearable devices and member data, with one portal for clinics and another for families. We redesigned the portals and built a new API beside the old one, then moved data and features across in steps, so the old parts could be retired one at a time.\n\nYou will face the same decision if you have a system in use. Replacing everything on one date is shorter and simpler to plan, and any serious fault affects everybody. Moving in phases means running two systems for a time and keeping them in step, which costs more. For software that people depend on every day, we recommend phases.\n\nPlease involve your legal adviser early. Rules on health data differ by country and change, and we do not certify that a system meets them. We ask you for the requirements in writing, build to them and give your reviewers the access they need. We do not build software that diagnoses or decides treatment.",
+  "problems": [
+    {
+      "title": "Old systems nobody dares touch",
+      "text": "The software is unreliable, and daily work depends on it.",
+      "icon": "gear"
+    },
+    {
+      "title": "Records in several places",
+      "text": "A member's details differ between the clinic, the billing tool and the app.",
+      "icon": "users"
+    },
+    {
+      "title": "Too many people can see too much",
+      "text": "Shared logins make it impossible to say who opened a record.",
+      "icon": "lock"
+    }
+  ],
+  "systems": [
+    {
+      "title": "Clinic and member portals",
+      "text": "Separate views for staff, members and families, with roles for each.",
+      "service_slug": "web-apps"
+    },
+    {
+      "title": "Mobile apps",
+      "text": "Reminders, device status and messages for members.",
+      "service_slug": "mobile-apps"
+    },
+    {
+      "title": "Moving off an old system",
+      "text": "A new API beside the old one, with data moved and checked in steps.",
+      "service_slug": "backend-apis"
+    },
+    {
+      "title": "Office systems",
+      "text": "Stock, purchasing, staff and accounts for a clinic or pharmacy group.",
+      "service_slug": "internal-tools"
+    }
+  ],
+  "work_slugs": [],
+  "product_slugs": [],
+  "faqs": [
+    {
+      "q": "Do you guarantee compliance with health data laws?",
+      "a": "No. We build to requirements you and your legal adviser give us, such as access rules, activity logs and where data is kept. An independent reviewer should confirm that the result meets the law that applies to you."
+    },
+    {
+      "q": "Can you add AI to a health product?",
+      "a": "For office tasks such as sorting messages or drafting notes that a person checks, possibly. We do not build features that diagnose or recommend treatment."
+    },
+    {
+      "q": "Can you replace our system without stopping the clinic?",
+      "a": "We plan the change in phases so both systems run for a time. There may still be short pauses, and we agree the hours with you beforehand."
+    }
+  ],
+  "seo_title": "Healthcare software development | Graphland",
+  "seo_description": "Clinic portals, member apps and phased replacement of old health systems, by the team that worked on Remy Health. Clear limits on what we do not build."
+}

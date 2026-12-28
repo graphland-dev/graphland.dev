@@ -1,0 +1,187 @@
+{
+  "slug": "flame",
+  "order": 30,
+  "name": "Flame",
+  "category": "Messenger automation and CRM",
+  "tagline": "An AI assistant that answers your Facebook Page from your own catalogue.",
+  "summary": "Flame replies to Messenger questions using the products and documents you give it, saves customer details as leads, and passes the chat to your team when a person is needed.",
+  "url": "https://flame.bd",
+  "status": "live",
+  "featured": true,
+  "logo": null,
+  "screen": "flame",
+  "for": [
+    "Facebook Pages that get the same questions every day",
+    "Online sellers with a price list and stock",
+    "Teams that share one Page inbox"
+  ],
+  "body": "A customer writes at 11 pm: how much is it, is blue in stock, do you deliver to my area? The answer is on your price list, but nobody is at the desk. By morning there are forty similar messages, and one complaint is hidden among them.\n\nFlame connects to your Facebook Page through Meta's own login and answers in Messenger. You give it a catalogue with prices and stock, and documents such as your delivery and return policy. When a message comes in, Flame looks in those two places and writes the reply. It can work with questions in Bangla or English.\n\nWhile it talks, Flame can collect the details you ask for, such as a phone number or a delivery area. Each customer becomes a card on a board, so your team can see who is new, who is ready to buy and who has complained. If someone asks for a person or the assistant is unsure, the chat is flagged for your staff.\n\nAI can still make mistakes. Flame's own terms say that a reply may be inaccurate or incomplete, and you are responsible for how the assistant behaves. You can turn automatic replies off and review messages first. We suggest doing that for the first days and correcting the catalogue as you go.\n\nFlame suits a Page with many repeated questions and someone who keeps prices and stock up to date. It is a poor fit if your prices change in every conversation, if nobody can take over a complaint, or if you receive only a few messages a day. If you run several Pages, you need the Enterprise plan, because the other plans cover one Page.",
+  "features": [
+    {
+      "title": "Replies from your own data",
+      "text": "The assistant searches your catalogue and documents before it answers a customer.",
+      "icon": "chat"
+    },
+    {
+      "title": "Product catalogue",
+      "text": "Keep prices, stock, details, images and links in one list that the assistant can look up.",
+      "icon": "box"
+    },
+    {
+      "title": "Documents and policies",
+      "text": "Upload FAQs, product guides and delivery rules in Bangla or English.",
+      "icon": "file"
+    },
+    {
+      "title": "Lead cards",
+      "text": "Collect a phone number or area during the chat and follow each customer on a board.",
+      "icon": "users"
+    },
+    {
+      "title": "Handoff to a person",
+      "text": "Complaints and requests for a person are flagged, and automatic replies pause for that chat.",
+      "icon": "bell"
+    },
+    {
+      "title": "Your rules",
+      "text": "Set the assistant's instructions and tone for the Page, and turn automatic replies on or off.",
+      "icon": "gear"
+    },
+    {
+      "title": "Work from an AI app or your own code",
+      "text": "Connect Claude, ChatGPT or Codex through MCP, or use the REST API. Managed Standard and Enterprise only.",
+      "icon": "plug"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Connect your Page",
+      "text": "Log in with Facebook, choose the Page and allow Messenger access. You must be an admin of the Page."
+    },
+    {
+      "title": "Add your catalogue and policies",
+      "text": "Enter products with prices and stock, then upload the answers your staff give every day."
+    },
+    {
+      "title": "Set the rules",
+      "text": "Write how the assistant should speak and which customer details it should collect."
+    },
+    {
+      "title": "Review, then switch it on",
+      "text": "Read the replies with automatic sending off. Turn it on when you are happy with them."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Works with",
+      "value": "Facebook Messenger, through Meta's login and permissions"
+    },
+    {
+      "label": "Free trial",
+      "value": "7 days, one Page, no card"
+    },
+    {
+      "label": "Conversations",
+      "value": "Unlimited on every listed plan"
+    },
+    {
+      "label": "Operated by",
+      "value": "Graphland, Dhaka"
+    },
+    {
+      "label": "Customer chats",
+      "value": "Not used to train AI models, as stated in its privacy policy"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free Trial",
+      "price": "Free",
+      "period": "7 days",
+      "summary": "Try Flame with one Page. No card is required.",
+      "features": [
+        "1 Facebook Page",
+        "Unlimited conversations",
+        "AI auto-reply agent",
+        "Product and service catalogue",
+        "Lead capture and scoring",
+        "Inbox and lead board",
+        "Page-specific knowledge"
+      ]
+    },
+    {
+      "name": "Own API Key",
+      "price": "BDT 1,200",
+      "period": "month",
+      "summary": "Bring your own OpenAI or Anthropic key. BDT 12,000 when billed yearly.",
+      "features": [
+        "1 Facebook Page",
+        "Unlimited conversations",
+        "Everything in the trial",
+        "Your own AI key is required"
+      ]
+    },
+    {
+      "name": "Managed Standard",
+      "price": "BDT 6,000",
+      "period": "month",
+      "summary": "The AI service is included, so you need no key. BDT 60,000 when billed yearly.",
+      "features": [
+        "1 Facebook Page",
+        "Unlimited conversations",
+        "Everything in the trial",
+        "MCP and API access",
+        "Priority support"
+      ]
+    },
+    {
+      "name": "Enterprise",
+      "price": "Custom",
+      "period": null,
+      "summary": "For organisations with several Pages and shared knowledge.",
+      "features": [
+        "Unlimited Facebook Pages",
+        "Unlimited conversations",
+        "Shared knowledge across Pages",
+        "Multi-page agent management",
+        "MCP and API access",
+        "Priority support",
+        "Dedicated onboarding and SLA"
+      ]
+    }
+  ],
+  "plans_note": "Prices were read on 28 December 2026 from the public pricing on flame.bd. They can change, so treat flame.bd as the reference.",
+  "tools": [
+    "meta",
+    "mcp"
+  ],
+  "case_study": null,
+  "service_slugs": [
+    "messaging-automation",
+    "ai-features"
+  ],
+  "faqs": [
+    {
+      "q": "Can I check replies before customers see them?",
+      "a": "Yes. Turn automatic replies off and review the messages first. You can switch them on later."
+    },
+    {
+      "q": "What if the assistant does not know the answer?",
+      "a": "The conversation is flagged for a person. Your team can read it and reply from the dashboard."
+    },
+    {
+      "q": "Do I need an OpenAI or Anthropic account?",
+      "a": "Only on the Own API Key plan. Your AI provider's charges are then separate. Managed Standard includes the AI service."
+    },
+    {
+      "q": "Can I connect more than one Page?",
+      "a": "The trial, Own API Key and Managed Standard plans cover one Page. Enterprise covers unlimited Pages."
+    },
+    {
+      "q": "Can the AI give a wrong price?",
+      "a": "It can make mistakes, as Flame's terms explain. It answers from your catalogue, so keep prices and stock current and review replies regularly."
+    }
+  ],
+  "seo_title": "Flame: AI replies for your Facebook Page | Graphland",
+  "seo_description": "Flame answers Messenger questions from your own catalogue and policies, saves leads and hands complaints to your team. See the plans in taka and its limits."
+}

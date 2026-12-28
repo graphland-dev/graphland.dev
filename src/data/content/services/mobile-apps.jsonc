@@ -1,0 +1,142 @@
+// services/mobile-apps
+{
+  "slug": "mobile-apps",
+  "order": 30,
+  "title": "Mobile apps",
+  "group": "build",
+  "icon": "phone",
+  "screen": "mobile",
+  "tagline": "iOS and Android apps for customers, riders and field staff, taken through store review.",
+  "summary": "We design, build and submit mobile apps, along with the server and admin screens behind them. For DineBD we built the customer, partner and rider apps in Flutter, all on Google Play.",
+  "body": "An app is a good answer when people use it often, away from a desk, or with bad signal. A rider needs the next address while the phone is in a holder. A restaurant needs a loud alert when an order arrives. A shopper who buys twice a year will probably not install anything, and a fast website serves them better.\n\nWe built three apps for DineBD: one for customers, one for restaurants and one for riders. They share a backend and are released separately, so a change for riders does not touch the customer app. We suggest that split when two groups do different jobs. One app with a hidden mode for staff looks cheaper at first and becomes harder to test with each release.\n\nYou will need to choose between one shared codebase and two native apps. With Flutter or React Native, one team writes most features once for both iPhone and Android. That suits ordering, booking, delivery and most business apps. Fully native apps make sense when the product depends on heavy graphics or a device feature that shared tools support poorly. They also mean two codebases to build and maintain for as long as the app lives. We recommend the shared route unless we can name the feature that rules it out.\n\nPlan for the parts outside the app as well. Somebody has to manage users, send notifications and answer reports, so there is nearly always an admin panel and an API. The stores review each submission and can ask for changes, and we cannot control how long that takes. We help you open the developer accounts in your company's name, so the listing belongs to you.",
+  "highlights": [
+    "One codebase for iPhone and Android in most cases",
+    "Screens that behave sensibly when the signal drops",
+    "Store listings held in your own accounts",
+    "Three months of free support after launch in the package"
+  ],
+  "capabilities": [
+    {
+      "group": "In the app",
+      "items": [
+        {
+          "title": "Push notifications",
+          "text": "Order updates, reminders and offers, with controls for the user."
+        },
+        {
+          "title": "Maps and tracking",
+          "text": "Live positions, routes and delivery status, where the job needs them."
+        },
+        {
+          "title": "Offline use",
+          "text": "Recent data stays readable, and actions wait in a queue until the phone reconnects."
+        }
+      ]
+    },
+    {
+      "group": "Behind the app",
+      "items": [
+        {
+          "title": "API",
+          "text": "One server for all apps, with versions so that an old install keeps working."
+        },
+        {
+          "title": "Admin panel",
+          "text": "Your team manages users, content and complaints from a browser."
+        },
+        {
+          "title": "Crash reports",
+          "text": "We see which phone and which screen failed, without waiting for a review to tell us."
+        }
+      ]
+    },
+    {
+      "group": "Stores",
+      "items": [
+        {
+          "title": "Submission",
+          "text": "Screenshots, descriptions, privacy forms and replies to reviewers."
+        },
+        {
+          "title": "Updates",
+          "text": "New versions released in stages, with a way to ask users on very old versions to update."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Choose the users",
+      "text": "We list who opens the app, how often, and what they are holding at the time."
+    },
+    {
+      "title": "Prototype",
+      "text": "You try the main flow on your own phone before we write the app."
+    },
+    {
+      "title": "Build and test",
+      "text": "Test builds go to your team regularly, on both iPhone and Android."
+    },
+    {
+      "title": "Submit",
+      "text": "We prepare the listings, submit the app and handle review comments."
+    }
+  ],
+  "deliverables": [
+    "App Store and Google Play releases",
+    "Source code for the apps and the server",
+    "Admin panel",
+    "Design files and app icons",
+    "Store listing text and screenshots"
+  ],
+  "good_fit": [
+    "Your customers or staff would open the app several times a week",
+    "The job needs notifications, a camera, location or offline use",
+    "You already have a web system and field staff who need part of it"
+  ],
+  "not_fit": [
+    "You want an app mainly to have a presence in the store. A website reaches more people for less money.",
+    "Your product is a standard online shop. Start with a StoreOS storefront and add an app when repeat customers ask for one."
+  ],
+  "timeline": "Usually planned in months. It depends on the number of separate apps, whether the server already exists, and store review, which we do not control.",
+  "tools": [
+    "flutter",
+    "dart",
+    "react-native",
+    "nodejs",
+    "socketio",
+    "figma"
+  ],
+  "package_slugs": [
+    "mobile-app-development"
+  ],
+  "work_slugs": [
+    "dinebd"
+  ],
+  "product_slugs": [],
+  "related": [
+    "backend-apis",
+    "ui-ux-design",
+    "payments-integrations"
+  ],
+  "faqs": [
+    {
+      "q": "How much does a mobile app cost?",
+      "a": "Our mobile app package is BDT 250,000, including store submission and three months of free support after launch. A platform with several apps and a large backend is scoped and priced separately."
+    },
+    {
+      "q": "Flutter or React Native?",
+      "a": "Both work well. We use Flutter for apps such as DineBD, and React Native when your team already works in React and will maintain the app."
+    },
+    {
+      "q": "Do we pay the stores anything?",
+      "a": "Yes. Apple and Google charge for developer accounts, and you pay them directly. Their fees and rules change, so check their current pages before you budget."
+    },
+    {
+      "q": "Can the app use our existing system?",
+      "a": "Usually, if that system has an API or a database we are allowed to connect to. If it has neither, we build a small service in between."
+    }
+  ],
+  "seo_title": "Mobile app development in Bangladesh | Graphland",
+  "seo_description": "iOS and Android apps in Flutter or React Native, with the backend and admin panel. Built by the team behind the DineBD customer, partner and rider apps."
+}

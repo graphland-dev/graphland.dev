@@ -1,0 +1,141 @@
+{
+  "slug": "naiveform",
+  "order": 60,
+  "name": "NaiveForm",
+  "category": "Form builder",
+  "tagline": "Build a form by dragging blocks, then share a link and collect the answers.",
+  "summary": "NaiveForm is a free form builder for contact forms, event sign-ups, surveys and feedback. Share a link, place the form on your website or send answers in through the API.",
+  "url": "https://naiveform.com",
+  "status": "live",
+  "featured": false,
+  "logo": "/images/products/logos/naiveform-dark.svg",
+  "screen": "naiveform",
+  "for": [
+    "Small businesses that need a contact or booking request form",
+    "Event organisers and teachers who collect sign-ups",
+    "Developers who want form handling without writing a backend"
+  ],
+  "body": "You need twenty people to confirm a training day. If you ask in a chat group, the names arrive in different messages, two people forget their phone number, and someone has to copy everything into a sheet.\n\nA form asks each person the same questions. In NaiveForm you drag the questions into place: short and long text, email, phone, multiple choice, dropdown, date, star rating, a scale or yes and no. You can add headings, pictures and a YouTube video between them, and mark the questions that must be answered.\n\nThere are three ways to use the finished form. Share its link, which can have a name you choose. Place the form on your own website. Or let a developer keep your site's own design and send the answers to NaiveForm through its API.\n\nAnswers appear as people submit them. Download them as a CSV file for Excel or Google Sheets, or use a webhook to pass each one to another system. You can limit the form to one response per person, set a closing date, and show a message or open another page after the form is sent.\n\nNaiveForm suits contact forms, event lists, surveys, quizzes and customer feedback, especially when you do not want to pay for a form tool. It is free, and the site says forms and responses are unlimited.\n\nThe website still carries a beta label, so test your form before you send it to many people. The site does not list online payment or signatures among its features, so choose another tool if you must collect a fee or a signed document. For medical or other sensitive information, first ask us how the data is kept.",
+  "features": [
+    {
+      "title": "Drag and drop editor",
+      "text": "Add questions and move them into order without writing code.",
+      "icon": "pen"
+    },
+    {
+      "title": "Many question types",
+      "text": "Text, email, phone, web address, choices, dropdown, date, star rating, scale and yes or no.",
+      "icon": "file"
+    },
+    {
+      "title": "Text, pictures and video",
+      "text": "Place headings, paragraphs, images, YouTube videos and dividers between questions.",
+      "icon": "spark"
+    },
+    {
+      "title": "Link or website",
+      "text": "Share a hosted link with a name you choose, or place the form on your own site.",
+      "icon": "globe"
+    },
+    {
+      "title": "CSV download",
+      "text": "Export every response and open it in Excel or Google Sheets.",
+      "icon": "chart"
+    },
+    {
+      "title": "Webhooks and API",
+      "text": "Send each submission to your server, or submit answers from your own code.",
+      "icon": "plug"
+    },
+    {
+      "title": "Response rules",
+      "text": "Allow one response per person, set a closing date, and choose the message or page shown after sending.",
+      "icon": "gear"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Build",
+      "text": "Create a form and drag in the questions you need."
+    },
+    {
+      "title": "Share",
+      "text": "Send the link, or place the form on your website."
+    },
+    {
+      "title": "Collect",
+      "text": "Read the responses as they arrive."
+    },
+    {
+      "title": "Use the answers",
+      "text": "Download a CSV file or pass each response to another system with a webhook."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Price",
+      "value": "Free, no card needed"
+    },
+    {
+      "label": "Forms and responses",
+      "value": "Unlimited, as stated on the site"
+    },
+    {
+      "label": "Export",
+      "value": "CSV"
+    },
+    {
+      "label": "Ways to collect",
+      "value": "Hosted link, website embed and API"
+    },
+    {
+      "label": "Release label",
+      "value": "Beta, shown on the website"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "price": "Free",
+      "period": "forever",
+      "summary": "The site lists one free offer and no paid plan.",
+      "features": [
+        "Unlimited forms and responses",
+        "CSV export and webhooks",
+        "API and embed support",
+        "No card needed"
+      ]
+    }
+  ],
+  "plans_note": "Read on 28 December 2026 from the home page of naiveform.com, which has no separate pricing page. The offer can change, so treat naiveform.com as the reference.",
+  "tools": [],
+  "case_study": null,
+  "service_slugs": [
+    "web-apps",
+    "websites"
+  ],
+  "faqs": [
+    {
+      "q": "Is NaiveForm really free?",
+      "a": "The site says it is free forever, needs no card, and has unlimited forms and responses. It lists no paid plan."
+    },
+    {
+      "q": "Do I need to know how to code?",
+      "a": "No. You can build a form and share its link without code. A developer is useful if you want the form to match your own website's design."
+    },
+    {
+      "q": "Can I open the answers in Excel?",
+      "a": "Yes. Download the responses as a CSV file, which opens in Excel and Google Sheets."
+    },
+    {
+      "q": "Can I stop the form after a date?",
+      "a": "Yes. Set a closing date in the form settings. You can also limit it to one response per person."
+    },
+    {
+      "q": "Can answers go straight into our own system?",
+      "a": "Yes. A webhook sends each submission to your server. We can build that connection if you do not have a developer."
+    }
+  ],
+  "seo_title": "NaiveForm: free drag and drop form builder | Graphland",
+  "seo_description": "Make contact forms, sign-ups and surveys by dragging blocks. Share a link, embed the form, export CSV or use webhooks. See what is free and what is missing."
+}

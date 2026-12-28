@@ -1,0 +1,245 @@
+---
+slug: whatsapp-otp-and-order-updates
+title: "Sending login codes and order updates on WhatsApp: a practical guide"
+excerpt: "How WhatsApp compares with SMS for one-time codes and order updates, the difference between Meta's official platform and a linked account, and how to handle consent, retries and failures."
+category: Messaging
+tags:
+  - WhatsApp
+  - OTP
+  - Order updates
+  - Webhooks
+service_slugs:
+  - messaging-automation
+  - backend-apis
+product_slugs:
+  - waland
+faqs:
+  - q: "Is waland an official WhatsApp Business Platform provider?"
+    a: "Its documentation describes linking an ordinary WhatsApp account by scanning a QR code under Linked devices, which works in a similar way to WhatsApp Web. That is different from Meta's WhatsApp Business Platform. If you need the official platform, with templates reviewed by Meta, choose a route that connects to it directly."
+  - q: "Can WhatsApp block the number we send from?"
+    a: "Yes. WhatsApp can suspend or end access for any account that it believes breaks its terms, and unwanted, bulk and automated messages are named in those terms. Use a separate number for sending, message only people who asked, and keep SMS or another route ready."
+  - q: "How long should a one-time code last?"
+    a: "Between 5 and 10 minutes suits most logins. NIST, the United States standards body, sets 10 minutes as the limit for codes sent this way, with a code accepted only once."
+  - q: "Do we need permission to send order updates?"
+    a: "Yes. WhatsApp's business policy requires opt-in before you contact someone. Ask at checkout, say what you will send and how to stop it, and keep a record of the answer. Permission for order updates does not cover offers."
+  - q: "Should we send a code by SMS and WhatsApp at the same time?"
+    a: "We advise against it as a default. It costs twice, puts the code in two places and confuses people. Send on one channel, then offer the other with a button when the first has not arrived."
+published_at: "2026-12-28"
+seo_title: "WhatsApp OTP and order updates: a practical guide"
+seo_description: "WhatsApp or SMS for codes and order updates? Consent, code expiry, retry limits, webhooks, fallback, and the difference between Meta's platform and linked accounts."
+---
+
+A customer is trying to log in to your shop. They have typed their phone number and are looking at an empty box that wants six digits. The SMS has not come. They press "send again", then again. Now three codes are on their way, and only the last one will work.
+
+Many businesses in Bangladesh look at this and think of WhatsApp, because their customers already have it open. The same idea comes up for order updates: "Your parcel has left our shop" seems to belong in the app where people talk all day.
+
+**WhatsApp is a good first channel for order updates that customers have agreed to, and a useful channel for one-time codes as long as a second route, usually SMS, stands behind it. Before you write any code, decide which kind of WhatsApp connection you are using, because the official platform and a linked ordinary account carry very different risks.** We start there.
+
+## Two different things are called "WhatsApp API"
+
+When a supplier says they have a WhatsApp API, ask one question: do I register with Meta, or do I scan a QR code with my phone?
+
+**The official route is Meta's WhatsApp Business Platform.** Your business registers a number with Meta, directly or through a partner. When you want to write first, you [send a template that Meta has approved in advance](https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages). When a customer writes to you, a 24-hour service window opens and you can reply freely until it closes. Meta [charges for delivered messages](https://developers.facebook.com/docs/whatsapp/pricing), with rates that depend on the type of message and the recipient's country.
+
+**The other route links an ordinary WhatsApp account.** You scan a QR code from the WhatsApp app, the same step you take to use WhatsApp on a computer. Software then sends messages through that account. There is no Meta registration, no template review and no bill from Meta for each message. There is also no agreement with Meta that covers what you are doing.
+
+```compare
+Meta's Business Platform | A linked WhatsApp account
+A number registered with Meta | A number already used in the WhatsApp app
+You write first with approved templates | You write any text
+Meta bills by delivered message | The service charges its own plan
+Meta publishes the rules and limits | WhatsApp's ordinary terms apply
+Runs on Meta's servers | Depends on the link to your phone's account
+```
+
+The difference matters most on a bad day. WhatsApp's [terms of service](https://www.whatsapp.com/legal/terms-of-service) prohibit bulk messaging and automatic messaging, and they restrict non-personal use unless WhatsApp has authorised it. Its help centre says that [its products are not meant for bulk or automated messages](https://faq.whatsapp.com/5957850900902049) and that it detects and bans accounts that abuse them. Read plainly, those words are broad enough to include useful automated messages as well as spam.
+
+So a linked account can be restricted or banned, and a ban can take your login codes, your order updates and your chat history with customers on the same afternoon. Unwanted messages raise that risk. Sending only what people asked for lowers it. No setting or service removes it completely.
+
+### Where waland fits
+
+waland is a Graphland product, so read this part with that in mind. [Its site](https://waland.dev) calls it "a WhatsApp SMS API notification platform for businesses". Its [connection guide](https://waland.dev/docs/guides/connect-whatsapp) explains that a session is one linked WhatsApp account. You link it by scanning a QR code under Linked devices, and the guide compares the model to WhatsApp Web. The phone should stay online and charged.
+
+That places it in the second group. It is not a way of joining Meta's official platform. Its own documentation says, in the guide about codes that customers send to you, that sending fewer first messages does not guarantee that WhatsApp will never block your number.
+
+A linked account can suit a small shop that sends modest numbers of updates to its own recent buyers, wants to begin quickly and could survive losing the number. Choose the official platform if a blocked number would stop your customers from logging in, if you send at scale, if you send marketing, or if a bank, hospital or large client will ask how you comply with Meta's terms.
+
+```screen
+waland
+Messages and delivery status in waland, drawn with sample data
+```
+
+## WhatsApp or SMS?
+
+Neither replaces the other. They fail in different ways, which is exactly why they work well together.
+
+| | WhatsApp | SMS |
+| --- | --- | --- |
+| Needs on the phone | The app, an account and an internet connection | A SIM and a mobile signal |
+| Works on a button phone | Usually not | Yes |
+| Bangla text | Not split into short parts | [70 characters in one part](https://www.twilio.com/docs/glossary/what-sms-character-limit), against 160 for plain Latin text |
+| Delivery information | Sent, delivered and sometimes read | Depends on the SMS provider |
+| Pictures, documents, buttons | Yes, depending on the route | A link at most |
+| Customer can reply in the same place | Yes | Only if your provider supports it |
+| Who can cut you off | WhatsApp | Your SMS provider or the operator |
+
+The row about Bangla deserves attention. SMS uses a different encoding for Bangla letters, so one message part holds 70 characters. When a message needs several parts, each holds 67. A normal order update in Bangla can take three parts, and providers usually charge by the part. Count the characters of your real messages before you compare prices.
+
+For codes, consider security as well. Messages sent through the phone network can be redirected by someone who takes over the SIM. The NIST guidelines [treat codes over the phone network as a restricted method](https://pages.nist.gov/800-63-4/sp800-63b.html) and ask organisations to offer an alternative. A WhatsApp account is also tied to a phone number, so moving the code there does not remove the problem. For an admin panel or anything that moves money, offer an authenticator app or a passkey, and use message codes for ordinary customers.
+
+## Ask first, and make it easy to stop
+
+[WhatsApp's business policy](https://whatsappbusiness.com/policy/) says you may contact people only after they have given permission and that you must respect a request to stop. A phone number on an order form is not permission by itself.
+
+At checkout, put a short line under the phone field with its own tick box:
+
+> Send me updates about this order on WhatsApp. I can reply STOP at any time.
+
+Leave the box empty and let the customer tick it. Then store four things: the number, the wording they saw, the time, and where it happened. If anyone asks later why they received a message, you can answer.
+
+Keep the types of message apart. Somebody who wants to know when their parcel arrives has not asked for your Eid offer. If you want to send offers, ask with a second box. Mixing them is the fastest way to turn helpful messages into blocked ones, and blocks and reports count against a business sender on WhatsApp.
+
+A login code is slightly different, because the customer asks for it by pressing a button. Still, say where it will go: "We will send a code to this number on WhatsApp." It saves them from watching the wrong app.
+
+For opting out, accept more than one word. People will write "stop", "বন্ধ করুন", "bondho koren" or "ar msg diben na". Treat all of them as a no, confirm once, and record it where every part of your system can see it. An opt-out that only the marketing tool knows about will be broken by the order system the next day.
+
+Laws on personal data and on commercial messages change. Check the current rules for your country with a lawyer or the regulator before a large campaign.
+
+## Designing the code flow
+
+A one-time code looks simple. Most of its problems come from the parts nobody draws on the first sketch.
+
+```flow
+Number entered | The person asks for a code
+Limits checked | By phone number and by network address
+Code created | Six random digits, saved only as a hash
+Code sent | On WhatsApp, with SMS as the second choice
+Code checked | Within the time limit and the allowed attempts
+Code cancelled | After success, expiry or too many errors
+```
+
+Your own server should create the code, keep it, check it and cancel it. The messaging service only carries it. waland's [guide to sending codes](https://waland.dev/docs/guides/send-otp) says the same of itself: expiry, checking and rate limits stay in your application.
+
+These settings are a reasonable start for a shop or a booking system.
+
+| Setting | Starting point | Reason |
+| --- | --- | --- |
+| Length | 6 digits | NIST asks for at least six |
+| Life | 5 minutes | Well inside NIST's limit of 10, and long enough to change apps |
+| Uses | Once | A used code must be worthless |
+| Wrong attempts | 5, then cancel the code | Guessing must not pay |
+| Wait before a resend | 60 seconds | Stops three codes arriving together |
+| Codes for one number | 5 in an hour | Protects the customer and your bill |
+| Codes from one address | Set from your own traffic | Mobile users can share a network address |
+
+The numbers without a source are our suggestions. Change them when your logs give you a reason.
+
+A new code must not wipe the record of wrong attempts. NIST makes this point directly, and it is easy to miss. If each new code resets the counter, an attacker simply asks for a new one after every four guesses.
+
+Generate the digits with a cryptographic random function, never with the ordinary one meant for games and animations. Save a keyed hash with the expiry time, so that a leaked database does not show usable codes. Keep codes out of your logs, too. A support tool that displays "sent: 482913" has quietly given every staff member a way into customer accounts.
+
+```ts
+import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
+
+const hash = (challengeId: string, code: string) =>
+  createHmac("sha256", process.env.OTP_SECRET!).update(`${challengeId}:${code}`).digest();
+
+export function createCode(challengeId: string) {
+  const code = randomInt(0, 1_000_000).toString().padStart(6, "0");
+  return { code, saved: hash(challengeId, code), expiresAt: Date.now() + 5 * 60_000 };
+}
+
+export const matches = (challengeId: string, typed: string, saved: Buffer) =>
+  timingSafeEqual(hash(challengeId, typed), saved);
+```
+
+This handles only the code itself. The attempt counter and the "used" mark belong in the database, updated in one step, so that two requests arriving together cannot both succeed.
+
+On Meta's platform, codes must go out in an [authentication template](https://developers.facebook.com/docs/whatsapp/business-management-api/authentication-templates/). The main text is fixed by Meta. You can add a safety line and an expiry line, along with a button that copies the code or fills it in. Meta delivers these messages only to the person's main WhatsApp device, so tell customers to look at their phone and not at WhatsApp on a computer.
+
+### Do not reveal who has an account
+
+Type a number into a login form. If one number gives "code sent" and another gives "no account found", anyone can test a list of numbers and learn who your customers are. For a clinic or a lender, that is a serious leak.
+
+[OWASP's advice](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) is to give the same general answer in both cases, and to make both take a similar time. "If this number can receive a code, it will arrive shortly" is enough. Put the message in a queue and answer the browser straight away, so the time taken does not give the secret away.
+
+The same care applies to checking whether a number is on WhatsApp. It is useful before you send, because it saves a failed message. Keep the result on your server and use it to choose the channel. If your page shows it to anybody who asks, you have built a free lookup tool for strangers.
+
+## Order updates people are glad to get
+
+Fewer messages, sent at the moments that change what the customer does next, work better than a running commentary. For a cash on delivery order, four are usually enough:
+
+1. **Confirmed.** Order number, items, total and delivery area.
+2. **Handed to the courier.** Tracking link and the expected day.
+3. **Out for delivery.** The amount of cash to keep ready.
+4. **Delivered, or not delivered.** With the next step if something went wrong.
+
+A message should make sense to somebody who has forgotten the order. Compare "Your order status has been updated" with this:
+
+> Fatema Fashion: order 1042 is with the courier. Expected Tuesday. Please keep BDT 1,250 ready. Reply here if the address has changed.
+
+The shop is invented, but the pattern is worth copying: who is writing, which order, what happens next, and what the customer should do. Leave out anything you would not want read aloud, since phones light up on tables. A pharmacy should write "your order" and never name the medicine.
+
+Send the update after the change has been saved in your order system. If you send first and the save fails, you have promised a parcel that your warehouse knows nothing about.
+
+On the official platform, updates like these normally use the utility category. Since [1 October 2026](https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing), Meta charges for utility messages even inside the 24-hour window, where they had been free. Bangladesh also has its own entry on Meta's rate card from the same date. Check the current card before you budget.
+
+If your returns come mostly from cash on delivery, the first message is the most valuable one. We explain why in [how to reduce cash on delivery returns](/blog/cash-on-delivery-returns).
+
+## Webhooks, retries and the message sent twice
+
+When you ask a service to send a message, the first answer only means that your request was accepted. What happens next arrives by webhook: the service calls an address on your server to say sent, delivered, read or failed.
+
+**Check who is calling.** Anyone can send a request to a public address. Meta [signs each request with your app's secret](https://developers.facebook.com/docs/graph-api/webhooks/getting-started) and puts the signature in a header. waland does the same with a secret for each webhook, on plans that include webhooks. Calculate the signature from the raw body and compare it before you trust a word of it.
+
+**Answer quickly and work later.** Save the event to a queue, reply with a success code, and process it in the background. If you do slow work first, the sender assumes failure and calls again.
+
+**Expect repeats.** Meta's [WhatsApp webhooks are retried for up to 7 days](https://developers.facebook.com/docs/whatsapp/cloud-api/guides/set-up-webhooks/) if your server does not accept them, and Meta warns that this can create duplicates. waland tries [up to five times in total](https://waland.dev/docs/guides/webhooks). Save the message ID together with the event name, and ignore a pair you have already seen.
+
+**Expect the wrong order.** "Read" can arrive before "delivered". Let a status move forward and never backward.
+
+**Do not depend on "read".** Someone who has turned off read receipts will never trigger it, even though they have read everything.
+
+There is a second kind of repeat, on the way out. Your server asks for a message to be sent, the connection drops, and you do not know whether it went. If you try again without care, the customer gets two. Give each message a key taken from your own data, such as `order-1042-shipped`. With waland you send it as an [idempotency key](https://waland.dev/docs/guides/send-messages), and a repeat with the same key within 24 hours sends nothing new. With any service, also save the key in your own database, so the protection lasts longer than the provider's memory.
+
+Retry only what can succeed. A timeout is worth another try after a pause that grows each time. A number that is not on WhatsApp will fail every time, so move to the other channel.
+
+## When the message does not arrive
+
+Phones are off, data runs out, people change numbers, and accounts get restricted. Plan the second route before launch.
+
+```layers
+Your system | Orders, Logins, Customer choices
+Message service | Templates, Limits, Queue, Delivery log
+Channels | WhatsApp, SMS, Email
+Safety net | Staff list, Phone call
+```
+
+Keep one small service of your own between the business and the channels. The order system says "tell this customer that order 1042 has shipped". The message service decides how. When you change provider or WhatsApp is down, you change one place.
+
+For **codes**, waiting is the enemy. Show a countdown and then a clear button: "Send it by SMS instead". Make a fresh code for the second channel, cancel the first, and tell the person to use the newest one. The limits carry over, so the button does not become a way around them. If your sending account is disconnected, skip the wait and go straight to SMS.
+
+Set the message's own lifetime as well. On Meta's platform, an undelivered authentication message is [dropped after 10 minutes by default](https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/time-to-live), and you can shorten that. Match it to the life of your code. A code that arrives after it has expired only produces a support call.
+
+For **order updates**, you have more time. If "handed to the courier" has not been delivered within a few hours, send a short SMS. If "out for delivery" fails, put the order on a list for a person to call, because that is the message that decides whether someone is at home with the cash.
+
+Watch three figures each day: how many messages were accepted, how many were delivered, and how many codes were used. The third is the most honest. If delivery looks normal but fewer codes are being used, something is wrong that the delivery report cannot see.
+
+Set an alert for a disconnected number, too. With a linked account, a phone with a flat battery can become an outage of your login page.
+
+## Before you go live
+
+- Try a wrong code, an expired code, a used code and a sixth attempt.
+- Ask for codes quickly, many times, for one number.
+- Turn off the test phone's data and see how long the second route takes.
+- Send the same webhook twice and check that nothing changes the second time.
+- Reply "বন্ধ করুন" and place another order.
+- Disconnect the sending account and try to log in.
+
+The last test is the one most often skipped. Do it on a quiet morning, so that you do not discover the answer on a busy evening.
+
+## What to do next
+
+Write down two lists. One holds every message you want to send, with the reason a customer would want it. The other says what you would do tomorrow if your WhatsApp number stopped working. If the second list is empty, begin there, and begin with SMS.
+
+If a linked account suits your size and you accept the risk described above, [waland](/products/waland) is the product we run, and its documentation is public. If you need Meta's official platform, several channels or a link to your order system, that is [messaging automation](/services/messaging-automation) work, and the [API and backend](/services/backend-apis) side usually matters more than the messages. Businesses that receive more questions than they send updates may get further with [automatic replies on Messenger](/blog/automate-messenger-replies).

@@ -1,0 +1,81 @@
+// industries/online-sellers
+{
+  "slug": "online-sellers",
+  "order": 40,
+  "title": "Online sellers",
+  "icon": "cart",
+  "screen": "storeos",
+  "tagline": "For businesses that sell through Facebook, Messenger and their own online store.",
+  "summary": "From the first comment on a post to the cash the courier pays out. We make StoreOS for the store and Flame for the inbox, and we connect both to the rest of your business.",
+  "body": "Selling on Facebook is easy to start. The trouble comes with growth. Someone comments \"price?\", someone else sends an address in three separate messages, and a parcel comes back because the phone was switched off. The seller spends the evening typing into a courier panel.\n\nTwo of our products are made for this. StoreOS gives you a store with cash on delivery, phone code checkout and courier booking. Flame answers Messenger from your product list and passes difficult conversations to you. You can begin with either and use them without a contract with us.\n\nDecide where customers should finish the order. If they finish in chat, it feels personal and someone has to type every address. If they finish on a store page, the details arrive clean, and some buyers who like to talk will drop off. A sensible first step is to put the store link in replies and still accept orders in chat, then compare.\n\nYour next concern is returned parcels, because you pay for delivery and have the stock away for days. A phone code, a call for large orders and a look at the customer's earlier courier record all help. Custom work comes later, when you have your own warehouse, several brands or a system these products must connect to.",
+  "problems": [
+    {
+      "title": "The same question all day",
+      "text": "Price, size, delivery charge and stock, answered by hand until midnight.",
+      "icon": "chat"
+    },
+    {
+      "title": "Returned parcels",
+      "text": "The courier brings the parcel back, and you have paid for the trip.",
+      "icon": "box"
+    },
+    {
+      "title": "Courier money",
+      "text": "Payouts arrive in one amount, and matching them to orders takes an evening.",
+      "icon": "receipt"
+    },
+    {
+      "title": "Stock sold twice",
+      "text": "The last piece is promised in Messenger and sold on the page.",
+      "icon": "bell"
+    }
+  ],
+  "systems": [
+    {
+      "title": "Online store",
+      "text": "StoreOS for most sellers, or a custom storefront on top of it.",
+      "service_slug": "ecommerce"
+    },
+    {
+      "title": "Inbox automation",
+      "text": "Flame for Messenger questions, with your team one step away.",
+      "service_slug": "messaging-automation"
+    },
+    {
+      "title": "Payments and couriers",
+      "text": "bKash, SSLCOMMERZ and courier records matched to your orders.",
+      "service_slug": "payments-integrations"
+    },
+    {
+      "title": "Accounts and stock",
+      "text": "Sales, purchases and expenses in Banik or a custom ledger.",
+      "service_slug": "accounting-pos"
+    }
+  ],
+  "work_slugs": [
+    "storeos",
+    "banik"
+  ],
+  "product_slugs": [
+    "storeos",
+    "flame",
+    "waland",
+    "banik"
+  ],
+  "faqs": [
+    {
+      "q": "I sell only on Facebook. Do I need a website?",
+      "a": "Not at once. A store helps when you have more products than you can show in chat, or when typing orders takes hours. StoreOS has a free plan, so you can test it with a few products."
+    },
+    {
+      "q": "Do StoreOS and Flame require a developer?",
+      "a": "No. Both are made for sellers to set up. You can ask us for help if you want a custom design or a connection to other software."
+    },
+    {
+      "q": "Which couriers can I use?",
+      "a": "StoreOS books parcels with Pathao and Steadfast. For another courier, we check if it offers an API and tell you what is possible."
+    }
+  ],
+  "seo_title": "Software for online and Facebook sellers in Bangladesh | Graphland",
+  "seo_description": "Online store, Messenger replies, courier booking and cash on delivery records for Facebook sellers, with StoreOS and Flame or custom work."
+}

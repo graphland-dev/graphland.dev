@@ -1,0 +1,139 @@
+// services/accounting-pos
+{
+  "slug": "accounting-pos",
+  "order": 70,
+  "title": "Accounting and POS",
+  "group": "systems",
+  "icon": "ledger",
+  "screen": "ledger",
+  "tagline": "Sales, stock, dues and accounts that agree with each other at the end of the day.",
+  "summary": "Banik, our own product, handles counter sales and bookkeeping in Bangla. When a business needs more, we build custom accounting and point of sale systems on a double-entry ledger.",
+  "body": "At closing time the cash drawer, the sales book and the stock should tell the same story. In many shops they do not, and someone spends an hour finding out why. A sale was written down late, or a customer took goods on credit and it went into a different notebook.\n\nBanik is our answer for shops and traders. It records sales, purchases, expenses, stock, staff salaries and the balance of each customer and supplier. It is in Bangla and it can send payment reminders by WhatsApp or SMS. If your needs stop there, please use Banik. You can try it before paying, and you will be working long before a custom system could be designed.\n\nCustom accounting makes sense when money moves in ways a shop product does not expect. In the Marco Polo hotel system, a room night, a restaurant bill, a purchase and a salary each have their own rule for which accounts they touch. Posting a document writes a balanced entry, and if the two sides do not match, nothing is saved. The books can be traced back from the trial balance to the bill that caused each line.\n\nYou will need to decide how strict the system should be about corrections. Strict systems never let a posted entry be edited. A mistake is fixed with a second entry that reverses the first, and both stay visible. Auditors like this, and staff find it slow in the first month. A looser system allows edits for a day or two and keeps the old version in a log. We usually recommend the strict way for the ledger and the looser way for drafts.\n\nWe build the software. Your accountant decides the chart of accounts and confirms the treatment of VAT and tax, which can change with each budget.",
+  "highlights": [
+    "Banik first, custom only when you need it",
+    "Every posted entry balances or is refused",
+    "Reports lead back to the original bill",
+    "Your accountant approves the accounts before we build"
+  ],
+  "capabilities": [
+    {
+      "group": "At the counter",
+      "items": [
+        {
+          "title": "Fast sale",
+          "text": "Find an item by name or barcode, take payment and print the receipt."
+        },
+        {
+          "title": "Credit sales",
+          "text": "The due is added to the customer's account at the moment of sale."
+        },
+        {
+          "title": "Shift closing",
+          "text": "Expected cash compared with counted cash, with the difference recorded."
+        }
+      ]
+    },
+    {
+      "group": "In the books",
+      "items": [
+        {
+          "title": "Double-entry ledger",
+          "text": "Every event has a rule for its debit and credit accounts."
+        },
+        {
+          "title": "Payables and receivables",
+          "text": "What you owe and what you are owed, by party and by age."
+        },
+        {
+          "title": "Reports",
+          "text": "Trial balance, profit and loss, balance sheet and day book."
+        }
+      ]
+    },
+    {
+      "group": "Stock and staff",
+      "items": [
+        {
+          "title": "Stock value",
+          "text": "Purchases, sales, damage and transfers reflected in quantity and value."
+        },
+        {
+          "title": "Payroll posting",
+          "text": "Approved salaries go to the ledger, and payments clear them."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Read the books",
+      "text": "We study your current ledger, voucher forms and month-end reports with your accountant."
+    },
+    {
+      "title": "Agree the rules",
+      "text": "Each type of transaction gets a written rule for the accounts it affects."
+    },
+    {
+      "title": "Build and compare",
+      "text": "We enter a past month in the new system and compare the totals with your books."
+    },
+    {
+      "title": "Open the ledger",
+      "text": "Opening balances are loaded, signed off by you, and daily work begins."
+    }
+  ],
+  "deliverables": [
+    "The accounting or POS system, deployed",
+    "A chart of accounts approved by your accountant",
+    "Posting rules in plain language",
+    "Opening balances loaded and checked",
+    "Staff training for the counter and the office"
+  ],
+  "good_fit": [
+    "You have several outlets, departments or companies in one set of books",
+    "Sales come from a system that never reaches accounts",
+    "A hotel, restaurant or trading business has outgrown its package"
+  ],
+  "not_fit": [
+    "You run one shop and want sales, stock and dues. Use Banik.",
+    "You need someone to keep your books or file returns. That is an accountant's work."
+  ],
+  "timeline": "Banik can be started the same day. A custom ledger is usually planned in months, depending on the number of transaction types and the quality of the opening balances.",
+  "tools": [
+    "postgresql",
+    "nestjs",
+    "graphql",
+    "react",
+    "typescript",
+    "playwright"
+  ],
+  "package_slugs": [],
+  "work_slugs": [
+    "banik",
+    "marco-polo-hms"
+  ],
+  "product_slugs": [
+    "banik"
+  ],
+  "related": [
+    "internal-tools",
+    "payments-integrations",
+    "support"
+  ],
+  "faqs": [
+    {
+      "q": "Should I use Banik or a custom system?",
+      "a": "Use Banik if you sell from a shop or trade goods. Ask us about custom work if you run several kinds of business in one set of books, or need rules specific to your trade."
+    },
+    {
+      "q": "Does the system handle VAT?",
+      "a": "It can calculate and report VAT using rates your accountant confirms. The rules are set by the National Board of Revenue and change, so rates should be settings that you can edit."
+    },
+    {
+      "q": "Can we bring in our old accounts?",
+      "a": "We normally import opening balances, open dues and stock. Years of old entries are better kept in the old system for reference, because converting them costs more than it returns."
+    }
+  ],
+  "seo_title": "Accounting and POS software in Bangladesh | Graphland",
+  "seo_description": "Point of sale and double-entry accounting for shops, hotels and traders. Start with Banik in Bangla, or have a custom ledger built around your business."
+}

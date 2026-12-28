@@ -1,0 +1,191 @@
+{
+  "slug": "storeos",
+  "order": 10,
+  "name": "StoreOS",
+  "category": "Online store platform",
+  "tagline": "An online store with cash on delivery, courier booking and prices in taka.",
+  "summary": "StoreOS runs the catalogue, checkout, orders, stock and delivery of an online shop in Bangladesh. Pick a ready theme, or have a developer build your own storefront on the same APIs.",
+  "url": "https://storeos.dev",
+  "status": "live",
+  "featured": true,
+  "logo": "/deck/assets/storeos-logo.svg",
+  "screen": "storeos",
+  "for": [
+    "Shops that sell through a Facebook page, Messenger or WhatsApp",
+    "Owners who run more than one shop",
+    "Developers and agencies building a custom storefront"
+  ],
+  "body": "An order arrives in a Messenger thread. The address is in a note, the size is in another message, and the courier's panel asks for the city, zone and area again. StoreOS puts the product, the order, the stock and the parcel in one console, so you type the address once.\n\nYou start with a hosted shop on a StoreOS address. Choose a theme, arrange the home page in the page builder and add your products. Customers can order with cash on delivery on every plan. On a paid plan they can also confirm their phone with an SMS code, check out as a guest and pay online, and you can use your own domain.\n\nWhen an order is ready, you select it and book Pathao or Steadfast from the same list. The parcel carries the name, phone, address and cash amount that are already on the order. You need your own merchant account with the courier, because the courier still collects the parcel, sets the rates and pays you.\n\nA theme is the quick route, and it has limits. If your shop needs pages that no theme gives you, a developer can build the storefront separately and use the StoreOS API for products, login, checkout and orders. That costs more at the start, and you then have a website of your own to host and maintain.\n\nStoreOS suits sellers in Bangladesh who already get orders in chat and want a catalogue they can share as one link. It is a poor fit if you want to host the whole commerce system on your own server, since we run the backend. It also does not suit a shop that depends on RedX today: RedX is listed as coming soon and cannot be booked yet.",
+  "features": [
+    {
+      "title": "Cash on delivery",
+      "text": "Customers order with cash on delivery on every plan, including Free. The cash amount goes with the parcel when you book a courier.",
+      "icon": "receipt"
+    },
+    {
+      "title": "Pathao and Steadfast booking",
+      "text": "Select orders, book the courier and keep the consignment ID beside the order. Status updates come back to the same screen. Paid plans only.",
+      "icon": "bike"
+    },
+    {
+      "title": "Themes and page builder",
+      "text": "The theme gallery lists 31 themes. Change the look from the console, move sections on the home page and publish, while your products stay in place.",
+      "icon": "pen"
+    },
+    {
+      "title": "Phone codes and guest checkout",
+      "text": "On paid plans, a customer can confirm a phone number with an SMS code or order as a guest.",
+      "icon": "phone"
+    },
+    {
+      "title": "Online payments",
+      "text": "Connect bKash, Nagad, SSLCommerz or another gateway from the plugin list with your own merchant account. Paid plans only.",
+      "icon": "cart"
+    },
+    {
+      "title": "Stock and coupons",
+      "text": "See what is on hand, reserved and running low. Paid plans add coupons with a usage limit and an expiry date.",
+      "icon": "box"
+    },
+    {
+      "title": "Several shops, one login",
+      "text": "Switch between shops from the sidebar. Each shop keeps its own products, orders and stock, and has its own plan.",
+      "icon": "shop"
+    },
+    {
+      "title": "APIs and SDKs",
+      "text": "Developers get REST and GraphQL APIs, a TypeScript SDK, a React SDK and an MCP server for AI apps.",
+      "icon": "plug"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Name your store",
+      "text": "Sign up, enter the store name and pick a subdomain. The Free plan needs no card."
+    },
+    {
+      "title": "Choose a theme",
+      "text": "Pick a theme and load sample products if you want to see a full shop before adding your own."
+    },
+    {
+      "title": "Add products and delivery fees",
+      "text": "Enter prices, sizes and stock. Set one delivery fee for Dhaka and another for outside Dhaka."
+    },
+    {
+      "title": "Connect your courier",
+      "text": "Move to a paid plan, enter your Pathao or Steadfast merchant details and book a test order first."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Live stores",
+      "value": "GearHaat and Sporty BD run on StoreOS in production"
+    },
+    {
+      "label": "Couriers",
+      "value": "Pathao and Steadfast, RedX listed as coming soon"
+    },
+    {
+      "label": "Free plan",
+      "value": "50 products, unlimited orders, cash on delivery"
+    },
+    {
+      "label": "Paid trial",
+      "value": "7 days on Silver and Pro"
+    },
+    {
+      "label": "Themes",
+      "value": "31 in the public gallery"
+    },
+    {
+      "label": "Billing",
+      "value": "In taka"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Free",
+      "price": "BDT 0",
+      "period": "month",
+      "summary": "For building a catalogue and taking cash on delivery orders.",
+      "features": [
+        "50 products",
+        "Unlimited orders",
+        "1 staff account",
+        "Website builder",
+        "Order management and dashboard",
+        "Cash on delivery"
+      ]
+    },
+    {
+      "name": "Silver",
+      "price": "BDT 499",
+      "period": "month",
+      "summary": "For a shop that books couriers and wants its own domain. BDT 4,790 when billed yearly. 7-day free trial.",
+      "features": [
+        "550 products",
+        "Unlimited orders and staff",
+        "Custom domain and blog",
+        "Courier integration (Pathao, Steadfast)",
+        "Guest checkout and online payment",
+        "Customer SMS OTP",
+        "SMS and WhatsApp integrations",
+        "Coupons"
+      ]
+    },
+    {
+      "name": "Pro",
+      "price": "BDT 1,190",
+      "period": "month",
+      "summary": "The Silver features with no product limit. BDT 11,510 when billed yearly. 7-day free trial.",
+      "features": [
+        "Unlimited products",
+        "Unlimited orders and staff",
+        "Everything listed in Silver"
+      ]
+    }
+  ],
+  "plans_note": "Prices were read on 28 December 2026 from the public pricing on storeos.dev. They can change, so treat storeos.dev as the reference. Six-month billing is also offered there.",
+  "tools": [
+    "typescript",
+    "nextjs",
+    "nestjs",
+    "graphql",
+    "mongodb",
+    "redis",
+    "bun",
+    "mcp",
+    "bkash",
+    "sslcommerz"
+  ],
+  "case_study": "storeos",
+  "service_slugs": [
+    "ecommerce",
+    "payments-integrations",
+    "backend-apis"
+  ],
+  "faqs": [
+    {
+      "q": "Can I start without paying?",
+      "a": "Yes. The Free plan takes cash on delivery orders with up to 50 products and one staff account. Courier booking, online payment and a custom domain start on Silver."
+    },
+    {
+      "q": "Do I need my own Pathao or Steadfast account?",
+      "a": "Yes. StoreOS books through your merchant account. The courier sets the delivery charge, collects the parcel and pays you."
+    },
+    {
+      "q": "Can I keep taking orders on WhatsApp?",
+      "a": "Yes. Many customers look through the site and then message you. You can also add an order yourself when someone orders in chat or walks in."
+    },
+    {
+      "q": "Can a developer build a custom design?",
+      "a": "Yes. They can write a theme, or build a separate storefront that uses the StoreOS API for products, checkout and orders."
+    },
+    {
+      "q": "What happens if I open a second shop?",
+      "a": "You add it from the same login. Each shop has its own products, orders, design, plan and bill."
+    }
+  ],
+  "seo_title": "StoreOS: online store platform for Bangladesh | Graphland",
+  "seo_description": "Run an online shop with cash on delivery, Pathao and Steadfast booking, stock and themes. See features, current plans in taka and who StoreOS suits."
+}

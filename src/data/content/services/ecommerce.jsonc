@@ -1,0 +1,145 @@
+// services/ecommerce
+{
+  "slug": "ecommerce",
+  "order": 40,
+  "title": "E-commerce",
+  "group": "build",
+  "icon": "cart",
+  "screen": "storeos",
+  "tagline": "Online stores for cash on delivery, bKash and local couriers. Start with StoreOS where it fits.",
+  "summary": "We run StoreOS, a commerce platform made for Bangladeshi sellers, and we build custom stores for businesses it does not fit. We will tell you which one you need before you pay for either.",
+  "body": "Many sellers in Bangladesh take orders in Messenger, copy the address into a courier panel and mark the parcel in a notebook. It works until a busy evening, when an address is copied wrongly or the same shirt is sold twice. An online store puts the order, the stock and the parcel in one place.\n\nFor most shops we recommend StoreOS, our own platform. It has cash on delivery, phone code checkout, Pathao and Steadfast booking, and connected bKash or SSLCOMMERZ payments already built. You can open a store on the free plan and see if it suits you before you speak to us. We earn less from that than from a custom project, and it is still the right first step for a shop with ordinary products and ordinary delivery.\n\nThere are three routes to choose from. The first is StoreOS with a ready theme. The second is a storefront we design for you on top of the StoreOS API, so you get your own look while the orders, stock and courier work stay on a maintained platform. The third is a fully custom store. That one makes sense when your prices follow unusual rules, when you sell to dealers on credit, or when stock has to come from a system you already run. You own that code, and you also carry the cost of maintaining it.\n\nWhichever route you take, decide early how you will confirm cash on delivery orders. A phone code stops wrong numbers. A call catches people who are unsure. Asking for the delivery charge in advance reduces refused parcels, and some buyers will leave because of it. We set up the rule you choose and you can change it later.",
+  "highlights": [
+    "An honest answer on StoreOS or custom before any contract",
+    "Cash on delivery with a phone code or call to confirm",
+    "bKash, cards and other wallets through your own merchant account",
+    "Courier booking from the order screen"
+  ],
+  "capabilities": [
+    {
+      "group": "Selling",
+      "items": [
+        {
+          "title": "Catalogue",
+          "text": "Sizes, colours and bundles, each with its own price, stock and photos."
+        },
+        {
+          "title": "Checkout",
+          "text": "Guest checkout with delivery areas and charges shown before the order is placed."
+        },
+        {
+          "title": "Offers",
+          "text": "Coupons, sale prices and free delivery above an amount you set."
+        }
+      ]
+    },
+    {
+      "group": "Orders",
+      "items": [
+        {
+          "title": "Order desk",
+          "text": "New, confirmed, packed, shipped, delivered and returned, visible to the whole team."
+        },
+        {
+          "title": "Courier booking",
+          "text": "Parcels booked with Pathao or Steadfast, and tracking kept on the order."
+        },
+        {
+          "title": "Returns",
+          "text": "Returned parcels go back into stock only after someone has checked them."
+        }
+      ]
+    },
+    {
+      "group": "Records",
+      "items": [
+        {
+          "title": "Stock",
+          "text": "One quantity per item, reduced by each sale from any channel."
+        },
+        {
+          "title": "Cash collected",
+          "text": "Cash on delivery money compared with what the courier paid out."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Look at your orders",
+      "text": "We go through a normal week of orders, including the refused ones."
+    },
+    {
+      "title": "Pick the route",
+      "text": "StoreOS, a custom storefront on StoreOS, or a custom store, with reasons in writing."
+    },
+    {
+      "title": "Set up and test",
+      "text": "We load the products and run test orders with each payment method."
+    },
+    {
+      "title": "Open",
+      "text": "Your team handles the first real orders and we stay close to fix what they find."
+    }
+  ],
+  "deliverables": [
+    "A working store on your domain",
+    "Products, categories and delivery charges loaded",
+    "Payment and courier accounts connected in your name",
+    "Staff training on orders and returns",
+    "Source code, for any custom part"
+  ],
+  "good_fit": [
+    "You already sell on Facebook and orders are being missed",
+    "You need dealer prices, credit or stock from an existing system",
+    "You want your own storefront design on a platform someone else maintains"
+  ],
+  "not_fit": [
+    "You have a normal shop and want the quickest start. Open a StoreOS store yourself; you do not need a project.",
+    "You have not sold the product anywhere yet. Test it with a Facebook page first."
+  ],
+  "timeline": "A StoreOS store can be opened by you directly. A custom store is usually planned in weeks to months, depending on the pricing rules, the number of integrations and merchant account approval.",
+  "tools": [
+    "nextjs",
+    "nestjs",
+    "mongodb",
+    "redis",
+    "bkash",
+    "sslcommerz"
+  ],
+  "package_slugs": [
+    "ecommerce-store"
+  ],
+  "work_slugs": [
+    "storeos"
+  ],
+  "product_slugs": [
+    "storeos",
+    "flame"
+  ],
+  "related": [
+    "payments-integrations",
+    "messaging-automation",
+    "websites"
+  ],
+  "faqs": [
+    {
+      "q": "Do I need a custom store or StoreOS?",
+      "a": "Start with StoreOS if you sell ordinary products with cash on delivery, bKash and local couriers. Choose custom when you can name a rule StoreOS cannot follow, such as dealer credit or stock held in your own system."
+    },
+    {
+      "q": "What does the custom store package cost?",
+      "a": "BDT 450,000. It includes the catalogue and stock, payment gateway integration, order and shipping management, customer accounts and analytics."
+    },
+    {
+      "q": "Can you move our products from another platform?",
+      "a": "Yes, if you can export them. We import a small batch first, you check prices and photos, and then we load the rest."
+    },
+    {
+      "q": "Can you stop fake cash on delivery orders?",
+      "a": "No system stops all of them. Phone codes, a confirmation call, the customer's past courier record and an advance delivery charge each remove some, and each adds a step for honest buyers."
+    }
+  ],
+  "seo_title": "E-commerce website development in Bangladesh | Graphland",
+  "seo_description": "Online stores with cash on delivery, bKash, Pathao and Steadfast. Start on StoreOS, our own platform, or have a custom store built when you need one."
+}

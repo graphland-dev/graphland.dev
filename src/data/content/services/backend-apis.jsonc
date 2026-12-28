@@ -1,0 +1,148 @@
+// services/backend-apis
+{
+  "slug": "backend-apis",
+  "order": 80,
+  "title": "Backend and APIs",
+  "group": "systems",
+  "icon": "server",
+  "screen": "api",
+  "tagline": "The server, database and API behind your apps, documented so other developers can use it.",
+  "summary": "We design databases and build REST, GraphQL and gRPC services for apps, partners and other systems. DineBD's customer, restaurant and rider apps all run on services we built.",
+  "body": "Nobody sees the backend until an order is charged twice or a report takes a minute to open. By then the cause is often a decision made in the first week about how records are stored.\n\nWe begin with the records and the rules between them. What makes two customers the same person? Can an order change after it is paid? Which figure is correct when the app and the courier disagree? We write the answers down and you confirm them, since they are business decisions that developers should not make alone. The tables and the API follow from there.\n\nYou will face a choice about structure. One application with clear modules is simpler to build, test and run, and it suits most companies for years. Separate services can be released and scaled one by one, and each brings its own deployment, logs and ways to fail. DineBD has separate services for orders, riders and identity, because those parts change and carry load differently. A new product with one team rarely needs that. We start with modules and split one out when there is a measured reason.\n\nThe style of API is a smaller choice. REST is the easiest for outside partners. GraphQL is useful when one console shows many related records. gRPC is for calls between your own services. We pick for the people who will call it.\n\nEvery API we deliver checks its input, limits how often it can be called and has written documentation with examples. Work that can wait, such as sending a message or making a PDF, goes to a queue and is retried if it fails. If a payment request is sent twice, the second one is recognised and does not charge again.",
+  "highlights": [
+    "Data rules agreed in plain language before tables are made",
+    "Documentation with working examples",
+    "Repeated requests recognised, so nothing is charged twice",
+    "One application first, separate services when needed"
+  ],
+  "capabilities": [
+    {
+      "group": "Data",
+      "items": [
+        {
+          "title": "Database design",
+          "text": "PostgreSQL where figures must agree, MongoDB where records vary in shape."
+        },
+        {
+          "title": "Moving old data",
+          "text": "Scripts that can be run again, with counts and totals compared at the end."
+        },
+        {
+          "title": "Speed",
+          "text": "Slow queries found, measured and fixed, with caching only where it helps."
+        }
+      ]
+    },
+    {
+      "group": "API",
+      "items": [
+        {
+          "title": "REST and GraphQL",
+          "text": "Consistent errors, paging and versions, so clients are not surprised."
+        },
+        {
+          "title": "Access",
+          "text": "Sign-in, roles and keys for partners, each with its own limits."
+        },
+        {
+          "title": "Webhooks",
+          "text": "Other systems are told when something happens, with signatures and retries."
+        }
+      ]
+    },
+    {
+      "group": "Reliability",
+      "items": [
+        {
+          "title": "Background jobs",
+          "text": "Messages, exports and syncs run in a queue and are retried on failure."
+        },
+        {
+          "title": "Logs and health checks",
+          "text": "A failed request can be followed from the app to the database."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Define the records",
+      "text": "We agree what is stored, who may change it and which rule wins in a conflict."
+    },
+    {
+      "title": "Write the contract",
+      "text": "The API is described first, so app developers can begin against sample answers."
+    },
+    {
+      "title": "Build and test",
+      "text": "Each part ships with tests for its rules, on a staging server you can call."
+    },
+    {
+      "title": "Hand over",
+      "text": "Production release, documentation and a session with your developers."
+    }
+  ],
+  "deliverables": [
+    "Deployed API and database",
+    "Source code repository",
+    "OpenAPI or GraphQL documentation",
+    "Database diagram and migration scripts",
+    "Automated tests"
+  ],
+  "good_fit": [
+    "You have app developers and need the server side",
+    "Partners or a second app must connect to your system",
+    "An old backend has become slow or risky to change"
+  ],
+  "not_fit": [
+    "You need an online shop. The StoreOS API already has catalogue, cart, checkout and orders.",
+    "Your site only collects form entries. NaiveForm has an API and webhooks for that."
+  ],
+  "timeline": "Usually planned in weeks to months. It depends on the number of record types, outside systems, and whether old data must be moved.",
+  "tools": [
+    "nodejs",
+    "nestjs",
+    "typescript",
+    "graphql",
+    "grpc",
+    "postgresql",
+    "mongodb",
+    "redis"
+  ],
+  "package_slugs": [
+    "api-backend"
+  ],
+  "work_slugs": [
+    "dinebd",
+    "storeos",
+    "marco-polo-hms"
+  ],
+  "product_slugs": [
+    "storeos"
+  ],
+  "related": [
+    "payments-integrations",
+    "cloud-devops",
+    "web-apps"
+  ],
+  "faqs": [
+    {
+      "q": "What does the API and backend package cover?",
+      "a": "For BDT 200,000 you get the endpoints, a PostgreSQL or MongoDB design, sign-in, rate limits, caching and documentation. We list the exact endpoints in the written scope."
+    },
+    {
+      "q": "Can you work with our existing developers?",
+      "a": "Yes. We agree the API contract with them first, so they can build the app while we build the server."
+    },
+    {
+      "q": "Do we need microservices?",
+      "a": "Probably not at the start. They help when several teams release separately or when one part carries much more load than the others."
+    },
+    {
+      "q": "Can you improve a backend we already have?",
+      "a": "Yes. We review it first and give you a list in order of risk. Many problems can be fixed without a rewrite."
+    }
+  ],
+  "seo_title": "Backend and API development | Graphland",
+  "seo_description": "REST, GraphQL and gRPC services with PostgreSQL or MongoDB, queues, tests and documentation. Built by the Dhaka team behind DineBD and StoreOS."
+}

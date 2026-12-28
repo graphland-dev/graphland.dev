@@ -1,0 +1,18 @@
+// packages/devops-setup
+{
+  "slug": "devops-setup",
+  "order": 90,
+  "name": "DevOps & Cloud Setup",
+  "summary": "Hosting set up for your project: automatic releases, monitoring, secrets and deploys without downtime.",
+  "service_slug": "cloud-devops",
+  "price": 120000,
+  "currency": "BDT",
+  "unit": "project",
+  "badge": null,
+  "features": [
+    "CI/CD pipelines (GitHub Actions, etc.)",
+    "Cloudflare / AWS / Vercel setup",
+    "Monitoring, logs & alerts",
+    "Staging + production environments"
+  ]
+}

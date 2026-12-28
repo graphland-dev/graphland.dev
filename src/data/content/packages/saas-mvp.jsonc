@@ -1,0 +1,18 @@
+// packages/saas-mvp
+{
+  "slug": "saas-mvp",
+  "order": 50,
+  "name": "SaaS MVP Build",
+  "summary": "The first working version of your SaaS product, with sign-in, billing, a multi-tenant backend and an admin dashboard.",
+  "service_slug": "web-apps",
+  "price": 500000,
+  "currency": "BDT",
+  "unit": "project",
+  "badge": "New",
+  "features": [
+    "Multi-tenant architecture",
+    "Auth, billing & subscription management",
+    "Admin dashboard + analytics",
+    "Production deployment on Cloudflare"
+  ]
+}

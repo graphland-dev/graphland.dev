@@ -1,0 +1,116 @@
+// Shown on /faq. Policy answers follow pages/refund.mdx and pages/terms.mdx.
+[
+  {
+    "group": "Starting a project",
+    "items": [
+      {
+        "q": "How do we start?",
+        "a": "Send us a message through the contact page, WhatsApp or email, and describe the problem in a few lines. We reply within one business day. The first conversation is about how the work happens now, and what goes wrong on a busy day."
+      },
+      {
+        "q": "What should we prepare before the first call?",
+        "a": "Bring whatever you use today: a photo of the notebook, a spreadsheet, a link to the current site or app. Tell us who will use the software and if a date is fixed. You do not need a technical specification."
+      },
+      {
+        "q": "Do you work with clients outside Bangladesh?",
+        "a": "Yes. We work from Dhaka, which is UTC+6, and agree call times that suit both sides. We write decisions down, so nobody has to be awake for all of them."
+      },
+      {
+        "q": "Will you tell us if we do not need custom software?",
+        "a": "Yes. If StoreOS, Banik, Flame or another company's product does the job, we will say so. Each service page also lists the cases where it is a poor fit."
+      },
+      {
+        "q": "Can you sign an NDA?",
+        "a": "Yes, we can sign a mutual NDA on request. Ask for it before you share anything confidential."
+      }
+    ]
+  },
+  {
+    "group": "Price and payment",
+    "items": [
+      {
+        "q": "How much does a project cost?",
+        "a": "Our packages have fixed prices on the pricing page, such as BDT 80,000 for UI/UX design and BDT 300,000 for a website. Work that does not match a package is quoted after we have written the scope together."
+      },
+      {
+        "q": "How do we pay for a package?",
+        "a": "In three parts: 1% now to book, 59% when work begins and 40% on delivery. For the BDT 300,000 website package that is BDT 3,000, BDT 177,000 and BDT 120,000. You pay through the Graphland payment gateway with SSLCOMMERZ."
+      },
+      {
+        "q": "What does the 1% booking payment do?",
+        "a": "It reserves your place and starts the conversation. The 59% becomes due only after we have agreed the scope in writing and are ready to start."
+      },
+      {
+        "q": "What is not included in the price?",
+        "a": "Costs that other companies charge you, such as domains, hosting, app store accounts, SMS and payment gateway fees. We list the ones we expect in the scope. Under our terms, applicable taxes and duties are your responsibility unless the agreement says otherwise."
+      },
+      {
+        "q": "Can we get a refund?",
+        "a": "A refund can be claimed after the project is complete and you have received the final deliverables. You must have given clear feedback during the project and raised the problem within 14 days of delivery. Email hello@graphland.dev with the details. Approved refunds take 7 to 10 working days and go back to the original payment method. Some items cannot be refunded, including work you have approved and source code already handed over, so read the full refund policy before you book."
+      },
+      {
+        "q": "Can we cancel after work has started?",
+        "a": "No. Under our refund policy, an engagement is final once the project has been initiated, work has begun or an agreement is signed. Ask us everything you need to before that point."
+      }
+    ]
+  },
+  {
+    "group": "During the work",
+    "items": [
+      {
+        "q": "How long will it take?",
+        "a": "It depends on the number of screens, the systems we must connect to and how quickly you can review. Smaller jobs are usually planned in weeks and larger systems in months. You get a schedule with the written scope, before the main payment."
+      },
+      {
+        "q": "How do we follow progress?",
+        "a": "You get a private staging address and regular demos. Each part is usable from the database to the screen, so you can test it yourself and tell us what is wrong."
+      },
+      {
+        "q": "What do you need from us?",
+        "a": "One person who can make decisions, access to the staff who will use the system, and content such as prices, photos and text. Slow answers are a common reason for a schedule to move."
+      },
+      {
+        "q": "Can we change our minds?",
+        "a": "Yes. During design most changes are easy. After the scope is agreed, a change may affect the price or the date, so we write it down and you approve it before we do it."
+      }
+    ]
+  },
+  {
+    "group": "After launch",
+    "items": [
+      {
+        "q": "Who owns the software?",
+        "a": "On full payment, ownership of the final deliverables passes to you. Open-source libraries and tools or components that existed before your project stay with their owners. You receive the repository, the design files and the notes to run it."
+      },
+      {
+        "q": "Do you provide support after launch?",
+        "a": "Yes, by the hour or by agreement. Bug fixing and maintenance is BDT 1,500 an hour. The mobile app package includes three months of free support after launch."
+      },
+      {
+        "q": "Can another developer take over?",
+        "a": "Yes. We use common tools and hand over the code, accounts and documentation. We can also spend a paid session walking your new developer through the system."
+      },
+      {
+        "q": "Will you mention our project publicly?",
+        "a": "Our terms allow us to show non-confidential parts of a project in our portfolio. If you do not want that, tell us at the start and we will cover it in an NDA."
+      }
+    ]
+  },
+  {
+    "group": "Our products",
+    "items": [
+      {
+        "q": "Which products do you make?",
+        "a": "StoreOS is an online store platform, Banik is POS and bookkeeping in Bangla, Flame answers Facebook Messenger, and waland is a WhatsApp messaging API. For developers and teams, envland keeps .env files in sync and NaiveForm builds forms."
+      },
+      {
+        "q": "Do we have to hire you to use them?",
+        "a": "No. Each product has its own website and sign-up, and you can use it without a project. Current plans and prices are on those sites."
+      },
+      {
+        "q": "Can you customise a product for our business?",
+        "a": "Often we can connect it to your other systems or build beside it. StoreOS has an API for custom storefronts, and waland and NaiveForm have APIs and webhooks. We advise against a private copy of a product, because it would miss the normal updates."
+      }
+    ]
+  }
+]

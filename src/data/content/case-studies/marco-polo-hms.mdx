@@ -1,0 +1,397 @@
+---
+slug: marco-polo-hms
+order: 10
+title: "Marco Polo HMS: one set of books behind a hotel's daily work"
+client: Marco Polo Hotel
+kind: client
+summary: >-
+  A hotel management system built for one property. Purchases, stock, outlet bills, attendance and
+  payroll post into one double-entry ledger, and staff work from a desktop in the browser.
+industry: hospitality
+icon: hotel
+screen: marcopolo
+logo: "/deck/assets/marcopolo-icon.svg"
+url: null
+role: Product design, database, API, web console and attendance desktop app
+status: >-
+  In active development. Version 0.6.0 was tagged on 10 August 2026 and HR work continued through
+  December. Room reservations are planned.
+facts:
+  - label: Setup
+    value: Single-tenant, built for one hotel
+  - label: Built so far
+    value: Accounting, inventory, outlet billing, HR and payroll, access control
+  - label: Planned
+    value: Reservation screens, check-in and check-out, nightly room charges
+  - label: First tagged release
+    value: 2 July 2026
+  - label: Attendance
+    value: ZKTeco fingerprint devices through a macOS and Windows app
+  - label: Currency
+    value: Bangladeshi taka
+challenges:
+  - title: One purchase, several records
+    text: >-
+      A sack of rice changes the stock count, the cash in the drawer and the supplier's balance. All
+      three have to change together.
+  - title: Earned in April, paid in May
+    text: >-
+      Companies are billed now and pay later. The month of the sale has to stay as it was when the
+      money arrives.
+  - title: Pay that follows attendance
+    text: >-
+      Salaries depend on fingerprint punches, shifts, late arrivals, leave and advances already given.
+  - title: Different jobs, one system
+    text: >-
+      A cashier, a store manager and an accountant need different screens and different limits over the
+      same data.
+layers:
+  - title: Browser console
+    text: Where hotel staff work, in windows on a desktop or in a simpler portal.
+    bullets:
+      - Accounting, inventory, HR, outlet billing, access control and reports
+      - A tabbed workspace for the accountant's day
+      - PDF and spreadsheet downloads
+  - title: API and permissions
+    text: Every request from the console passes through one API with a shared permission catalogue.
+    bullets:
+      - Operations listed with the permission each one needs
+      - The same rules used by the menus and by the server
+  - title: Database and posting engine
+    text: PostgreSQL holds the records and the rules that turn a document into ledger entries.
+    bullets:
+      - Vouchers must balance before they are saved
+      - Totals are calculated from the lines
+      - A document, its voucher and its stock change are saved together
+  - title: Attendance client
+    text: A small desktop app at the hotel reads the fingerprint device and forwards punches.
+    bullets:
+      - Reconnects and resends after a dropped connection
+      - Runs on macOS and Windows
+results:
+  - value: "1"
+    label: ledger shared by purchasing, outlet bills and payroll
+  - value: "4"
+    label: "outlets with billing screens: restaurant, cafe, laundry and minibar"
+  - value: "3"
+    label: "payroll stages: generate, approve and disburse"
+  - value: "9"
+    label: tagged releases between 2 July and 10 August 2026
+tools:
+  - typescript
+  - react
+  - vite
+  - tanstack
+  - tailwind-css
+  - radix-ui
+  - nestjs
+  - graphql
+  - postgresql
+  - redis
+  - tauri
+  - bun
+  - docker
+service_slugs:
+  - internal-tools
+  - accounting-pos
+  - web-apps
+  - ui-ux-design
+product_slug: null
+published_at: "2026-12-28"
+seo_title: "Marco Polo HMS: a hotel management system case study"
+seo_description: >-
+  How Graphland built a hotel management system for Marco Polo Hotel: a shared ledger, stock, outlet
+  billing, fingerprint attendance, payroll, and what is still planned.
+---
+
+At nine in the morning a supplier leaves 40 kilograms of rice at a hotel's back door. The store writes the delivery in a stock register. The accountant needs the same delivery in the ledger. If it was bought on credit, somebody also has to remember that the hotel owes the supplier.
+
+One sack of rice now has three records. A hotel repeats this all day, with vegetables, laundry bills, restaurant orders, staff advances and salaries.
+
+Marco Polo Hotel asked us for a system that would hold this work in one place. We built Marco Polo HMS, a hotel management system for that one property. This case study explains how it is put together, why we made the choices we did, and which parts are still to come.
+
+## The short version
+
+**Every department works in its own screens, and all of them write to one set of books.** When the store confirms a purchase, stock goes up and the ledger changes in the same step. When a restaurant bill is settled, the income is recorded without the accountant typing it again. When payroll is approved, the salary cost appears in the accounts.
+
+Accounting, inventory, outlet billing, HR, payroll and access control are built. The front office is planned: the database has places for rooms, rates, stays and guest bills, but there are no booking or check-in screens yet.
+
+## How a hotel's day runs, and where it hurts
+
+A hotel is several small businesses under one roof. The restaurant sells food. The laundry sells a service. The store buys, keeps and hands out goods. HR runs a workforce that changes shift through the day. Accounts has to make sense of all of it before the month ends.
+
+Paper and spreadsheets cope with any one of these. The trouble comes where one job touches another:
+
+- The store register says 12 kilograms of rice are left. The ledger has no idea, because nobody has passed on this week's kitchen use.
+- A purchase officer leaves with cash for the market and returns with receipts. The change, the receipts and the original amount live in three places.
+- A company holds a lunch in April and pays in May. If the payment is written down as May income, both months are wrong.
+- An employee took part of their salary early. The person preparing payroll finds out after the salary has been paid.
+- The fingerprint machine knows who came to work, but its list has to be copied into a pay sheet.
+
+The hotel's requirements began with accounts, and its existing ledgers were kept in Excel. A separate product for each department would have left the gaps between them untouched, so we designed the gaps first.
+
+```compare
+Separate records | Marco Polo HMS
+The store updates a register, then tells accounts | Posting a purchase updates stock and the ledger together
+Purchase cash is tracked on slips | A purchase fund shows what was given and what was spent
+Punches are copied from the device | Punches arrive through a small desktop app
+Payroll is typed into the ledger after payment | Approval records the cost, payment clears it
+Everyone opens the same file | Each role sees the modules its job needs
+```
+
+## Why one system for one hotel
+
+Many hotel products serve hundreds of properties from one installation. Marco Polo HMS is single-tenant, which means one installation serves one hotel. There is no company switcher and no shared database with other businesses.
+
+We chose this for three practical reasons. The chart of accounts, the list of buckets that money is sorted into, can follow the way this hotel reports. HR rules such as shifts, grace periods and late penalties can be set for its staff. Changes can also be made for one client without asking whether they would confuse another.
+
+The words can follow the hotel too. In Marco Polo's own language, a **reservation** is for a suite and a **booking** is for a room. The requirements keep that difference, and the planned front office will use it.
+
+**The cost is that nothing is shared.** A product with many customers spreads its hosting, upgrades and new features across all of them. Here, each improvement is made for one hotel and paid for by one project. A second property would need more work before the system could compare the two. For a hotel with ordinary needs and a small budget, a ready product may well be the better buy. Our guide to [choosing hotel management software](/blog/choosing-hotel-management-software) goes through that decision.
+
+## What sits where
+
+The console is the part that staff see. It runs in a browser and talks to an API. The API checks who is asking and passes the work to the database. The important money rules live there, close to the records they protect.
+
+```layers
+People | Accountant, HR manager, Store manager, Cashier, Employee
+Console | Desktop windows, Staff portal, Accountant's workspace
+API | Sign-in, Permission catalogue, Attendance intake
+Rules | Posting engine, Stock checks, Payroll calculation
+Records | Ledger, Stock movements, Bills, Attendance, Employees
+```
+
+Keeping the rules in the database was the largest technical decision in the project. A common approach puts them in the application code, where most developers expect to find them. We wanted a single definition of "post a purchase". If any part of that posting fails, the database undoes the whole thing. You cannot be left with the stock added and the ledger unchanged.
+
+The choice has a price. Business rules written as database functions are harder to read for a developer who has only worked in application code. Changing one means writing a numbered migration, a small script that updates an existing database without losing its data. We accepted slower changes in exchange for rules that sit in one place.
+
+## Draft first, then post
+
+One rhythm runs through the system. A document starts as a draft, which you can edit or delete. A draft moves no stock and appears in no financial report. When the responsible person is satisfied, they post it. **Only posting changes the books.**
+
+A two-step rhythm suits a place where people are interrupted. A store manager can enter half a supplier's bill, go to receive another delivery, and finish later. The trial balance never sees the half-finished version.
+
+```flow
+Draft | Someone enters the document and its lines
+Check | The system confirms it is still a draft and has lines
+Record | A voucher is created with its debit and credit
+Balance | Unequal totals stop the whole posting
+Finish | Stock moves and the document is marked posted
+```
+
+If two people press Post on the same purchase, the first request holds the record and the second finds that it is no longer a draft. The goods are counted once.
+
+### Recipes for the ledger
+
+A voucher is one balanced entry in the books. Every taka on the debit side has a matching taka on the credit side. Store staff should not need to know which side is which, so the system keeps a recipe for each kind of event. The recipe for a cash purchase says: add to stock, take from cash. The recipe for a credit purchase says: add to stock, add to what we owe the supplier.
+
+The recipes name a job, such as "stock" or "cash in hand", and the chart of accounts says which account does that job. If the accountant wants stock recorded in a different account, they change the account that holds the job. The posting code stays the same.
+
+### A worked example
+
+These amounts are made up. A supplier delivers 40 kilograms of rice at BDT 75 a kilogram and 10 litres of oil at BDT 180 a litre, on credit. The bill is BDT 3,000 plus BDT 1,800, which makes BDT 4,800. Later, the staff kitchen uses 10 kilograms of the rice. At the end of the week, the hotel pays the supplier from its bank account.
+
+| Event | Account | Debit (BDT) | Credit (BDT) |
+| --- | --- | ---: | ---: |
+| Purchase posted | Stock | 4,800 | |
+| | Owed to supplier | | 4,800 |
+| Rice issued to the staff kitchen | Staff food expense | 750 | |
+| | Stock | | 750 |
+| Supplier paid | Owed to supplier | 4,800 | |
+| | Bank | | 4,800 |
+| **Total** | | **10,350** | **10,350** |
+
+Follow the rice through the table. When it arrives, it is something the hotel owns, so it sits in stock. It becomes an expense when the kitchen uses it. The supplier's balance rises to BDT 4,800 and returns to zero after the payment. Stock on hand ends at BDT 4,050, which is 30 kilograms of rice and 10 litres of oil.
+
+The store manager entered a purchase and an issue. The accountant entered one payment. Neither had to copy the other's work. If you want the idea behind this in more detail, we have written about [putting a double-entry ledger in software](/blog/double-entry-ledger-in-software).
+
+### Totals are worked out each time
+
+A purchase record does not carry a saved total. The total is calculated from its lines whenever somebody asks for it, and account balances work the same way. This means there is no second figure to forget when a line changes. It also asks more of the database, because it calculates instead of reading a stored answer. For a single hotel we thought that was a fair exchange.
+
+## The accountant's desk
+
+Accounting covers the standard ground: a chart of accounts, vouchers, expenses, supplier payments, loans, and transfers between wallets. A wallet is any place the hotel keeps money for daily use, such as the cash drawer, a bank account or mobile banking.
+
+![The accounting module in dark mode, with a menu on the left and tiles grouped under master data, operations and reports.](/deck/assets/mp-accounting.webp)
+*The accounting module opens on a plain index of its pages. No balances are shown here.*
+
+The first version gave each of these its own page. An accountant's morning became a tour of the menu, so we added a **workspace** that puts the day's jobs in tabs: daily cash, wallets, attendance, purchase funds, salary advances, loans, purchases, supplier dues, expenses, vouchers and reports.
+
+Daily cash is the page that looks most like the paper it replaces. You choose a wallet and a date. It shows the balance brought forward, the money received, the money paid and what should be in the drawer. Whoever counts the drawer has a figure to count against.
+
+Some payments also check the wallet first. Salary payments, spot purchases and loan repayments stop when it does not hold enough money.
+
+### Companies that pay later
+
+Hotels call it a city ledger: the list of companies that use the hotel now and settle later. The rule we were given was precise. Income belongs to the month of the service, and collection belongs to the month the money arrives.
+
+Take a made-up company lunch of BDT 12,000 in April. The restaurant bill is settled to the company's account. April shows BDT 12,000 of restaurant income, and the company owes BDT 12,000. When it pays in May, cash should rise and the debt should fall, with April left alone.
+
+The first half is built: a bill can be charged to a company, and a report shows company balances. **A dedicated screen for recording the company's later payment is still planned.** The accounting recipe for it exists, but the workflow around it does not.
+
+## The restaurant, the cafe and the guest's bill
+
+Four outlets have billing screens today: restaurant, cafe, laundry and minibar. Each has its own list of items and prices. A cashier picks the items, sees the total and chooses how the bill will be settled.
+
+- **Pay now.** A walk-in customer pays, and the money goes to the matching account for cash, bank or mobile banking. No room number is needed.
+- **Bill a company.** The amount joins what that company owes.
+- **Charge to a room.** The amount joins the guest's folio, the running bill for a stay.
+
+Income is recorded under the right outlet, so restaurant and laundry sales do not end up in one lump.
+
+The third choice depends on work that is still ahead of us. A folio is meant to open when a guest checks in, and check-in has not been built. The cashier's screen and the accounting behind it are ready to receive a folio. The front desk that would open one is planned.
+
+### What the planned front office will do
+
+The design is written down, and the database has room for it. A stay will move from hold to confirmed, then to checked in and checked out. The system will refuse two bookings of the same unit on overlapping dates.
+
+Night work is where a hotel differs from a shop. A guest staying three nights has used three nights of the room, whatever day they pay. The plan is to add one room charge to the folio for each night, and to allow only one charge per stay per night. Income then lands on the night it was earned. At check-out the guest will pay the folio, or a company guest's balance will move to the company's account.
+
+We built the back office first. The nightly charge and the check-out payment both need a ledger to post into, so the ledger had to be dependable before the front desk leaned on it. The cost of that order is plain: the part of the system that guests would notice comes last. Housekeeping, event booking and links to online travel sites belong to a later phase.
+
+## The store, the market and the cash in between
+
+Inventory covers what the hotel buys and uses up. Each item has a unit, such as kilogram, litre, piece or packet, and an optional level at which it should be bought again. Stock goes up through purchases and down through issues.
+
+An issue records who used the goods. If staff used them, the cost becomes an expense. If they went to a company, the amount joins its account. If they went to a guest, they are meant for the folio. **An issue cannot be posted for more than the store holds.** The system names the item, the quantity asked for and the quantity on hand.
+
+That rule can annoy people. Sometimes the rice is on the shelf and the purchase is still a draft. The system will make the store post the purchase before the kitchen can draw from it. We kept the firm rule, because a warning that everyone clicks past leaves you with negative stock and no explanation.
+
+There is also a one-time opening entry for each item. A hotel starting on the system already owns rice, and it should not have to invent an old purchase to say so.
+
+### Purchase funds
+
+Market buying does not wait for an invoice. Somebody takes cash and goes. We modelled this as a **purchase fund**.
+
+Suppose the accountant gives a purchase officer BDT 5,000. The drawer goes down by BDT 5,000, and the fund shows that the officer is holding it. The officer then records a purchase of BDT 3,800 against the fund. The balance falls to BDT 1,200 and stays open. If the next purchase costs BDT 1,500, the fund goes BDT 300 below zero. That means the officer spent their own money, and the accountant can settle the difference.
+
+Letting the fund go below zero was deliberate. Refusing the purchase would not bring the money back, because it has already been spent at the market. The record shows what happened, including the debt.
+
+Giving money and spending it are separate permissions. A purchase officer can record purchases against a fund, but cannot hand themselves a new one or settle an old one.
+
+## Fingerprints, shifts and a small desktop app
+
+The hotel records attendance on ZKTeco fingerprint devices. A device like this sits on the building's own network, and a website cannot reach it there. Something inside the hotel has to do the talking.
+
+So we wrote a small desktop app for macOS and Windows. It connects to the device over the local network, reads the punches and sends them to the hotel system. It can also load the employee list from the system on to the device, so names are typed once.
+
+```flow
+Finger on the device | The device stores the time and the person
+Desktop app | It reads the punch over the hotel's network
+Hotel system | It checks the sender and saves the raw punch
+Daily record | Punches are paired into arrivals and departures
+Payroll | Payable days and late arrivals feed the monthly run
+```
+
+Connections drop and computers restart. The app watches the connection, reconnects when it returns and then collects what it missed. Punches the hotel system could not accept are kept and sent again. The device may send the same punch twice, once live and once in a later sync, so the system recognises copies and counts one.
+
+The hotel system also keeps a punch log for administrators. It lists when the app connected, what it sent and what failed. When someone says "I came to work and it isn't there", there is a place to look.
+
+### Reading punches honestly
+
+We learned that a punch says less than you would think. It gives a person and a time. Whether they were arriving or leaving is often unclear, because most people press a finger and walk on without choosing a button.
+
+The system reads the day in order and pairs the punches: in, out, in, out. If the person did choose a state on the device, such as check-out or break, that choice is respected. If the sequence makes no sense because a punch was missed, the day is marked for review. The missing time is not guessed.
+
+Another small discovery came from registration. The first time an employee puts a finger on the device, they are being enrolled, and that touch looked like a day's attendance. The first punch is now treated as registration and left out.
+
+Shifts give the punches meaning. Each employee has a shift with a start, an end and a number of grace minutes. The daily record compares the first arrival with that shift and works out late minutes and working time. Overtime minutes are recorded as well, though overtime is not yet paid automatically.
+
+## Payroll in three steps
+
+Payroll turns all of that into money, so it moves in stages.
+
+```flow
+Generate | HR prepares a draft for the month
+Adjust | HR reviews it and adds any bonus or penalty
+Approve | An administrator accepts it and the cost enters the books
+Disburse | The salaries are paid from a chosen bank or cash account
+```
+
+The standard HR role can prepare a run and record its payment, but it cannot approve one. Approval belongs to the administrator. Each month has a single run, and once it is approved its figures can no longer be edited.
+
+Here is one invented employee. Their full monthly pay is BDT 30,000 and their month is set at 25 working days, so a day is worth BDT 1,200. They have 23 payable days. In this example, the hotel's late policy takes one day's pay after three late arrivals, and they were late three times. They also took an advance of BDT 2,000 during the month.
+
+| Line | Working | Amount (BDT) |
+| --- | --- | ---: |
+| Pay for days worked | 23 × 1,200 | 27,600 |
+| Late penalty | 1 × 1,200 | −1,200 |
+| Advance recovered | | −2,000 |
+| **Net pay** | | **24,400** |
+
+On approval, the ledger records BDT 26,400 as salary expense and as salary owed. The BDT 2,000 advance is then cleared against what is owed, which leaves BDT 24,400. Payment brings that to zero. The advance was recorded in accounting when it was given, so HR did not have to remember it.
+
+Approved paid leave counts as payable days. That was a correction: a person on approved leave has no punch, and an early calculation would have treated the gap like any other. A weekly day off needs no entry, because the month is already counted in working days.
+
+Policies are kept as templates for salary structure, leave, overtime and lateness. HR applies a template to an employee and can then adjust that person's copy. Changing the template later does not quietly change anyone's pay.
+
+## Permissions as a catalogue
+
+"The accountant can see accounting" sounds like a full specification until you list the actions. Can they delete a cash entry? Can a store manager see supplier balances? May a purchase officer open a fund?
+
+We keep the answers in a **catalogue**: a list of the operations in the system beside the permission each one needs. The API reads it when a request arrives. The console works from the same permission names to decide what to show. Hiding a button is a courtesy to the user, and the server still makes the decision.
+
+The hotel started from seven standard roles: administrator, accountant, HR manager, store manager, front desk, cashier and employee. A purchase officer role joined them. Roles are bundles of permissions, so a new job title does not need new code. An administrator can open any person's record and read a tree of what they are allowed to do, which settles most "I can't see the menu" conversations.
+
+Employees have a smaller view of their own: leave requests, attendance and payslips.
+
+The cost of a catalogue is discipline. Every new operation needs an entry, and somebody has to decide who may use it before it ships.
+
+## Why it looks like a desktop
+
+Open the console and you see a wallpaper, a row of icons and a menu bar with a clock. Open Accounting and it appears in a window that you can move, minimise or make full screen.
+
+![A hotel room photograph used as wallpaper, with icons for accounting, HR, inventory, catalog, reports, access, workspace and profile.](/deck/assets/mp-desktop.webp)
+*The desktop after sign-in. Roles open different modules, and staff can add shortcuts of their own.*
+
+Back-office work rarely stays on one page. An accountant checking a supplier's balance wants the purchase beside it. In an ordinary web app you leave one page to see the other, and lose your place. Windows let both stay open, and most people already know how they behave.
+
+It took more work than normal pages. Focus, window edges, the address bar and the back button all needed care, and several releases include fixes to them. Each window also loads its own copy of a page, so it is heavier than a simple tab. A search box helps people who know where they are going: type "trial" and jump to the trial balance.
+
+A desktop is also a poor fit for a phone, or for someone who signs in twice a month to see a payslip. The system therefore has a second, simpler layout called the **portal**, with large tiles for the jobs a role does. Staff land there by default and can switch to the desktop on a computer. On a phone they stay in the portal. Administrators start on the desktop. An early version asked everyone to choose a layout at sign-in, and version 0.4.0 removed that page.
+
+## Reports people can check
+
+The ledger feeds the trial balance, profit and loss, balance sheet, cash and bank report, account ledger, day book, supplier dues, company balances and expense reports. HR has daily and monthly attendance, and a payroll report with payslips.
+
+Reports download as PDF with the hotel's letterhead, and lists can be exported for a spreadsheet. The profit and loss download has a summary page followed by the vouchers behind each account, because the usual reply to a total is "what is in it?"
+
+Two smaller changes came with version 0.6.0. Reports carry a help button that explains in plain language what the figures mean. The totals at the top now cover the whole period you selected, whichever page of the table you are on.
+
+## How we tested and released it
+
+The first tagged release came out on 2 July 2026 with access control. Eight more followed by 10 August. HR, loans and outlet management arrived in version 0.3.0. Version 0.5.0 brought corrections with a change history. Work since August has centred on HR and attendance, with the latest attendance app released on 27 December 2026.
+
+Each release has written notes: what was added, what changed and what was fixed. Changes to the database travel as numbered migrations, so an existing database can move forward without being rebuilt.
+
+Testing has been mostly by hand, following scripts. In July we walked through the console from sign-in to reports. The main check was simple: post a voucher, then find it in the trial balance with both sides equal. The walk also found faults, which we wrote down with their status. The same document listed the longer chains that needed a deeper pass, including purchase to supplier balance and attendance to payroll.
+
+Later we wrote a test script shaped like a hotel day. It opens with an empty cash drawer in the morning, goes through a market run, supplier payments and a salary advance, and ends with the reports. The last scene signs in as the wrong person and checks that the accountant's desk stays shut. **A tester who follows a story notices things that a list of buttons hides**, such as a filter that follows you from one tab to the next.
+
+## Trade-offs, and what we would do differently
+
+**A locked ledger still needs corrections.** Our first position was that a posted entry stays as it is. But people type wrong amounts, and they need a sensible way back. Since version 0.5.0, authorised users can correct certain entries, such as cash lines, tracked loans and tracked spot purchases. Every change keeps the old and new values, a deletion needs a reason, and an administrator can roll a change back. Next time we would design corrections alongside posting.
+
+**Some records sit outside the books on purpose.** Certain loans and small purchases can be noted before they reach the ledger. They are marked "track only". It is convenient, and it means a person reading the balance sheet must know that such items exist elsewhere. The screens label them, but it is still a compromise.
+
+**The posting engine deserves its own automated tests.** The attendance app's device library has them, and they run before an installer is built. The hotel system has relied on scripts, checklists and the balance check inside the database. That check catches an unequal voucher. It cannot tell that an amount went to the wrong account. We would write automated examples for each posting recipe from the first week.
+
+**Settings were left late.** The financial year, default tax rates and date format exist in the system, but the page for changing them has not been built. Owners expect to find it.
+
+**Payroll still leaves some work to people.** Overtime is counted but not priced. The hotel has to settle the rule before we can write it.
+
+## What a hotel owner can take from this
+
+You may never commission a system like this one. The thinking still applies when you compare products or tidy up what you have.
+
+1. **Follow one purchase from the back door to the balance sheet.** Count how many times it is written down. Each copy is a place where two people can disagree.
+2. **Ask what happens before and after "post".** You want freedom to edit a draft, and a visible history for changes after that.
+3. **Test the awkward month.** Bill a company in April, collect in May, and see whether April's income moves.
+4. **Sign in as your most junior employee.** What they can open tells you more than a list of features.
+5. **Ask what is built today.** Ask to see it working, and get the planned parts in writing with that label.
+6. **Decide your HR rules first.** Software can apply a late policy every month, once somebody has decided what is fair.
+
+Start with the department where the same fact is written down most often. For Marco Polo, that led us to the ledger, and then to the purchases, bills and salaries around it. Another hotel might sensibly start at the front desk.
+
+If you are weighing this up for your own property, our [accounting and POS work](/services/accounting-pos) and [internal tools](/services/internal-tools) pages explain how we approach a project. You can also [tell us how your day runs](/contact). A page about where the paper goes is enough to begin.

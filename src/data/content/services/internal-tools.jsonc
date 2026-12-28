@@ -1,0 +1,148 @@
+// services/internal-tools
+{
+  "slug": "internal-tools",
+  "order": 60,
+  "title": "Internal tools and ERP",
+  "group": "systems",
+  "icon": "gear",
+  "screen": "marcopolo",
+  "tagline": "One system for purchases, stock, staff and approvals, shaped around how your office works.",
+  "summary": "We replace the spreadsheets, notebooks and chat approvals that run a business. For Marco Polo Hotel we built accounting, HR, payroll, inventory and outlet billing as one system.",
+  "body": "You can usually tell a business needs an internal system by who gets the phone calls. The store keeper calls accounts to ask if a supplier was paid. Accounts call the store to ask if the goods came. The owner calls both. Each of them has a correct record, and no two records match.\n\nWe built the Marco Polo hotel system to end that kind of call. Purchases, payroll and outlet bills all post to one ledger. A document begins as a draft that anyone with permission can edit. Once it is posted, stock and accounts change together, and the record is kept with the name of the person who posted it.\n\nYour first decision is whether to build at all. If you run a shop and need sales, stock, customer dues and staff salaries, Banik already does that in Bangla for far less than a custom system. Large ERP packages cover many departments, and you change your process to match theirs. Custom work is worth paying for when your process is the reason customers choose you, or when the packages you have tried left people working in spreadsheets beside them.\n\nThe second decision is where to start. We advise against replacing every department at once. Choose one, such as purchasing, and let the people there use it until they trust it. The next department then joins a system that already works. The cost is some months of working in two places, with figures carried across by hand. We plan that period with you and write down who does the carrying.\n\nStaff will also need time. The best store keeper in the building may never have used a system like this, and training them is part of the project.",
+  "highlights": [
+    "Departments share one record of each purchase, item and person",
+    "Drafts can be edited; posted documents keep their history",
+    "Each role sees only the screens it needs",
+    "Introduced one department at a time"
+  ],
+  "capabilities": [
+    {
+      "group": "Operations",
+      "items": [
+        {
+          "title": "Purchasing and stores",
+          "text": "Orders, goods received, issues to departments and stock on hand."
+        },
+        {
+          "title": "Approvals",
+          "text": "Requests go to the right person, with limits by amount and a record of the answer."
+        },
+        {
+          "title": "Documents",
+          "text": "Bills, vouchers and slips printed in the format your office already uses."
+        }
+      ]
+    },
+    {
+      "group": "People",
+      "items": [
+        {
+          "title": "Attendance",
+          "text": "Shifts, late arrivals and leave. We have a desktop client that reads ZKTeco fingerprint machines."
+        },
+        {
+          "title": "Payroll",
+          "text": "Salary, allowances and deductions generated as a draft, then approved, then paid."
+        },
+        {
+          "title": "Roles",
+          "text": "Permissions by job, so a new employee gets the right access on the first day."
+        }
+      ]
+    },
+    {
+      "group": "Oversight",
+      "items": [
+        {
+          "title": "Activity log",
+          "text": "Who created, changed or approved each record."
+        },
+        {
+          "title": "Reports",
+          "text": "Stock, dues, expenses and payroll for any period, exported when your accountant asks."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Sit with the staff",
+      "text": "We follow one purchase or one salary from beginning to end and collect the papers it creates."
+    },
+    {
+      "title": "Agree the records",
+      "text": "You approve the list of records, roles and rules before we design screens."
+    },
+    {
+      "title": "Build one department",
+      "text": "The first group uses it with real data and tells us what is missing."
+    },
+    {
+      "title": "Move the data",
+      "text": "We import your spreadsheets into a test copy and compare totals with you."
+    },
+    {
+      "title": "Add the next",
+      "text": "Other departments join when the first one is comfortable."
+    }
+  ],
+  "deliverables": [
+    "The working system on your server or cloud account",
+    "Imported opening data, with totals checked by you",
+    "Source code and database documentation",
+    "A short guide for each role",
+    "Training sessions for staff"
+  ],
+  "good_fit": [
+    "Two or more departments keep separate records of the same thing",
+    "Approvals happen in chat and are hard to find later",
+    "You tried a package and staff still keep a spreadsheet"
+  ],
+  "not_fit": [
+    "You run a single shop. Banik is ready today and costs much less.",
+    "Nobody in the company has time to answer questions and test. The system will be built on guesses."
+  ],
+  "timeline": "A first department is usually planned in weeks to months. It depends on the number of approval steps, the state of the old data and how much time your staff can give.",
+  "tools": [
+    "react",
+    "vite",
+    "tanstack",
+    "nestjs",
+    "graphql",
+    "postgresql",
+    "tauri"
+  ],
+  "package_slugs": [],
+  "work_slugs": [
+    "marco-polo-hms",
+    "banik"
+  ],
+  "product_slugs": [
+    "banik"
+  ],
+  "related": [
+    "accounting-pos",
+    "backend-apis",
+    "support"
+  ],
+  "faqs": [
+    {
+      "q": "How do you price an internal system?",
+      "a": "There is no fixed package, because the size varies too much. We look at the workflow, write a scope for the first department and quote for that. You are not asked to commit to the rest."
+    },
+    {
+      "q": "Can it run on a computer in our office?",
+      "a": "It can. You then need someone to look after the machine, power and backups. A cloud server removes that work, and it needs a dependable internet connection."
+    },
+    {
+      "q": "Can you import our Excel files?",
+      "a": "Yes. Expect some cleaning: duplicate suppliers, items with two names and missing dates. We give you a list, and your staff decide what is correct."
+    },
+    {
+      "q": "What if our process changes later?",
+      "a": "It will. Rates, roles and approval limits can be changed from settings. New steps need development, which we do by the hour or by agreement."
+    }
+  ],
+  "seo_title": "Custom ERP and internal tools in Bangladesh | Graphland",
+  "seo_description": "Purchasing, stock, HR, payroll and approvals in one system, by the team behind the Marco Polo hotel system. Includes when to buy a ready product instead."
+}

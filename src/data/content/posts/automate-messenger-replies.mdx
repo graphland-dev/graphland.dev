@@ -1,0 +1,237 @@
+---
+slug: automate-messenger-replies
+title: "How to automate Messenger replies without annoying your customers"
+excerpt: "Which Facebook Messenger questions a shop can safely hand to a bot, which ones need a person, what Meta's rules allow, and how to answer in Bangla, English and Banglish."
+category: Messaging
+tags:
+  - Messenger
+  - Facebook page
+  - Customer support
+  - Automation
+featured: true
+service_slugs:
+  - messaging-automation
+  - ai-features
+product_slugs:
+  - flame
+faqs:
+  - q: "Can a bot message a customer who wrote to us last week?"
+    a: "Not with an ordinary message. Meta's standard window is 24 hours from the customer's last action for most conversations. After that, a person can still reply by hand for up to 7 days under the Human Agent tag, and approved utility templates cover things like order updates. An automatic sales message does not fit either of those."
+  - q: "Do we have to tell customers they are talking to a bot?"
+    a: "Meta requires it where the law requires it, and recommends it everywhere else. We suggest saying it in the first automatic reply, together with how to reach a person. It takes one short sentence."
+  - q: "Can one bot answer in Bangla, English and Banglish?"
+    a: "Yes, if it is set up and tested for all three. Banglish has no fixed spelling, so test it with real messages from your own inbox before you switch it on, and send the message to a person when the bot is unsure."
+  - q: "Will Facebook block our page for using a bot?"
+    a: "Automated replies through Meta's official Messenger Platform are allowed. Breaking its rules can limit your page's ability to send messages, for example by using a message tag for a purpose Meta has not approved. Read the current policy before you launch, because it changes."
+  - q: "Should the bot take orders as well?"
+    a: "Start with questions. Once product answers are reliable, let the bot collect the name, phone number, address and item, and have a person confirm the order. Move further only after you have checked a few weeks of those orders for mistakes."
+published_at: "2026-12-28"
+seo_title: "How to automate Facebook Messenger replies for a shop"
+seo_description: "What to automate first on Messenger, what to leave to people, Meta's 24-hour window, Bangla and Banglish questions, handover, muting and how to measure it."
+---
+
+It is 11 at night. A customer has found a blue three-piece on your page and typed "price?". Your shop closed two hours ago. By the time somebody answers at 10 the next morning, the same customer has asked four other pages and bought from one of them.
+
+So you think about a bot. Then you remember the last one you met: it greeted you three times, offered a menu with nothing you needed, and kept talking after a real person had joined the chat.
+
+**Automate the questions that have one correct answer you already have written down: price, stock, size, delivery charge, delivery time, opening hours and return rules. Send complaints, payment problems, bargaining and anything unusual to a person, and make the bot stay quiet once that person arrives.** The rest of this guide is about doing those two things properly, inside the rules Meta sets for pages.
+
+## Read one week of your inbox before you buy anything
+
+Open the page inbox and go through the last seven days of messages. Copy each customer's first question into a sheet, one per row, exactly as they typed it. Do not tidy the spelling. You will need the original wording later for testing.
+
+Then give each row two marks. The first is the topic, such as price or delivery. The second is where the answer lives: in a product list, in a written policy, in the order system, or only in somebody's head.
+
+That second mark decides more than the first. A bot can read a product list. It cannot read the head of the person who packs parcels. If half of your answers live in someone's memory, your first job is to write them down, and that work helps your staff even if you never automate anything.
+
+At the end you will have a short list of topics that repeat. Start with the most common one whose answer is already written.
+
+## What to automate first
+
+Here is the order we suggest for a shop that sells through a page.
+
+| Question | Where the answer comes from | When to automate |
+| --- | --- | --- |
+| "Price koto?" | Product catalogue | First |
+| "Is the blue one in stock?" | Catalogue with live stock | First, if stock is kept up to date |
+| Delivery charge and delivery time | Written policy, by area | First |
+| Shop address and opening hours | Written policy | First |
+| Exchange and return rules | Written policy | First, with a link to the full text |
+| "I want to order this" | A form of four or five details | Second, with a person confirming |
+| "Where is my parcel?" | Order or courier system | Later, once the systems are connected |
+| "The colour is different from the picture" | A person | Leave it with your staff |
+
+Two things are missing from the "first" group on purpose.
+
+One is the greeting. Many pages begin with an automatic "Hello, how can we help you?" sent to somebody who has already said how you can help them. If the customer opens with a question, answer the question. Put the greeting in the same message if you want one.
+
+The other is order tracking. It is a common request, but the bot can only answer it if it can look up the parcel. Until then the honest reply is that a team member will check, followed by a team member checking. A bot that says "your order is on the way" without looking is making something up.
+
+```flow
+Message arrives | A customer writes to your page
+Topic found | Price, stock, delivery, policy or something else
+Answer looked up | From the catalogue or your written policy
+Reply sent | Short, in the customer's own language
+Person called | When the topic is sensitive or no answer is found
+```
+
+## What has to go to a person
+
+Some conversations go wrong the moment a machine answers them. Decide the list in advance and write it into the setup.
+
+**Complaints.** A torn seam, a wrong size, a parcel that arrived open. The customer wants to know that somebody has noticed. An automatic paragraph about your return policy, sent to an angry person, reads as a refusal.
+
+**Money that has moved.** Somebody has sent a bKash payment and has not heard back, or was charged twice. The bot should collect the transaction ID and the phone number, say that a person will check, and stop. It should never confirm that a payment has arrived unless it has read that from your payment records.
+
+**Bargaining.** If your shop gives discounts, a person should decide them. If it does not, the bot can say that prices are fixed, once and politely.
+
+**Promises.** "Can I have it before Friday, it is for a wedding" needs somebody who knows whether the parcel can go out today.
+
+**Anyone who asks for a person.** Treat this as an instruction. Do not reply with another menu or ask why.
+
+**Anything the bot is not sure about.** Give it permission to say "I will ask a team member" and set it up so that this creates a task somebody will see. A bot with no way to admit doubt will guess, and a wrong price in writing is hard to take back.
+
+Your list will have a few items of its own. A pharmacy will add every question about doses. A shop that sells motorbikes will add finance and registration papers.
+
+## What Meta allows, and when
+
+Messenger is Meta's product, and a page that uses it follows Meta's rules. We read the developer documentation in December 2026. It changes, so open the links before you build.
+
+The main rule is about time. When a customer does something such as sending your page a message, [Meta opens a standard messaging window that lasts 24 hours](https://developers.facebook.com/docs/messenger-platform/policy/policy-overview/) in most cases. Inside it you can reply, and [the reply may include promotional content](https://developers.facebook.com/documentation/business-messaging/messenger-platform/send-messages). If the conversation began with a click on certain Meta ads that open a chat, the window can run for up to 7 days.
+
+Once the window closes, your choices narrow.
+
+| Time since the customer last acted | What you can send |
+| --- | --- |
+| Inside the 24-hour window | Automatic or manual replies, including offers |
+| After 24 hours, up to 7 days | A manual reply from a person, using the Human Agent tag |
+| Outside the window, about an order or appointment | A utility message made from an approved template |
+| Outside the window, to promote something | Only Meta's marketing products, with the customer's permission or as paid messages |
+
+Three details catch people out.
+
+**Old advice about message tags no longer works.** Pages used to send order updates with tags named for confirmed events, purchases and account changes. Since 27 April 2026, [requests that use those three tags are refused with an error](https://developers.facebook.com/documentation/business-messaging/messenger-platform/changelog), and Meta points developers to utility templates or its marketing messages instead. If a supplier shows you a system built on those tags, ask when they last updated it.
+
+**The 7-day tag is for people.** Human Agent exists so that staff can finish a conversation that could not be solved in a day. Letting a bot write under it breaks the purpose of the tag, and Meta says that using tags outside their approved purposes can lead to limits on what your page may send.
+
+**Bots are expected to be quick.** The same policy page asks automated bots to respond to any input within 30 seconds, including free text. A bot that ignores a message it does not understand fails that test. "I am not sure, a team member will reply" passes it.
+
+Meta's policy also covers disclosure. Where the law requires it, you must tell people that they are talking to an automated service, and Meta recommends telling them in every case. We agree with the recommendation. A line such as "This is an automatic reply. Write 'agent' to talk to our team" costs nothing and prevents the unpleasant moment when a customer works it out alone.
+
+[Utility messages](https://developers.facebook.com/documentation/business-messaging/messenger-platform/send-messages/utility-messages) are templates for things like order status and appointment reminders. Meta reviews them, and they may not contain marketing. The guide we read does not list the countries where they are available, so test one from your own page before you plan around them.
+
+## Answer in the language the customer used
+
+A page in Bangladesh receives three kinds of writing. All of these ask for the same thing:
+
+- "এই থ্রি-পিসটার দাম কত?"
+- "What is the price of this three-piece?"
+- "Vai eita koto? blue ta ase?"
+
+The third is Banglish: Bangla typed in Latin letters, often with English words mixed in. It has no agreed spelling. "Ase", "ache" and "asey" can all mean that something is available. "Koto", "kto" and "price koto" all ask the price. People drop vowels, join words, and send a photo with nothing but a question mark.
+
+This is why a bot that looks for fixed keywords struggles here. You can add "koto" to a list, and tomorrow somebody will write "kotto". A system built on a language model copes better with spelling it has never seen, because it reads the sentence as a whole. It can still misread, so test it.
+
+Some rules that help:
+
+**Reply in the script the customer used.** Bangla script gets Bangla script. English gets English. For Banglish, choose one policy for the page and keep to it. Replying in simple Banglish feels natural in a chat. Bangla script is easier to read for many people and looks more careful in writing. Ask a few regular customers which they prefer.
+
+**Never translate the product name.** If the catalogue says "Jamdani three-piece, sky blue", the reply should use the same words, so that the customer, the packer and the invoice all agree.
+
+**Write numbers one way.** Choose ১,২৫০ or 1,250 for each script and keep it consistent. Always include the currency and say whether delivery is extra.
+
+**Keep the tone of your shop.** "Apu" and "bhai" are friendly from a person who can guess correctly. A bot cannot, and guessing wrong is awkward. Leave them out and be polite in other ways.
+
+For testing, go back to the sheet from the first section. Take 50 real first messages in all three styles and run them through the bot before any customer sees it. Mark each answer right, wrong or "should have gone to a person". Fix the wrong ones and run all 50 again, because correcting one answer can break another.
+
+## Product questions need a catalogue
+
+Most of the value for a shop is in product answers, and those are only as good as the list behind them.
+
+For every item, the catalogue needs a name, a price, whether it is in stock, the sizes or colours, one clear photo and a link if you have a website. Add the words that customers use. If your list says "maroon" and everybody writes "lal", put both in.
+
+Then make one rule: **the bot may state a price or a stock level only if it has just read it from the catalogue.** It should not remember a price from an earlier chat or work one out from a similar product. If the item is not found, it asks for a photo or a product code, and after one attempt it calls a person.
+
+Photos deserve special attention. Customers often send a screenshot of your own post and write "eta". The bot needs to know which post or product that is. Printing a short code on each product picture, such as "TP-114", is an old trick that still works. Staff can read it, customers can type it, and software can search for it.
+
+Stock is where good bots become embarrassing. If you sell the last blue one at the counter at 4 o'clock and nobody updates the list, the bot will sell it again at 5. Either connect the catalogue to the system that records your sales, or have the bot say "available when we last checked, we will confirm before sending". The second is less impressive and quite honest.
+
+If your products still live only in Facebook posts, our guide to [moving from a Facebook page to an online store](/blog/facebook-page-to-online-store) explains how to turn them into a proper list.
+
+```screen
+flame
+A conversation and its lead card in Flame, drawn with sample data
+```
+
+Flame is our own Messenger product, so we have an interest here. [Its site](https://flame.bd) describes the approach in this section: it answers from the catalogue and documents you upload, marks conversations that need a person, and lets you turn automatic replies off so that you can review messages first. The same questions apply to any other tool you compare it with.
+
+## Handing over, and keeping the bot quiet
+
+The handover is where customers lose patience. Two failures are common. In the first, the bot says a person will come and nobody does. In the second, the person comes and the bot keeps talking over them.
+
+```compare
+A handover that annoys | A handover that works
+"An agent will contact you soon" | "Our team replies from 10 am to 8 pm"
+The customer explains everything again | Staff see the full chat and a short reason
+The bot answers while staff are typing | The bot is muted for that conversation
+Nobody owns the chat | One named person has it
+The bot returns in the middle of a complaint | The bot returns after staff close the chat
+```
+
+Meta's platform helps with the second failure. When conversation routing is on, [one app owns each conversation at a time](https://developers.facebook.com/documentation/business-messaging/messenger-platform/conversation-routing). If a staff member replies from the page inbox, the inbox takes control. The bot can still see what is written, but it should not send anything until control is passed back to it. Ask your supplier to show you this: write to your page from a personal account, have a colleague reply by hand, write again, and watch whether the bot stays silent.
+
+Decide three more things.
+
+**When does the bot come back?** The safest answer is when a person closes the conversation. A timer is convenient, but a complaint about a refund can easily last longer than the timer.
+
+**Who receives the call?** If the answer is "the team", everyone will assume that somebody else has seen it. Name the person on duty for each shift, and choose how they are told: a phone notification, a group chat or a list on the counter computer.
+
+**What happens at night?** Tell the customer the real time they will hear from you. "Our team is back at 10 am and your message is first in line" is good service if it is true.
+
+Someone on your staff should also be able to mute the bot for the whole page with one switch. You will need it on the day a price is wrong, or when a festival changes every delivery time.
+
+## Small habits that annoy people
+
+These cost nothing to fix.
+
+- Sending four short messages where one would do. Each one makes the phone buzz.
+- Asking for a phone number before answering the question.
+- Replying "Please inbox us" to somebody who is already in the inbox.
+- Offering a menu to a person who has typed a full sentence.
+- Following up with "Are you still interested?" when the customer has simply gone to dinner.
+- Showing a long typing animation to seem human.
+
+A good automatic reply for a price question holds the product name, the price, the stock, the delivery charge and one next step. It fits on a phone screen without scrolling.
+
+## Measure whether it helps
+
+Before you switch anything on, write down four numbers from the last two weeks. After a month, count them again in the same way.
+
+| What to count | How to count it | What it tells you |
+| --- | --- | --- |
+| Time to first useful reply | From the customer's message to a reply that answers it | Whether people wait less, especially at night |
+| Chats finished without staff | Chats closed with no person and no complaint | How much work the bot really takes away |
+| Wrong answers | Read 30 bot chats each week and count the errors | Whether it is safe to leave on |
+| Orders from chats | Orders that began in Messenger, divided by all chats | Whether faster replies turn into sales |
+
+Take care with the first row. A greeting is not a useful reply. If you count "Hello! Thank you for contacting us", your response time will look excellent and your customers will still be waiting.
+
+Take care with the second row too. A customer who gave up also "finished without staff". Read some of those chats and see how they ended.
+
+Here is a worked example with invented numbers, to show the sums. Suppose 400 chats come in during a month. The bot closes 180 of them alone, which is 180 ÷ 400 = 45%. You read 30 of those 180 and find 3 with a wrong or useless answer, which is 10%. Applied to all 180, that suggests about 18 customers received a bad answer. Whether that is acceptable depends on what was wrong. Eighteen people told the wrong closing time is a nuisance. Eighteen people told the wrong price is a problem to fix this week.
+
+The weekly reading of 30 chats is the habit that matters most. It takes less than an hour and shows you new questions, new spellings and missing products long before a monthly report does.
+
+## A calm way to launch
+
+You do not have to switch everything on in one day.
+
+In the first week, let the bot draft replies and have staff send them. You will see quickly where it is weak. In the second week, let it answer by itself outside shop hours, only on price, stock and delivery. In the third week, extend those same topics to the daytime. Add order collection when the product answers have been correct for a while.
+
+Keep one person responsible for the bot, just as someone is responsible for the cash drawer. They read the weekly sample, update the policies and own the mute switch.
+
+## What to do next
+
+Tonight, copy your last 50 first messages into a sheet and mark each one "written answer" or "needs a person". That sheet is your specification, and any supplier who asks to see it is starting in the right place.
+
+If you want to look at a finished product, [Flame](/products/flame) is ours and works with Facebook pages. If your answers live in several systems, such as a stock list, a courier account and a payment record, the work is closer to [messaging automation](/services/messaging-automation), where we connect them first and add the replies after. And if many of your chats are about parcels that come back, read our guide to [reducing cash on delivery returns](/blog/cash-on-delivery-returns) before you automate anything, because a clear confirmation message may solve more than a bot will.

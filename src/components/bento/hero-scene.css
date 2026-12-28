@@ -1,0 +1,58 @@
+/* Hero scenes: bento kinds composed at hero scale on the page's own ground (no plate). */
+
+.zh .ss-stage {
+  background: transparent;
+}
+.zh .ss-stage[data-theme="light"] {
+  --ss-canvas: transparent;
+}
+
+.zh-scene {
+  position: absolute;
+  inset: 0;
+  transition: opacity 420ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.zh-scene[data-fade] {
+  opacity: 0;
+}
+
+.zh-layer {
+  position: absolute;
+  transform-origin: 0 0;
+}
+
+/* The lead surface sits on the band like a product shot: a hairline and a long, faint fall. */
+.zh .ss-stage[data-theme="light"] .zh-layer .zb-panel {
+  box-shadow:
+    0 0 0 1px rgb(75 88 13 / 0.1),
+    0 24px 48px -28px rgb(44 52 12 / 0.32);
+}
+/* The second surface is in front: white, with the tighter satellite shadow. */
+.zh .ss-stage[data-theme="light"] .zh-layer--second .zb-panel {
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(75 88 13 / 0.1),
+    0 18px 40px -14px rgb(44 52 12 / 0.34);
+}
+
+/* Websites: the publish card straddles the page's right edge instead of running off the stage. */
+[data-scene="websites"] .zh-layer--lead .zb-sat {
+  left: 400px !important;
+  top: 120px !important;
+}
+
+/* The journal's guide lands on the bottom of its header band, so only its top reads as a window. */
+[data-scene="journal"] .zh-layer--lead > .zb-panel.zb-main {
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* A map is a full-bleed ground in a tile; in a hero it becomes a surface of its own. */
+.zh .zb-map {
+  inset: 28px 28px -24px 28px;
+  border-radius: var(--zb-radius);
+  background: #fafbf4;
+  box-shadow:
+    0 0 0 1px rgb(75 88 13 / 0.1),
+    0 24px 48px -28px rgb(44 52 12 / 0.32);
+}

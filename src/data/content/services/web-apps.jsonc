@@ -1,0 +1,147 @@
+// services/web-apps
+{
+  "slug": "web-apps",
+  "order": 20,
+  "title": "Web apps and SaaS",
+  "group": "build",
+  "icon": "app",
+  "screen": "webapp",
+  "tagline": "Software people sign in to: customer portals, dashboards and subscription products.",
+  "summary": "We design and build web software with accounts, roles, payments and records that must be right. We run our own multi-tenant products, so we plan for the second year as well as the launch.",
+  "body": "A web app starts to need care when two people use it at once. One is editing an order while the other cancels it. A customer opens a link meant for a different company. A card is charged and the page fails to load. We design for these cases early, because they are expensive to add after the screens are finished.\n\nWe build StoreOS and Banik ourselves, and each of them serves many businesses from one system. That work taught us which parts of a first version need to be solid: sign-in, permissions, billing and the boundary between one customer's data and another's. The remaining features can start simple.\n\nIf you are building a product to sell to several companies, you have to decide how their data is separated. A shared database costs less to run and is easier to update, because every customer is on the same version. The cost is discipline, since every query has to respect the boundary. A separate database per customer makes the boundary easier to explain to a cautious buyer, and it makes each update and backup more work. For most first releases we suggest the shared design. If your buyers will ask for their own copy, tell us at the start.\n\nThe second decision is what to leave out. We ask you to describe one user finishing one job from beginning to end, and we build that path first. You can put it in front of a paying customer while the reports and settings are still on the list. We price anything beyond the first release separately, once you have seen how people use it.",
+  "highlights": [
+    "One complete user path working before anything else is added",
+    "Roles and permissions planned with the data model",
+    "Each customer's records kept separate",
+    "A private staging site you can use during the build"
+  ],
+  "capabilities": [
+    {
+      "group": "Accounts and access",
+      "items": [
+        {
+          "title": "Sign-in",
+          "text": "Email, phone code or an existing company login, depending on your users."
+        },
+        {
+          "title": "Roles",
+          "text": "Owner, manager, staff and any others you name, each with a clear list of permissions."
+        },
+        {
+          "title": "Activity record",
+          "text": "Who changed what and when, for the records that matter."
+        }
+      ]
+    },
+    {
+      "group": "Product",
+      "items": [
+        {
+          "title": "Admin dashboard",
+          "text": "Your own staff can find a customer, see their history and fix a problem."
+        },
+        {
+          "title": "Subscriptions",
+          "text": "Plans, trials, invoices and what happens when a payment fails."
+        },
+        {
+          "title": "Live updates",
+          "text": "Status changes and notifications that appear without a page reload."
+        }
+      ]
+    },
+    {
+      "group": "Foundations",
+      "items": [
+        {
+          "title": "Several companies in one system",
+          "text": "Tenant separation designed into the data and checked by tests."
+        },
+        {
+          "title": "Browser tests",
+          "text": "The paths you cannot afford to break are tested on every change."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Scope",
+      "text": "We write down the users, the records and the one path the first release must complete."
+    },
+    {
+      "title": "Prototype",
+      "text": "You click through the main screens with your own sample data in them."
+    },
+    {
+      "title": "Build in slices",
+      "text": "Each slice works from the database to the screen, and you try it on staging."
+    },
+    {
+      "title": "Release",
+      "text": "We set up production, move any data and watch the first days of use with you."
+    }
+  ],
+  "deliverables": [
+    "The deployed application",
+    "The source code repository",
+    "A written scope and data model",
+    "Automated tests for the main paths",
+    "Setup and release notes another developer can follow"
+  ],
+  "good_fit": [
+    "You have a product idea and at least one customer who wants it",
+    "You run a service on spreadsheets and email and customers want to log in",
+    "An existing web app has become hard to change"
+  ],
+  "not_fit": [
+    "You have not yet spoken to anyone who would use it. Talk to a few people first; a clickable design costs far less than an MVP.",
+    "A ready-made tool already does the job. We will tell you when that is the case."
+  ],
+  "timeline": "A first release is usually planned in months. It depends on the number of user roles, whether you need billing, and which outside systems it must connect to.",
+  "tools": [
+    "typescript",
+    "react",
+    "nextjs",
+    "nestjs",
+    "postgresql",
+    "mongodb",
+    "playwright"
+  ],
+  "package_slugs": [
+    "saas-mvp"
+  ],
+  "work_slugs": [
+    "storeos",
+    "banik"
+  ],
+  "product_slugs": [
+    "storeos",
+    "banik"
+  ],
+  "related": [
+    "backend-apis",
+    "ui-ux-design",
+    "cloud-devops"
+  ],
+  "faqs": [
+    {
+      "q": "What does the SaaS MVP package include?",
+      "a": "It is BDT 500,000 and covers a multi-tenant backend, sign-in, billing and subscriptions, an admin dashboard and production deployment on Cloudflare. We agree the exact feature list in writing before work begins."
+    },
+    {
+      "q": "Can you take over an app another team built?",
+      "a": "Yes. We start with a code review, billed by the hour, and give you a written report. You then know what can stay and what needs repair before you commit to more work."
+    },
+    {
+      "q": "Which technology will you use?",
+      "a": "Usually TypeScript, React and either PostgreSQL or MongoDB. We choose PostgreSQL when figures must agree and MongoDB when records vary in shape. If your team already knows another common stack, tell us before we scope."
+    },
+    {
+      "q": "Will it work on a phone?",
+      "a": "Yes, in the phone's browser. If your users need offline work or background location, a mobile app is the better fit."
+    }
+  ],
+  "seo_title": "Web app and SaaS development | Graphland",
+  "seo_description": "Customer portals, dashboards and multi-tenant SaaS products, built by a Dhaka team that runs its own. Scope, package price and honest limits."
+}

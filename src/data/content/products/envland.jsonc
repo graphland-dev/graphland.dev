@@ -1,0 +1,160 @@
+{
+  "slug": "envland",
+  "order": 50,
+  "name": "envland",
+  "category": "Developer tool",
+  "tagline": "Keep your team's .env files encrypted, in step and out of chat.",
+  "summary": "envland stores environment variables in one encrypted place. Developers pull them from the terminal, see what will change before they push, and can check who changed a key.",
+  "url": "https://envland.dev",
+  "status": "live",
+  "featured": false,
+  "logo": null,
+  "screen": "envland",
+  "for": [
+    "Software teams that share .env files",
+    "Developers who work on several projects",
+    "Teams with several apps in one repository"
+  ],
+  "body": "A new developer joins and asks for the .env file. Someone pastes it in chat. A month later a payment key changes, two people have the old one, and the app works on one laptop and fails on another. The keys are also still in the chat history.\n\nenvland gives those values one home. Each project has separate sets for development, staging and production. You link a folder once, and the small file this creates can be committed, because it holds no secret values. After that a developer types one command to download the current values.\n\nBefore a push, envland shows which keys are added, changed or removed and asks you to confirm. You can also run a program with the values passed straight to it, so no .env file is written to the disk. People who prefer a browser can edit the same values in the web console.\n\nValues are encrypted on the server with AES-256-GCM before they are saved. Every push, pull and change goes into an audit log. Encryption happens on envland's server, so the service handles the plain value when you push or pull. If your rules say that only your own machines may ever hold a secret, choose a system you host yourself.\n\nenvland suits a small or medium software team that works in the terminal and wants everyone on the same settings. It also helps a person working alone on several projects, because the Solo plan is free. A repository with several apps can have one project with a sub-project for each app, one level deep.\n\nIt is not a password manager for the whole office, and it does nothing for a business without developers.",
+  "features": [
+    {
+      "title": "Pull and push from the terminal",
+      "text": "Download the current values into .env, or upload your changes with one command.",
+      "icon": "app"
+    },
+    {
+      "title": "See changes first",
+      "text": "Each push lists the added, changed and removed keys and waits for your confirmation.",
+      "icon": "review"
+    },
+    {
+      "title": "Run without a file",
+      "text": "Start a program with its secrets passed in, so nothing is written to the disk.",
+      "icon": "rocket"
+    },
+    {
+      "title": "Separate environments",
+      "text": "Keep development, staging and production values apart, each with its own history.",
+      "icon": "server"
+    },
+    {
+      "title": "Encrypted storage",
+      "text": "Values are encrypted with AES-256-GCM before they reach the database.",
+      "icon": "lock"
+    },
+    {
+      "title": "Audit log",
+      "text": "See who pushed, pulled or changed something, and when.",
+      "icon": "clock"
+    },
+    {
+      "title": "Several apps in one repository",
+      "text": "Give each app its own sub-project, environments and secrets under one parent.",
+      "icon": "box"
+    },
+    {
+      "title": "Web console",
+      "text": "Edit values in the browser, paste a .env block and invite teammates.",
+      "icon": "globe"
+    }
+  ],
+  "steps": [
+    {
+      "title": "Create an organisation",
+      "text": "Sign in to the console, or accept an invitation from your team."
+    },
+    {
+      "title": "Install the command",
+      "text": "Run npm install -g envland, then envland login. The browser asks you to approve the device."
+    },
+    {
+      "title": "Link your project",
+      "text": "Run envland init in the app folder and commit the .envland.json file it creates."
+    },
+    {
+      "title": "Sync your values",
+      "text": "Run envland push to upload your .env file. Teammates run envland pull to get it."
+    }
+  ],
+  "facts": [
+    {
+      "label": "Encryption",
+      "value": "AES-256-GCM at rest"
+    },
+    {
+      "label": "Needs",
+      "value": "Node.js 18 or newer for the command-line tool"
+    },
+    {
+      "label": "Default environments",
+      "value": "Development, staging and production"
+    },
+    {
+      "label": "Free plan",
+      "value": "One member"
+    },
+    {
+      "label": "CLI licence",
+      "value": "MIT, as listed on npm"
+    }
+  ],
+  "plans": [
+    {
+      "name": "Solo",
+      "price": "$0",
+      "period": "forever",
+      "summary": "One member, with the full command-line tool and encrypted secrets.",
+      "features": [
+        "1 member",
+        "Encrypted secrets and CLI",
+        "Projects and environments",
+        "Audit log and secret history"
+      ]
+    },
+    {
+      "name": "Team",
+      "price": "$10",
+      "period": "month",
+      "summary": "Unlimited members for the whole organisation. $100 when billed yearly.",
+      "features": [
+        "Unlimited members",
+        "Invite teammates",
+        "Encrypted secrets and CLI",
+        "Projects and environments",
+        "Audit log and secret history"
+      ]
+    }
+  ],
+  "plans_note": "Prices were read on 28 December 2026 from the public pricing on envland.dev. They can change, so treat envland.dev as the reference. envland is priced in US dollars.",
+  "tools": [
+    "nodejs"
+  ],
+  "case_study": null,
+  "service_slugs": [
+    "cloud-devops"
+  ],
+  "faqs": [
+    {
+      "q": "Is it safe to commit .envland.json?",
+      "a": "Yes. The file says which organisation, project and environment the folder uses. It holds no secret values."
+    },
+    {
+      "q": "Will a pull overwrite my local file?",
+      "a": "It writes the current values to .env and backs up the existing file first."
+    },
+    {
+      "q": "Can I use it without the terminal?",
+      "a": "You can edit values, invite people and read the audit log in the web console. Syncing local files needs the command-line tool."
+    },
+    {
+      "q": "Does the price rise with each new member?",
+      "a": "No. The Team plan lists unlimited members for one price per organisation."
+    },
+    {
+      "q": "Can Graphland's server see my values?",
+      "a": "Encryption happens on the server, so the service handles the plain value during a push or pull. The database stores only the encrypted value."
+    }
+  ],
+  "seo_title": "envland: encrypted .env files for teams | Graphland",
+  "seo_description": "Share environment variables without sending .env files in chat. Pull, push and compare from the terminal, with encryption and an audit log. See the plans."
+}

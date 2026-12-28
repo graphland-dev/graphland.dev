@@ -1,0 +1,144 @@
+// services/support
+{
+  "slug": "support",
+  "order": 130,
+  "title": "Support and maintenance",
+  "group": "care",
+  "icon": "shield",
+  "screen": "envland",
+  "tagline": "Fixes, updates, code reviews and training, billed by the hour or by agreement.",
+  "summary": "For software that is already live, built by us or by someone else. We find bugs, keep dependencies current, review code and teach your developers. You pay for the hours used.",
+  "body": "Software that works today will not stay that way by itself. A payment provider changes its API. A phone update breaks a screen. A library gets a security fix that nobody installs. Often the developer who built the system has moved on, and the first sign of trouble is a customer calling.\n\nWe take on systems we did not write. The first hours go to getting it running on our machines, reading the code and learning how it is released. It feels slow when you have an urgent bug, and it stops the second bug that comes from guessing. If the problem is live and serious, we stop the damage first and study it afterwards.\n\nYou need to decide between paying by the hour and a standing agreement. Hourly work suits a system that is stable and needs attention now and then. You pay only when something is done, and we fit you in with other work. An agreement reserves time and sets how quickly we respond. You pay for it in quiet months too. If an hour of downtime costs you real sales, choose the agreement. If you could wait until tomorrow, hourly is fine.\n\nCode review is a separate service. It is useful before you buy a product, before you hire a team to extend one, or when each change seems to take longer than the last. You get a written report with the risks in order, and a video call where you can question it. You are free to give the fixes to anyone.\n\nWe also run one-to-one workshops for developers, using your own code. A short session on the part of the system they find difficult often does more than a general course.",
+  "highlights": [
+    "We work on code written by other teams",
+    "Hourly records of what was done",
+    "Written reports with the most serious risks first",
+    "Training that uses your own codebase"
+  ],
+  "capabilities": [
+    {
+      "group": "Fixing",
+      "items": [
+        {
+          "title": "Bug fixing",
+          "text": "We reproduce the problem, find the cause and add a test where it makes sense."
+        },
+        {
+          "title": "Urgent faults",
+          "text": "Restore service first, then write down what happened and why."
+        },
+        {
+          "title": "Slow screens",
+          "text": "Measured before and after, so you can see what changed."
+        }
+      ]
+    },
+    {
+      "group": "Keeping healthy",
+      "items": [
+        {
+          "title": "Updates",
+          "text": "Libraries and platforms brought up to date in small, tested steps."
+        },
+        {
+          "title": "Small changes",
+          "text": "A new field, a changed report or a corrected message."
+        },
+        {
+          "title": "Backup and access checks",
+          "text": "A regular look at backups, expiring domains and old user accounts."
+        }
+      ]
+    },
+    {
+      "group": "Advice",
+      "items": [
+        {
+          "title": "Code review",
+          "text": "Structure, security and maintainability, with priorities."
+        },
+        {
+          "title": "Workshops",
+          "text": "Live sessions on Next.js, React, TypeScript, GraphQL or your own system."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Get access",
+      "text": "You give us the repository, a way to run it and a contact who knows the business."
+    },
+    {
+      "title": "Learn the system",
+      "text": "We run it, read it and note anything that worries us."
+    },
+    {
+      "title": "Agree the list",
+      "text": "You put the work in order, and we estimate the hours."
+    },
+    {
+      "title": "Work and report",
+      "text": "Changes go through staging, and you see the time spent on each."
+    }
+  ],
+  "deliverables": [
+    "Fixes released to your live system",
+    "A log of hours and work done",
+    "Notes on the system for the next developer",
+    "A written report, for code reviews",
+    "A recording and notes, for workshops"
+  ],
+  "good_fit": [
+    "Your developer has left and the system still runs the business",
+    "You want a second opinion before paying for a rebuild",
+    "Your team is new to a technology you depend on"
+  ],
+  "not_fit": [
+    "You need someone on call every hour of the day. We can discuss agreed response times, and we do not offer a 24-hour desk by default.",
+    "The source code is lost. We can advise on replacing the system, but we cannot maintain it."
+  ],
+  "timeline": "Ongoing. The first task depends on how easily the system can be run and tested. We estimate the hours after we have seen it.",
+  "tools": [
+    "typescript",
+    "react",
+    "nodejs",
+    "postgresql",
+    "docker",
+    "github-actions"
+  ],
+  "package_slugs": [
+    "bug-fixing",
+    "code-review",
+    "tech-workshop"
+  ],
+  "work_slugs": [],
+  "product_slugs": [
+    "envland"
+  ],
+  "related": [
+    "cloud-devops",
+    "internal-tools",
+    "web-apps"
+  ],
+  "faqs": [
+    {
+      "q": "What are the hourly rates?",
+      "a": "Bug fixing and maintenance is BDT 1,500 an hour. Code review and consulting is BDT 3,000 an hour. A one-to-one workshop is BDT 5,000 an hour."
+    },
+    {
+      "q": "Do you support software built by another company?",
+      "a": "Yes, if you have the source code and the right to change it. We begin with a short look and tell you if the technology is one we can support well."
+    },
+    {
+      "q": "How fast do you respond?",
+      "a": "We reply within one business day. If you need a shorter time, we agree it in writing as part of a support agreement."
+    },
+    {
+      "q": "Will you tell us if a rebuild is better?",
+      "a": "Yes, with reasons. Repair is usually cheaper. We suggest a rebuild when the platform is no longer supported or each fix breaks something else."
+    }
+  ],
+  "seo_title": "Software maintenance, bug fixing and code review | Graphland",
+  "seo_description": "Support for live software, including systems built by others. Hourly rates in taka for bug fixing, code review and one-to-one developer workshops."
+}

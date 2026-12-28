@@ -1,0 +1,18 @@
+// packages/tech-workshop
+{
+  "slug": "tech-workshop",
+  "order": 100,
+  "name": "1-on-1 Tech Workshop",
+  "summary": "Practical coaching in Next.js, React, TypeScript, GraphQL or whatever your team is trying to learn.",
+  "service_slug": "support",
+  "price": 5000,
+  "currency": "BDT",
+  "unit": "hour",
+  "badge": null,
+  "features": [
+    "Live screen-share sessions",
+    "Tailored to your codebase",
+    "Q&A and follow-up notes",
+    "Session recordings included"
+  ]
+}

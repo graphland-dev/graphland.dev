@@ -1,0 +1,142 @@
+// services/messaging-automation
+{
+  "slug": "messaging-automation",
+  "order": 100,
+  "title": "Messaging automation",
+  "group": "systems",
+  "icon": "chat",
+  "screen": "flame",
+  "tagline": "Automatic Messenger replies, WhatsApp order updates and phone codes, connected to your stock.",
+  "summary": "We set up our own products, Flame for Facebook Messenger and waland for WhatsApp, and connect them to your orders, stock and staff. Custom work starts where those two stop.",
+  "body": "A customer messages your page at eleven at night to ask the price of a blue shirt in size L. By morning they have bought it from someone else. A person cannot sit at the inbox all night, and most of the questions are the same few.\n\nWe run two products for this. Flame answers Facebook Messenger from your own product list and documents, in Bangla or English, saves the customer's details and passes the conversation to a person when it should. waland sends WhatsApp messages through an API: phone codes, order updates and campaigns. You can sign up for either without hiring us, and many businesses should do exactly that.\n\nA project makes sense when the messages must know something. \"Where is my parcel?\" needs the order and the courier status. A reminder about a due needs the customer's balance. We connect the messaging to your store, your accounts or your own system, so the answer is true when it is sent.\n\nYou have to decide how far the automatic reply may go. It can answer questions only. It can also take an order, with the address and size. Going further saves more staff time, and a wrong order costs you a parcel. We suggest starting with questions, reading the conversations for a while, and then allowing orders for products with simple choices. Complaints, refunds and angry customers should always reach a person.\n\nDecide about marketing messages as well. People accept a delivery update. They block a number that sends offers every day, and Meta can restrict accounts that break its rules. We set up a way to stop messages, and we advise you to write only to people who agreed to hear from you.",
+  "highlights": [
+    "Answers taken from your own products and policies",
+    "A person can take over any conversation",
+    "Order and courier status sent on WhatsApp",
+    "Begin with Flame or waland, add custom work later"
+  ],
+  "capabilities": [
+    {
+      "group": "Messenger",
+      "items": [
+        {
+          "title": "Product questions",
+          "text": "Price, size, stock and photos, from the catalogue you maintain."
+        },
+        {
+          "title": "Customer details",
+          "text": "Name, phone and address collected in the chat and saved as a lead."
+        },
+        {
+          "title": "Handover",
+          "text": "Complaints and unclear questions go to staff, and the automatic reply pauses."
+        }
+      ]
+    },
+    {
+      "group": "WhatsApp",
+      "items": [
+        {
+          "title": "Phone codes",
+          "text": "Codes for sign-in and for confirming cash on delivery orders."
+        },
+        {
+          "title": "Order updates",
+          "text": "Confirmed, shipped and delivered, sent when the status changes."
+        },
+        {
+          "title": "Reminders",
+          "text": "Dues, appointments and renewals, with a limit on how often."
+        }
+      ]
+    },
+    {
+      "group": "Connections",
+      "items": [
+        {
+          "title": "Your systems",
+          "text": "Orders, balances and stock read from the software you use."
+        },
+        {
+          "title": "Reports",
+          "text": "What people ask, what was answered and what needed a person."
+        }
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "title": "Read the inbox",
+      "text": "We sort recent conversations and count which questions repeat."
+    },
+    {
+      "title": "Write the answers",
+      "text": "You approve the facts, the tone and the list of topics for staff only."
+    },
+    {
+      "title": "Try it on a few",
+      "text": "We test with your own team, then with part of the inbox."
+    },
+    {
+      "title": "Review",
+      "text": "We read real conversations with you and correct what went wrong."
+    }
+  ],
+  "deliverables": [
+    "Flame or waland set up in your account",
+    "Approved answers and message templates",
+    "Connections to your order or accounting system",
+    "Rules for handover to staff",
+    "A short training session for the inbox team"
+  ],
+  "good_fit": [
+    "Your page gets the same questions every day",
+    "Customers call to ask where the parcel is",
+    "You need phone codes inside your own app"
+  ],
+  "not_fit": [
+    "You want to message a bought list of numbers. We will not help with that.",
+    "You get a few messages a day. Saved replies in the inbox are enough."
+  ],
+  "timeline": "Setting up Flame or waland alone is usually planned in days. Connecting them to your system takes weeks, depending on whether it has an API.",
+  "tools": [
+    "meta",
+    "whatsapp",
+    "claude",
+    "nodejs",
+    "redis"
+  ],
+  "package_slugs": [],
+  "work_slugs": [
+    "storeos"
+  ],
+  "product_slugs": [
+    "flame",
+    "waland"
+  ],
+  "related": [
+    "ai-features",
+    "payments-integrations",
+    "ecommerce"
+  ],
+  "faqs": [
+    {
+      "q": "Will customers know they are talking to software?",
+      "a": "We suggest you tell them, and make it easy to reach a person. People are patient with an automatic reply that is honest and quick."
+    },
+    {
+      "q": "Can it reply in Bangla?",
+      "a": "Yes. Flame works in Bangla and English. Customers also write Bangla in English letters, so test it with your own real messages before you rely on it."
+    },
+    {
+      "q": "Which number does waland send from?",
+      "a": "It sends from your own WhatsApp number, which you connect to your account. WhatsApp's rules for business messages still apply to that number."
+    },
+    {
+      "q": "Do we need to hire you to use Flame or waland?",
+      "a": "No. Both have their own sign-up, and their current plans are on flame.bd and waland.dev. Hire us when they need to connect to your own systems."
+    }
+  ],
+  "seo_title": "Messenger and WhatsApp automation in Bangladesh | Graphland",
+  "seo_description": "Automatic Messenger replies with Flame, WhatsApp codes and order updates with waland, and custom connections to your store, stock and accounts."
+}

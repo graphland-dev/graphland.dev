@@ -1,0 +1,410 @@
+---
+slug: banik
+order: 40
+title: "Banik: a shop counter, a khata and a cashbook in one Bangla app"
+client: Graphland product
+kind: product
+summary: "Banik is our point of sale and bookkeeping app for shops in Bangladesh. This page explains what it does today, why a shop system should keep sales, baki, stock and cash together, and how to move a shop from paper in a week."
+industry: retail-wholesale
+icon: receipt
+screen: banik
+logo: "/deck/assets/banik-logo.svg"
+url: "https://banik.app"
+role: Product owner, design, development and support
+status: "Live on the web, with an Android app listed on Google Play"
+facts:
+  - label: Product type
+    value: Point of sale, bookkeeping, stock and payroll
+  - label: Made for
+    value: Shops and small or medium businesses in Bangladesh
+  - label: Public site language
+    value: Bangla
+  - label: Reminder channels
+    value: SMS, WhatsApp and email
+  - label: Free trial
+    value: 30 days, no card needed
+  - label: Lifetime cloud price
+    value: "BDT 30,000, paid once (listed on 28 December 2026)"
+challenges:
+  - title: Baki is part of the sale
+    text: A regular customer often takes the goods today and pays later. The unpaid amount has to reach that customer's ledger from the same entry as the sale.
+  - title: One day is written in several books
+    text: Sales, dues, stock and expenses often sit in separate notebooks. When they disagree, the owner finds out at closing time or at the end of the month.
+  - title: The words must be read quickly
+    text: The person at the counter may read Bangla faster than English. Script, digits, dates and label lengths all change how a screen has to be laid out.
+  - title: Many shops share one system
+    text: Every shop's customers, prices and dues are private to that shop, while the software underneath is maintained once for all of them.
+layers:
+  - title: At the counter
+    text: The screen a seller uses while a customer is waiting.
+    bullets:
+      - Find a product by name or code, or pick it from a grid with category and brand filters
+      - Quantity, unit price and VAT on each line, with a discount on the whole sale
+      - Stock count shown on each product tile
+  - title: In the books
+    text: The records that say who owes what and where the money went.
+    bullets:
+      - Customer ledger with debit, credit and a running balance
+      - Cashbook, expenses, purchases, supplier records and returns
+      - Sales, stock, expense and financial reports
+  - title: Behind the counter
+    text: The people who work in the shop and what each of them may do.
+    bullets:
+      - Built-in roles that can be cloned and adjusted
+      - Employee profiles, attendance, increments and salary sheets
+  - title: Underneath
+    text: One platform that serves many separate businesses.
+    bullets:
+      - A workspace for each business
+      - A GraphQL API with a React interface in front of it
+results:
+  - value: "3"
+    label: Reminder channels on one screen (SMS, WhatsApp and email)
+  - value: "4"
+    label: Separate rights for each kind of record (read, create, update and delete)
+  - value: "30 days"
+    label: Free trial without a card
+tools:
+  - typescript
+  - react
+  - tanstack
+  - tailwind-css
+  - graphql
+  - nestjs
+  - nodejs
+  - mongodb
+service_slugs:
+  - accounting-pos
+  - web-apps
+  - ui-ux-design
+  - internal-tools
+product_slug: banik
+published_at: "2026-12-28"
+seo_title: "Banik case study: POS and bookkeeping for Bangladeshi shops"
+seo_description: "How Banik joins the counter, the baki khata, stock, cashbook and payroll in Bangla, with a worked day of sales and a one-week plan for leaving paper."
+---
+
+It is eight in the evening and the shop is full. A regular customer takes a sack of rice and two bottles of oil, pays part of the price, and says to write the rest down. The owner opens the khata, finds the right page and writes an amount. Behind that customer, someone else is asking the price of soap.
+
+That small moment contains a sale, a part payment, a debt and a change in stock. In the khata, only the debt gets written.
+
+[Banik](https://banik.app) is our own product for this counter. It is a point of sale and bookkeeping app for shops in Bangladesh, and Graphland designs, builds and maintains it. This page describes what Banik does, explains the thinking behind a shop system of this kind, and gives you a plan for leaving paper without losing track of who owes you money.
+
+## The short version
+
+**A shop system earns its place when one entry at the counter updates everything that depends on it.** If the seller records a sale and then someone copies it to a baki page, a stock book and a cash sheet, the shop has bought a more expensive notebook.
+
+Banik puts these parts in one workspace: the sale, the customer ledger, stock, purchases, the cashbook, expenses, staff and salaries, and the reports drawn from them. It runs in a web browser. The trial lasts 30 days and does not ask for a card.
+
+> [!NOTE]
+> When we say "Banik does this", you can check it on the public site, in the screens published there, or in the app's store listing. When we say a shop system "should" do something, that is our reasoning about shop software in general. Please do not read it as a feature list.
+
+## What a paper khata does well
+
+Any replacement has to respect the thing it replaces. The khata has survived for good reasons.
+
+It opens instantly. It works in a power cut. Nobody needs a password or training, and a new helper understands it in a minute. The customer can lean over the counter and see their own page, which matters a great deal when two people have to agree on a debt.
+
+A paper ledger costs very little, too. If you have twenty baki customers, one person at the counter and a stock you can see from your chair, a khata may be all you need. We would rather say that here than have you pay for software that you open twice.
+
+## Where paper starts to fail
+
+The trouble starts with growth. A second seller, a second shelf of products or a longer list of baki customers is usually enough.
+
+**The page has no total until somebody adds it.** To learn how much all your customers owe, you must add up every last balance by hand.
+
+**Each book knows only its own story.** The baki khata knows that someone owes BDT 3,500. It does not know which goods left the shelf. The stock book, if there is one, does not know that the goods were never paid for.
+
+**A correction leaves no explanation.** A number is crossed out and a new one is written above it. Six months later the customer may remember the first number.
+
+**There is only one copy.** Water, fire or a missing bag can remove years of dues in one evening.
+
+**Everybody who can open it can read all of it.** A helper who needs to write one sale can also see what every neighbour owes.
+
+```compare
+Paper khata | One shared record
+The balance is added by hand when somebody has time | The balance is worked out after every entry
+A sale and a due are written in two places | One entry records the sale and what is still owed
+Stock is counted when something runs out | Stock falls when a sale is recorded
+One copy sits in the shop | The owner can open the record away from the shop
+Anyone holding the book can read every page | Each person sees what their role allows
+```
+
+The right side of that picture is the goal for a product like Banik. The next sections take it one part at a time.
+
+## Selling at the counter
+
+The counter is the hardest screen in any shop system, because a customer is standing in front of it.
+
+Banik's selling screen is split in two. One side holds the current sale: the customer, the list of products, and the totals. The other side is a grid of products that can be filtered by category and brand. A seller can also search by product name or code.
+
+Each line has a quantity, a unit price and a VAT choice. A discount applies to the whole sale, and the net total sits at the bottom beside the button that moves the order forward. Each product tile shows how many pieces remain, and a product with none left is marked "No stock".
+
+A customer can be chosen or created on the same screen. If adding a new baki customer means leaving the sale and opening another menu, the seller is likely to write the name on a scrap of paper instead.
+
+```flow
+Choose the customer | Pick a regular, or create a new one without leaving the sale
+Add the goods | Search by name or code, or tap a product tile
+Set price and discount | Quantity, unit price and VAT sit on each line
+Take what is paid | Cash, a wallet payment, or only part of the total
+Post the entry | The due, the stock and the day's sales all follow from it
+```
+
+*The order of work we aim for at a shop counter. The first three steps match Banik's published selling screen. The last two describe the general principle.*
+
+### Why an editable price needs a rule
+
+In many Bangladeshi shops the price is a conversation. A regular customer gets ten taka off, and a wholesale buyer gets a different rate. A system that refuses to change a price will not fit that counter.
+
+Free editing has a cost, though. If anyone can type any price, the owner cannot tell a kind discount from a mistake. Our advice for any shop system is to let the price move, keep the discount as its own figure, and look at total discounts every week. Banik's sales report has a figure for total discounts beside revenue, profit and average sale.
+
+### Cash, wallets and baki in one sale
+
+Mobile wallets are now an ordinary way to pay a shop. Bangladesh Bank publishes a [monthly statement on mobile financial services](https://www.bb.org.bd/en/index.php/financialactivity/mfsdata) with a separate line for merchant payments. In the statement we opened, that line stood at BDT 6,922.67 crore for February 2025. The figure changes every month, so open the page for a newer one.
+
+For a shop, the lesson is practical. A wallet payment is a sale that never touches the cash drawer. If the system has only "paid" and "unpaid", the drawer will look short every evening by the amount customers paid by phone. Keep cash and each wallet as separate accounts, and compare each one with its own source: the drawer with a count, the wallet with its statement.
+
+## One day in one shop, worked through
+
+The figures below are **an example we made up** to show the arithmetic. They do not come from any Banik customer. We have left VAT out to keep the sums short.
+
+The shop opens with BDT 3,000 in the drawer. Customers already owe BDT 42,000 in total. During the day it sells four kinds of goods.
+
+| Product | Sold | Price each | Sales | Cost each | Cost of goods |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Rice, 25 kg sack | 4 | 1,850 | 7,400 | 1,700 | 6,800 |
+| Soybean oil, 5 litres | 6 | 920 | 5,520 | 880 | 5,280 |
+| Lentils, 1 kg | 20 | 140 | 2,800 | 122 | 2,440 |
+| Soap | 30 | 60 | 1,800 | 50 | 1,500 |
+| **Total** | | | **17,520** | | **16,020** |
+
+The seller gives BDT 120 in discounts, so net sales are 17,520 minus 120, which is BDT 17,400. Of that amount, customers pay BDT 11,200 in cash and BDT 2,700 by mobile wallet. The remaining BDT 3,500 goes on baki.
+
+Three more things happen. Older customers pay back BDT 1,500 of their dues in cash. The shop spends BDT 400 on tea and a van. A supplier collects BDT 4,000 in cash for an earlier delivery.
+
+Now the owner can answer four different questions, and each has its own number.
+
+| Question | How it is worked out | Answer |
+| --- | --- | ---: |
+| How much did we sell? | 17,520 − 120 | BDT 17,400 |
+| How much money came in? | 11,200 + 2,700 + 1,500 | BDT 15,400 |
+| What should be in the drawer? | 3,000 + 11,200 + 1,500 − 400 − 4,000 | BDT 11,300 |
+| What do customers owe now? | 42,000 + 3,500 − 1,500 | BDT 44,000 |
+
+The gross profit is 17,400 minus 16,020, which is BDT 1,380. After the BDT 400 of daily expenses, BDT 980 is left, before rent, salaries and electricity.
+
+Look at how far apart these numbers are. The shop sold BDT 17,400 and made BDT 980 after the day's small costs. An owner who judges the day by the drawer sees BDT 11,300, but part of that is yesterday's cash, part is old debt coming home, and much of the rest will buy new rice.
+
+The supplier's BDT 4,000 is easy to put in the wrong place. It pays for goods that arrived earlier, so it reduces the drawer and the amount owed to the supplier. It does not reduce today's profit. The cost of today's goods is already counted in the BDT 16,020.
+
+If the owner counts the drawer and finds BDT 11,250, the shop is short by BDT 50. **The useful habit is to record the shortage on the same evening.** A BDT 50 difference today can be explained. A BDT 1,500 difference at the end of the month is much harder to trace.
+
+## The customer ledger, where the trust lives
+
+The baki khata may be the most valuable book in a shop. In our example, customers owe BDT 44,000, which is more than two full days of sales.
+
+In Banik, the customer ledger is a screen of its own. The list of customers sits on one side and can be searched or sorted by balance. Opening a customer shows every entry with its date, a reference, a debit or a credit, and the balance after it. Two large buttons sit at the bottom: one records a sale and the other records a payment. The ledger can be printed and filtered by period.
+
+The running balance after each line is worth explaining. A single total tells the customer what they owe. A list of entries with the balance beside each one shows them how it became that amount. When a customer says "I paid in March", you can look at March together.
+
+The published screen writes amounts in the local style, with commas for lakh and crore. A shopkeeper can read 1,50,000 as one lakh fifty thousand at a glance.
+
+### Reminders that do not damage a friendship
+
+Asking a neighbour for money is uncomfortable, so it is easy to put off.
+
+Banik has a reminder button on the customer's ledger. The sender picks SMS, WhatsApp or email, and each channel shows how many messages remain. The message starts from a template that fills in the customer's name, balance and due amount. It can also carry a link to the balance summary. The text sits in an open box, so the sender can read it before it goes out.
+
+A calm, standard message reads as a record from the shop. We suggest three rules for whoever sends them:
+
+1. Agree with the customer, when the baki starts, that you may send reminders to that number.
+2. Send at a decent hour, and do not repeat the message every day.
+3. If the customer disputes the amount, stop the messages and open the ledger together.
+
+The first rule is also a condition on WhatsApp. Its [business messaging policy](https://whatsappbusiness.com/policy/) says a business may contact people only if they have given their number and agreed to receive messages, and that a request to stop must be respected. The policy can change, so read the current version before you send to a long list.
+
+## Stock that moves with the sale
+
+A separate stock book is hard to keep, because nobody has time to write in it while customers are waiting. The better way is to stop treating stock as separate work. Goods come in through a purchase and go out through a sale. If both are recorded anyway, the quantity on the shelf can be calculated. Banik's site describes sales from the counter updating stock in real time, and its menu has purchases, purchase returns, sales returns and a current stock report.
+
+In the example day, the shop began with 18 bottles of oil and sold 6. The system should say 12. Someone can walk to the shelf and count. If there are 11, the owner knows that one bottle was broken, given away, stolen, or sold without an entry.
+
+Three habits keep a stock count honest in any system:
+
+- Enter the purchase before you sell from it. Otherwise the count goes below zero or blocks a sale.
+- Count one shelf a day. Twenty products each morning is easier than one exhausting stocktake.
+- Record losses as losses. A torn sack should leave the stock with a reason, and not be adjusted away in silence.
+
+The international standard on inventories, [IAS 2](https://www.ifrs.org/issued-standards/list-of-standards/ias-2-inventories/), treats the cost of goods as an expense when they are sold, and treats losses of stock as an expense in the period they happen. A small shop may never prepare formal accounts, but the idea still helps: a broken bottle costs money on the day it breaks.
+
+The standard also covers a common question. If you bought rice at two prices, which cost applies to today's sack? For goods that are interchangeable, it points to first in, first out, or to a weighted average. Ask any software seller which method their profit figure uses. If they do not know, treat that figure as a rough guide.
+
+## Cashbook, expenses and the owner's pocket
+
+Money leaves a shop in small pieces: a rickshaw fare, a light bulb, lunch for a helper, a donation. Each piece feels too small to write down, and together they can empty a drawer.
+
+Banik has a cashbook and an expense section, with categories for expenses and a separate expense report. The site also offers uploading pictures of paper bills and receipts, so the slip can be kept with the record.
+
+An owner may also take household money from the drawer, and there is nothing wrong with that. The problem is an entry with no name. If BDT 2,000 leaves for school fees and nobody records it, the evening count comes up short and a helper may be blamed.
+
+Banik's about page speaks directly about this habit of mixing shop and family money, and lists personal income, expenses, savings and liabilities among the things it can manage. Whatever tool you use, give the owner's withdrawals their own category, outside shop expenses.
+
+We have written about the method behind this in [how a double-entry ledger works in software](/blog/double-entry-ledger-in-software).
+
+## Staff, roles and salaries
+
+The day you hire a second person, the shop needs an answer to a new question: who is allowed to do what?
+
+Banik comes with ready-made roles, including an administrator, an accountant, an inventory manager and one for human resources. The built-in roles cannot be edited. To change one, you clone it and adjust the copy. Rights are set for each kind of record, with separate boxes for reading, creating, updating and deleting.
+
+Keeping the built-in roles locked adds a step for an owner who only wants to change one box. In return, there is always a known, working role to go back to when a custom one goes wrong.
+
+**The right to delete deserves the most thought.** A seller needs to create sales all day. Very few people need to remove one. For most shops we suggest that a mistake is corrected with a return or an opposite entry, made by someone the owner trusts, so the first entry and the correction both stay visible.
+
+Give each person their own login as well. With a shared password, you cannot tell who made an entry.
+
+### Payroll beside the cashbook
+
+A salary carries details that a plain expense line cannot hold: an advance, a festival bonus, a travel allowance.
+
+In Banik, each employee has a profile with tabs for payroll, increments, documents and attendance. A salary entry is tied to a month and names the account it is paid from. Additions such as a festival bonus appear as their own lines, and the salary sheet can be opened from the same place.
+
+Naming the account is the useful detail. When a salary is paid from the cashbook, the salary record and the drawer describe the same event.
+
+## Bangla as the first language of the screen
+
+Banik's public site is written in Bangla first, and the app has a language switch in its top bar. This section is about what the choice means for design.
+
+**The script needs height.** Bangla letters hang from a line along the top, and some signs rise above it or sit below. The [Bengali orthography notes](https://r12a.github.io/scripts/beng/bn.html) by Richard Ishida say that some letters and marks reach higher than Latin ones and call for larger line spacing. A button measured for English capitals can cut the top off a Bangla word.
+
+**The words change length.** The W3C has a helpful article on [text size in translation](https://www.w3.org/International/articles/article-text-size). It warns that short labels tend to grow the most when translated, and advises against small containers of fixed width. Buttons, table headings and menu items are the labels that suffer.
+
+**The typeface is a decision.** Joined letters must stay clear at small sizes on a cheap screen. Banik's site loads typefaces made for the script, Hind Siliguri and Tiro Bangla, so it does not depend on whatever font the device happens to have.
+
+**Digits need one rule per place.** Bangla has its own digits, and both sets are in use. The danger is mixing them inside one column. A sensible rule is to accept either when typing and to show one consistently.
+
+**Grouping matters as much as the digits.** The number written as 123,456 in American English is written 1,23,456 here. Modern browsers can do this: their built-in [number formatting](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat) supports lakh and crore grouping. Dates need the same care. A date typed as 03/04 could mean two different days, so a ledger should show the month as a word.
+
+```compare
+Designed in English, translated later | Designed with Bangla from the start
+Button height is set for Latin capitals | Line height leaves room for signs above and below
+Column width fits a short English heading | Columns are tested with the longest Bangla label
+Amounts are grouped in thousands | Amounts are grouped in lakh and crore
+Dates appear as numbers only | The month is written as a word
+```
+
+There is a cost. Two languages mean that every new label is written twice and every screen is checked twice. Sometimes an English word in Bangla letters is clearer than a pure translation. A good test is the counter: if the owner has to ask what a label means, the label is wrong.
+
+```screen
+banik
+Banik's counter and ledger, drawn with sample data
+```
+
+## Many shops on one system
+
+Banik is one platform that serves many businesses. Each business has its own workspace, and engineers call this a multi-tenant system.
+
+For a small shop, there is no server to buy and nobody has to visit to install an update. A fix made once reaches every shop.
+
+It also brings a serious duty. **One shop must never see another shop's customers, prices or dues.** A competitor two doors away may be on the same platform.
+
+The [OWASP guide to multi-tenant security](https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html) sets out the general practice for any system of this type. The server must work out which business a request belongs to from a verified identity, and must not trust an identifier sent by the browser. If that information is missing, the request should fail. The guide also asks for tests that sign in as one business and try to read the records of another.
+
+```layers
+What people open | Web app in the browser, Android app
+What they work on | Sales, Customer ledger, Stock, Cashbook, Payroll, Reports
+Who may do it | Workspace, Users, Roles and permissions
+Service | GraphQL API, NestJS on Node.js
+Records | MongoDB, kept separate for each business
+```
+
+*Banik in outline. The layers describe the product's public technology and leave out internal detail.*
+
+If you are planning a product of this kind yourself, our article on [multi-tenant design](/blog/multi-tenant-saas-design) covers the choices in more depth.
+
+## VAT and the records you must keep
+
+If your business is registered for VAT, record keeping is a legal duty. Section 51 of the [Value Added Tax and Supplementary Duty Act, 2012](http://bdlaws.minlaw.gov.bd/act-details-1106.html) requires a registered or enlisted person to issue a tax invoice for a taxable supply. Section 107 requires a registered person to keep accounts and records for five years, including purchase and sales records and tax invoices.
+
+Banik lets a seller choose a VAT rate on each sale line and keep a set of VAT profiles. We make no claim on this page that its invoice is an approved VAT form. If you must issue the official form, ask us and your VAT adviser before you depend on any software for it.
+
+Tax rules change with each year's finance act. Please confirm the current position with the [National Board of Revenue](https://nbr.gov.bd) or a qualified adviser.
+
+Ask any software seller what happens to your records if you stop paying, and how you would show an officer an entry from four years ago.
+
+## A trial without a card, and a price in taka
+
+Banik offers 30 days free without a card. The first step is to verify an email address, then create a workspace.
+
+An owner is right to hesitate before typing a card number into a product they have not used, and some owners have no card for online payments. Leaving the card out has a cost for us, because it is easier to sign up and never return. A shop still needs one full month, with its salaries, rent and slow days, to judge a system.
+
+On 28 December 2026 the site listed two lifetime offers:
+
+| Offer | Price | What the site says it includes |
+| --- | ---: | --- |
+| Lifetime cloud | BDT 30,000, once | Use on our cloud hosting, with software updates and maintenance |
+| Lifetime source code and infrastructure | BDT 800,000, once | Full source code, setup guidance, and freedom to rebrand and customise |
+
+The first is for a shop that wants to use the product. The second is for an organisation with its own technical team. Check [banik.app](https://banik.app) before you decide, because prices change, and ask us what "lifetime" covers in your case.
+
+To compare a single payment with a monthly fee, spread it over a period you believe in. BDT 30,000 over 24 months is BDT 1,250 a month. Over six months it is BDT 5,000 a month.
+
+## Moving a shop from paper in one week
+
+The biggest mistake is trying to type in the whole history. Nobody needs last year's soap sales. You need today's truth: what is on the shelf, who owes you, whom you owe, and what is in the drawer.
+
+```flow
+Day 1: people and roles | Create the workspace, add staff and set their roles
+Days 2 and 3: products | Enter the best sellers first, with cost, price and a counted quantity
+Day 4: balances | Enter what each customer owes and what you owe each supplier
+Day 5: opening cash | Count the drawer and each wallet, then record the first sales
+Days 6 and 7: both books | Run paper and app together and compare every evening
+```
+
+Some notes from the difficult parts:
+
+Do not wait for a perfect product list. Start with the fifty or so products that sell every day. Add the rest when someone buys them.
+
+**Confirm the baki balances with the customers.** Before you copy a balance, show the page to the customer or send them the figure. This is the best chance you will have to settle an old disagreement. Write one opening balance for each person and keep the old khata safe.
+
+Choose a quiet week. Avoid the days before Eid and the day of a large delivery.
+
+Compare the totals. At closing on days 6 and 7, check three figures in both books: total sales, total new baki and cash in the drawer. If they match on both evenings, stop writing on paper. If they do not, find the reason before you go on.
+
+A week is realistic for one shop with one counter and a manageable list of products. A wholesaler with several stores and thousands of items should plan for longer and move one location first. We go through the steps slowly in [moving from a paper khata to a POS](/blog/paper-khata-to-pos).
+
+## The trade-offs we accept
+
+Every design choice has a price. These are the ones a shop owner should know about.
+
+**A web app needs a connection.** Because Banik runs in the browser, the owner can check the shop from home and nothing has to be installed. The other side is dependence on the internet. We do not promise offline selling on the public site, so keep a small pad at the counter for an outage and enter those sales when the line returns.
+
+**The phone app is younger than the web version.** An Android app is [listed on Google Play](https://play.google.com/store/apps/details?id=app.banik.android). Its release notes name the customer ledger, expenses, accounts and reports. Our site still describes the iOS and Android apps as coming soon, so treat the web version as the full product for now.
+
+**Many sections mean more to learn.** A simple baki app has two buttons. Banik also has purchases, payroll, quotations and reports. A shop that only wants to track dues may find it larger than necessary.
+
+**A shared platform limits special requests.** One version for everybody keeps the price low and the updates regular. It also means we cannot reshape the counter for one shop. When a business works in its own way, a [custom accounting or POS system](/services/accounting-pos) may be the better answer, at a higher cost.
+
+**Software records what people enter.** If a seller hands over goods and enters nothing, no app will know. Keep counting the drawer and one shelf every day.
+
+## What to check before you choose any shop software
+
+Use this list for Banik, for its competitors and for anything a relative recommends. Sit at the counter and try it with real goods.
+
+- [ ] Record a sale that is part cash, part wallet and part baki. Does the customer's balance change by the right amount?
+- [ ] Return one item from that sale. Do the stock, the money and the balance all come back correctly?
+- [ ] Read ten screens in Bangla. Mark every word that a new helper would not understand.
+- [ ] Log in as a seller. Can you see the owner's profit, or delete yesterday's sale?
+- [ ] Turn off the internet in the middle of a sale and see what happens.
+- [ ] Ask for your customers, products and transactions in a file you can open elsewhere.
+- [ ] Ask where the data is stored, who can read it, and how to have it deleted.
+- [ ] Ask who answers the phone at nine in the evening, and in which language.
+- [ ] Get the full price in writing: setup, monthly fee, messages, extra users and extra shops.
+
+On data, our [privacy policy](https://banik.app/privacy-policy) says that you may request deletion of your account at any time, that you may have the right to a data export depending on where you are and the law that applies, that customer phone numbers are processed when you use reminders, and that information may be stored on servers outside the country. Read the same page for every product you consider.
+
+## Where to go from here
+
+If your shop still fits in one khata, keep the khata, and start a separate page for small expenses.
+
+If you have several books that no longer agree, pick a quiet week, enter your products and balances, and run Banik beside the paper. The [product page](/products/banik) has the summary, and the trial at [banik.app](https://banik.app) costs nothing to test. If your business needs something that a ready product cannot do, [tell us how your counter works](/contact) and we will tell you whether custom software is worth it.

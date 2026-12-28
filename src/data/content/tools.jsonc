@@ -1,0 +1,267 @@
+// `icon` is an export name from the simple-icons package, or null.
+[
+  {
+    "slug": "typescript",
+    "name": "TypeScript",
+    "icon": "siTypescript",
+    "group": "Languages",
+    "url": "https://www.typescriptlang.org",
+    "used_for": "The language we use from the API to the browser, so many mistakes surface before release."
+  },
+  {
+    "slug": "dart",
+    "name": "Dart",
+    "icon": "siDart",
+    "group": "Languages",
+    "url": "https://dart.dev",
+    "used_for": "The language behind the Flutter apps we ship."
+  },
+  {
+    "slug": "rust",
+    "name": "Rust",
+    "icon": "siRust",
+    "group": "Languages",
+    "url": "https://www.rust-lang.org",
+    "used_for": "Small native services and the core of our Tauri desktop apps."
+  },
+  {
+    "slug": "react",
+    "name": "React",
+    "icon": "siReact",
+    "group": "Interface",
+    "url": "https://react.dev",
+    "used_for": "Websites, web apps and admin consoles."
+  },
+  {
+    "slug": "nextjs",
+    "name": "Next.js",
+    "icon": "siNextdotjs",
+    "group": "Interface",
+    "url": "https://nextjs.org",
+    "used_for": "Sites and storefronts rendered on the server. This website is built with it."
+  },
+  {
+    "slug": "vite",
+    "name": "Vite",
+    "icon": "siVite",
+    "group": "Interface",
+    "url": "https://vite.dev",
+    "used_for": "Fast builds for single-page consoles, such as the Marco Polo hotel desktop."
+  },
+  {
+    "slug": "tanstack",
+    "name": "TanStack",
+    "icon": "siTanstack",
+    "group": "Interface",
+    "url": "https://tanstack.com",
+    "used_for": "Routing, data fetching and tables in screens that hold a lot of data."
+  },
+  {
+    "slug": "tailwind-css",
+    "name": "Tailwind CSS",
+    "icon": "siTailwindcss",
+    "group": "Interface",
+    "url": "https://tailwindcss.com",
+    "used_for": "Styling that follows one set of design tokens."
+  },
+  {
+    "slug": "radix-ui",
+    "name": "Radix UI",
+    "icon": "siRadixui",
+    "group": "Interface",
+    "url": "https://www.radix-ui.com",
+    "used_for": "Keyboard and screen-reader behaviour under menus, dialogs and selects."
+  },
+  {
+    "slug": "flutter",
+    "name": "Flutter",
+    "icon": "siFlutter",
+    "group": "Mobile",
+    "url": "https://flutter.dev",
+    "used_for": "iOS and Android apps from one codebase, such as the DineBD apps."
+  },
+  {
+    "slug": "react-native",
+    "name": "React Native",
+    "icon": "siReact",
+    "group": "Mobile",
+    "url": "https://reactnative.dev",
+    "used_for": "Mobile apps for teams that already work in React."
+  },
+  {
+    "slug": "tauri",
+    "name": "Tauri",
+    "icon": "siTauri",
+    "group": "Mobile",
+    "url": "https://tauri.app",
+    "used_for": "Small desktop apps, such as the client that reads fingerprint attendance machines."
+  },
+  {
+    "slug": "nodejs",
+    "name": "Node.js",
+    "icon": "siNodedotjs",
+    "group": "Backend",
+    "url": "https://nodejs.org",
+    "used_for": "The runtime for most of our APIs."
+  },
+  {
+    "slug": "nestjs",
+    "name": "NestJS",
+    "icon": "siNestjs",
+    "group": "Backend",
+    "url": "https://nestjs.com",
+    "used_for": "Large APIs split into modules with clear boundaries."
+  },
+  {
+    "slug": "bun",
+    "name": "Bun",
+    "icon": "siBun",
+    "group": "Backend",
+    "url": "https://bun.sh",
+    "used_for": "Package manager, script runner and test runner."
+  },
+  {
+    "slug": "graphql",
+    "name": "GraphQL",
+    "icon": "siGraphql",
+    "group": "Backend",
+    "url": "https://graphql.org",
+    "used_for": "Typed APIs between a console and its server."
+  },
+  {
+    "slug": "grpc",
+    "name": "gRPC",
+    "icon": null,
+    "group": "Backend",
+    "url": "https://grpc.io",
+    "used_for": "Calls between services that need a strict contract, as in DineBD."
+  },
+  {
+    "slug": "socketio",
+    "name": "Socket.IO",
+    "icon": "siSocketdotio",
+    "group": "Backend",
+    "url": "https://socket.io",
+    "used_for": "Live order status and rider positions."
+  },
+  {
+    "slug": "zod",
+    "name": "Zod",
+    "icon": "siZod",
+    "group": "Backend",
+    "url": "https://zod.dev",
+    "used_for": "Checking every input where it enters the system."
+  },
+  {
+    "slug": "postgresql",
+    "name": "PostgreSQL",
+    "icon": "siPostgresql",
+    "group": "Data",
+    "url": "https://www.postgresql.org",
+    "used_for": "Accounting, stock and any system where the numbers must agree."
+  },
+  {
+    "slug": "mongodb",
+    "name": "MongoDB",
+    "icon": "siMongodb",
+    "group": "Data",
+    "url": "https://www.mongodb.com",
+    "used_for": "Catalogues, orders and records with a flexible shape."
+  },
+  {
+    "slug": "redis",
+    "name": "Redis",
+    "icon": "siRedis",
+    "group": "Data",
+    "url": "https://redis.io",
+    "used_for": "Caches, queues and short-lived state."
+  },
+  {
+    "slug": "bkash",
+    "name": "bKash",
+    "icon": null,
+    "group": "Payments",
+    "url": "https://www.bkash.com",
+    "used_for": "Mobile wallet payments and payouts in Bangladesh."
+  },
+  {
+    "slug": "sslcommerz",
+    "name": "SSLCOMMERZ",
+    "icon": null,
+    "group": "Payments",
+    "url": "https://www.sslcommerz.com",
+    "used_for": "Cards, bank transfers and mobile wallets through one local gateway."
+  },
+  {
+    "slug": "meta",
+    "name": "Meta platform",
+    "icon": "siMeta",
+    "group": "Messaging",
+    "url": "https://developers.facebook.com",
+    "used_for": "Messenger and Facebook Page automation, as in Flame."
+  },
+  {
+    "slug": "whatsapp",
+    "name": "WhatsApp",
+    "icon": "siWhatsapp",
+    "group": "Messaging",
+    "url": "https://www.whatsapp.com",
+    "used_for": "One-time codes, order updates and campaigns through waland."
+  },
+  {
+    "slug": "claude",
+    "name": "Claude",
+    "icon": "siClaude",
+    "group": "AI",
+    "url": "https://www.anthropic.com/claude",
+    "used_for": "Language features inside products, with a person able to take over."
+  },
+  {
+    "slug": "mcp",
+    "name": "Model Context Protocol",
+    "icon": "siModelcontextprotocol",
+    "group": "AI",
+    "url": "https://modelcontextprotocol.io",
+    "used_for": "Letting AI assistants work with a system through permissions it controls."
+  },
+  {
+    "slug": "cloudflare",
+    "name": "Cloudflare",
+    "icon": "siCloudflare",
+    "group": "Cloud",
+    "url": "https://www.cloudflare.com",
+    "used_for": "Hosting, storage and protection at the edge. This website runs on it."
+  },
+  {
+    "slug": "docker",
+    "name": "Docker",
+    "icon": "siDocker",
+    "group": "Cloud",
+    "url": "https://www.docker.com",
+    "used_for": "The same environment on a laptop and on the server."
+  },
+  {
+    "slug": "github-actions",
+    "name": "GitHub Actions",
+    "icon": "siGithubactions",
+    "group": "Cloud",
+    "url": "https://github.com/features/actions",
+    "used_for": "Tests and releases that run on every change."
+  },
+  {
+    "slug": "playwright",
+    "name": "Playwright",
+    "icon": null,
+    "group": "Cloud",
+    "url": "https://playwright.dev",
+    "used_for": "Browser tests for the paths a business cannot afford to break."
+  },
+  {
+    "slug": "figma",
+    "name": "Figma",
+    "icon": "siFigma",
+    "group": "Design",
+    "url": "https://www.figma.com",
+    "used_for": "Design files, prototypes and the component library."
+  }
+]

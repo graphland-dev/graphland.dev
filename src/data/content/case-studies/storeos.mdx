@@ -1,0 +1,404 @@
+---
+slug: storeos
+order: 20
+title: "StoreOS: a commerce platform built around cash on delivery"
+client: "Graphland product"
+kind: product
+summary: "How we built StoreOS, our own store platform for shops in Bangladesh: phone-code checkout, cash on delivery, courier booking, themes, plugins, open APIs and a permissioned way for AI assistants to work in a store."
+industry: online-sellers
+icon: cart
+screen: storeos
+logo: "/deck/assets/storeos-logo.svg"
+url: "https://storeos.dev"
+role: "Product design, engineering and operations"
+status: "Live, version 0.50.0 in December 2026"
+facts:
+  - label: "Built for"
+    value: "Shops in Bangladesh that sell online"
+  - label: "Payment at checkout"
+    value: "Cash on delivery, wallets and cards, manual transfer"
+  - label: "Couriers"
+    value: "Pathao and Steadfast; RedX planned"
+  - label: "Storefront choices"
+    value: "Hosted theme or your own frontend"
+  - label: "Billing"
+    value: "Monthly, six-month and yearly plans in taka"
+  - label: "Assistant access"
+    value: "MCP server with view-only or view-and-change access"
+challenges:
+  - title: "The sale is not finished at checkout"
+    text: "With cash on delivery, a customer can still refuse the parcel at the door. The system has to help before the parcel leaves and keep following it afterwards."
+  - title: "Many shops on one platform"
+    text: "Each shop needs its own products, staff, couriers, payment accounts and web address, while all shops run on the same software."
+  - title: "Every shop wants to look different"
+    text: "Designers need real control over a storefront without being able to run their own code on our servers."
+  - title: "Outside services behave differently"
+    text: "Each courier and payment gateway has its own fields, status words and way of reporting back. An order should read the same whichever one was used."
+layers:
+  - title: "Storefronts"
+    text: "What the shopper sees, on a store address or the shop's own domain."
+    bullets:
+      - "Hosted themes, including themes written in our Fluid template language"
+      - "Custom frontends built on the public API and TypeScript client"
+      - "Guest checkout or sign-in with a phone code"
+  - title: "Console"
+    text: "Where the shop owner and staff work."
+    bullets:
+      - "Products, stock, orders, discounts, customers and reports"
+      - "Courier booking and delivery risk on the order page"
+      - "Theme customizer, code editor, plugins and billing"
+  - title: "APIs and access"
+    text: "Two separate sides: one for shoppers, one for staff."
+    bullets:
+      - "REST and GraphQL for storefronts, GraphQL for store management"
+      - "API keys that belong to one store and carry read or write access"
+      - "An MCP server for assistants, limited by the user's role"
+  - title: "Services and data"
+    text: "Shared parts that every store uses."
+    bullets:
+      - "MongoDB for store records, Redis for cache and background queues"
+      - "Adapters for couriers, payment gateways and message providers"
+      - "Plans and subscriptions kept in a separate Graphland billing service"
+results:
+  - value: "31"
+    label: "themes listed on storeos.dev in December 2026"
+  - value: "9"
+    label: "payment gateways a shop can connect"
+  - value: "2"
+    label: "couriers with booking and status updates"
+  - value: "2"
+    label: "public storefront APIs, REST and GraphQL"
+tools:
+  - typescript
+  - nestjs
+  - graphql
+  - mongodb
+  - redis
+  - react
+  - tanstack
+  - vite
+  - tailwind-css
+  - cloudflare
+  - docker
+  - mcp
+  - bkash
+  - sslcommerz
+  - github-actions
+service_slugs:
+  - ecommerce
+  - web-apps
+  - payments-integrations
+  - ui-ux-design
+  - cloud-devops
+product_slug: storeos
+published_at: "2026-12-28"
+seo_title: "StoreOS case study: ecommerce for Bangladesh | Graphland"
+seo_description: "How Graphland built StoreOS: cash on delivery, phone-code checkout, courier booking, themes, plugins, taka billing and assistant access, with the trade-offs."
+---
+
+A customer sends a photo of a shirt to a Facebook page and asks, "Is this available in M?" Someone at the shop checks a shelf, replies with a price, asks for an address and writes the order in a notebook. In the evening another person copies the notebook into a courier's website. Two days later the rider calls: the customer is not picking up the phone.
+
+Many small shops in Bangladesh sell this way, and it works up to a point. The page brings people in and the chat builds trust. The trouble starts when the notebook, the shelf, the courier's website and the chat each hold a different piece of the same order.
+
+**StoreOS is our answer: one place where a shop keeps its products, takes the order, checks the customer's phone number, books the courier and follows the parcel, with cash on delivery as a normal way to pay.** We designed it, built it and run it. It is live at [storeos.dev](https://storeos.dev), and this case study describes version 0.50.0, released in December 2026.
+
+Planned features are marked as planned. If you want a shop, the [StoreOS product page](/products/storeos) is a shorter read. If you are planning a commerce system of your own, the last two sections are written for you.
+
+![The StoreOS home page with the heading "The online store built for how Bangladesh buys", above a drawing of a sample shop that sells a linen overshirt with cash on delivery](/deck/assets/so-hero.webp)
+
+*The StoreOS home page. The shop in the browser frame is sample data.*
+
+## What the notebook does well, and where it stops
+
+We did not want to replace the Facebook page. Customers find shops there, ask questions there and often agree to buy there. A website gives those customers a catalog to look through, and it gives the shop one record of the order.
+
+So the first design rule was that chat orders belong in the system too. A staff member can create an order by hand in the console for a customer who sent a message or walked into the shop. It sits in the same list as the website orders, uses the same stock and goes to the same courier.
+
+The notebook is quick and needs no training. It stops working at specific moments:
+
+- Two people promise the last piece in size M to two customers.
+- A parcel comes back and nobody can say which order it belonged to.
+- The owner wants to know what sold last month, and the answer is spread over forty pages.
+- A customer who refused two parcels orders a third time, and nobody recognises the number.
+
+```compare
+Page and notebook | StoreOS
+Stock is checked by walking to the shelf | Stock is reserved when the order is placed
+The address is copied into the courier's website | The order is sent to the courier from the order list
+Delivery status means a phone call or another login | The courier's updates appear on the order
+A bad delivery record lives in someone's memory | Past returns show beside the customer's order
+Prices are repeated in every chat | One link shows products, sizes and prices
+```
+
+Moving from one side to the other takes work. Somebody has to photograph the products, type the sizes and count the stock. Our guide on [going from a Facebook page to an online store](/blog/facebook-page-to-online-store) covers that work.
+
+## Why a general store builder can be a poor fit
+
+There are good store platforms in the world, and for many businesses they are the right choice. A shop that sells to customers abroad, takes cards for most orders and already has staff who know a platform has little reason to move.
+
+The difficulty for a shop in Dhaka is usually in the assumptions. A general design treats payment as the end of checkout, an email address as the customer's identity and shipping as a label you buy. A local order often has cash at the end, a mobile number as the identity, and a courier who carries goods one way and money the other.
+
+You can bend many systems to fit that. Extensions exist, and a good developer can write what is missing. Each addition then needs somebody to update it and fix it. We wanted the local parts to belong to the main product, because they decide whether an order makes money.
+
+These are fair questions to put to any platform, ours included:
+
+1. Can a shopper order with a name, a mobile number and an address, without inventing a password?
+2. Is cash on delivery a proper payment method, with the amount passed to the courier?
+3. Can staff book a parcel and see its status without leaving the order?
+4. Is the monthly bill in taka?
+5. Can you connect your own domain and your own payment account?
+6. Can a developer build a different storefront on the same data?
+
+If another platform answers yes at a price you like, it may be the better choice for you.
+
+## Cash on delivery changes the whole order
+
+When a customer pays by card, the shop has the money before the parcel leaves. With cash on delivery the shop pays for packing and delivery first, then waits to learn whether the sale happened. A refused parcel can cost the delivery charge, the return charge in some cases, and several days when the item could have been sold to someone else.
+
+No checkout can remove that risk, but a system can add checks at the points where they are still cheap.
+
+| Moment | What the shop can do in StoreOS | What it costs the shopper or shop |
+| --- | --- | --- |
+| At checkout | Require sign-in with an SMS code, or allow guest orders | One extra step for the shopper |
+| Before packing | See the number's delivery record at this shop and across couriers | A minute of staff time |
+| Before booking | Call the customer, ask for an advance, or reject with a reason | A phone call, sometimes a lost order |
+| After booking | Follow the courier's status and send automatic updates | Message charges from the shop's provider |
+| After a refusal | Keep the result on record for the next order | Nothing extra |
+
+### Phone codes at checkout
+
+In Bangladesh a mobile number is the most useful thing a shop can know about a customer. The courier needs it, the rider calls it and the customer remembers it. We used it as the account as well. A shopper types the number, receives a four-digit code by SMS and is signed in. A new customer adds a name. Nobody has to create or remember a password.
+
+The code proves that the person ordering can read messages sent to that number. This catches mistyped numbers and some careless orders. It does not prove that the customer will be home on Thursday with BDT 2,490 in hand, and we avoid telling shops that it does.
+
+It also has a price: every extra step gives a shopper a chance to leave. **That is why the shop decides.** Under the order settings the owner chooses guest checkout or required sign-in, and the pricing page lists both under the paid plans. A shop with many false orders may accept the extra step. A shop with loyal customers may not need it.
+
+### The delivery record
+
+The order page shows how many parcels to that phone number were delivered, returned or cancelled at this shop. For a Bangladeshi number, on plans with courier booking, it also shows a record across couriers. Both appear as a meter that moves from green to amber to red.
+
+We kept this as advice for a person. StoreOS does not block an order because of a red meter. A customer may have refused a damaged parcel, and two people in a family may share one number. The staff member sees the count, makes a call and decides.
+
+Our article on [reducing cash on delivery returns](/blog/cash-on-delivery-returns) covers the parts that software cannot handle, such as better photos and a confirmation call.
+
+![A StoreOS sample shop page for a linen overshirt at 2,490 taka with cash on delivery, sizes S to XL, and small labels reading Phone OTP verified, Pathao booked and Billed in taka](/deck/assets/so-store.webp)
+
+*A sample shop. The labels around it show the local parts that belong to the main product.*
+
+## The life of one order
+
+Follow one order for a shirt. The customer is in Mirpur, the price is BDT 2,490 and the payment method is cash on delivery.
+
+```flow
+Order placed | Prices are checked again and stock is reserved
+Reviewed | Staff read the delivery record and call if needed
+Confirmed | The sale is taken out of stock
+Booked | The courier receives the address and the cash amount
+On the way | Courier updates change the order and message the customer
+Delivered or returned | The result joins the customer's record
+```
+
+**Placing the order.** The browser sends the products, quantities, delivery area and any discount code. The server works out the prices, discounts and delivery charge again from the shop's own records. A price sitting in a browser may be old.
+
+Delivery charges follow regions the shop sets up. A region can contain smaller areas with their own charge, so Savar can cost more than the rest of Dhaka. The shopper chooses the area, and the total changes before they press the button.
+
+**Holding the stock.** StoreOS keeps two numbers for every size and color: how many are on the shelf, and how many are reserved for open orders. What a shopper can buy is the difference. A new order adds to the reserved number. When staff confirm it, both numbers go down together. When they cancel an open order, the reservation is released.
+
+The reservation is one step that succeeds only if enough pieces are free. It was designed this way so that two people who press the button in the same second do not both get the last shirt. Each change is also written to a movement history, so an owner who finds 8 pieces where the screen says 10 can look at what happened.
+
+**Booking the courier.** Staff select one or more orders and choose Pathao or Steadfast. StoreOS sends the name, phone number, address and note. For a cash order it sends the total to collect; for an order already paid online it sends zero. The courier's consignment number is saved on the order.
+
+**Following the parcel.** Each courier uses its own words for its own stages. We translate them into one list: picked up, at a hub, in transit, out for delivery, delivered, failed, returned and a few more. The shop can turn on messages for the stages it chooses, by WhatsApp, SMS or email.
+
+**Receiving the money.** This is where we have to be exact. The courier collects the cash and pays the shop on the courier's own schedule. StoreOS never holds that money. It records that the parcel was delivered and how much was to be collected. Comparing the courier's payout with the delivered orders is still a job for the shop, using the consignment numbers on the orders.
+
+Returned goods also need a person. The courier's status marks the order as returned, and staff check the shirt and add it back to stock themselves. A dedicated return step that puts units back is planned.
+
+### When the customer pays online
+
+Online payment follows the same path with a different start. Stock is reserved, the shopper goes to the payment page, and StoreOS confirms the result with the gateway before the order is marked paid. A customer landing on a "thank you" page is not treated as proof of payment.
+
+Gateways can send the same message twice, or send it while the customer is also returning to the shop. The order is therefore allowed to move from "waiting" to "paid" only once. The second message finds the work already done and changes nothing. If the payment fails, the stock is released, and a retry reserves it again.
+
+A shop can also take manual payments. It shows its bKash, Nagad, Rocket or Upay number and a QR code if it has one, and the shopper enters the payment details. This needs no gateway contract, but a staff member has to check that the money arrived.
+
+## How the system is put together
+
+StoreOS is written in TypeScript and kept in one repository. That includes the servers, the console, the hosted shops, the theme engine and the developer tools. A change to a field and to the screen that shows it can go through the same review.
+
+```layers
+What people use | Hosted shops, Custom storefronts, Merchant console, Assistants
+Way in | Public API gateway, Sign-in, API keys
+Services | Storefront API, Core API, Theme marketplace
+Rules | Roles and permissions, Plan features, Limits
+Adapters | Couriers, Payment gateways, WhatsApp, SMS, Email
+Data | MongoDB, Redis, Search index, File storage
+```
+
+The most important line in that picture runs between the storefront API and the core API. The storefront API answers shoppers: show me this product, price this cart, place this order. The core API answers staff: change this price, reject this order, invite this person. They run as separate services and return different things.
+
+The split keeps shop pages apart from console work. The cost is that some rules are needed on both sides. Stock is the best example, because it changes at checkout and in the console.
+
+Slow jobs go to a queue. When a payment is confirmed, the gateway gets its answer straight away, and the WhatsApp message or email is sent by a background worker. If the SMS provider is down, that message is tried again on its own. The order is not affected, and the email still goes out.
+
+## One platform, separate shops
+
+All shops use the same software. When we fix a mistake in the discount rules, every shop gets the fix in the same release. A separate installation for each shop would make separation simpler, but every update would become a long list of jobs.
+
+Sharing the software means that separation has to be part of the design. Each store has its own identity, and products, orders, customers and settings belong to it. An API key is tied to one store, and the gateway works out the store from the key. A caller cannot choose another store by typing a different name in the request.
+
+People are handled separately from stores. One person can have a single login and work in three shops, as an owner in one and as order staff in another. The role is checked for the store being used. The console hides buttons that a person cannot use, but the server makes the decision. Our article on [multi-tenant SaaS design](/blog/multi-tenant-saas-design) goes further into the general pattern.
+
+### Addresses and domains
+
+A new shop gets an address under `storeos.shop`, so the owner can share a link before buying anything. On a paid plan they can connect their own domain.
+
+For a `www` address, the owner adds a record that points at the shop, and the secure connection is set up for them. The bare address, such as `yourshop.com`, is harder. The internet's naming rules do not allow the same kind of record there, and many domain companies have no substitute. We added a separate route for bare addresses, and the console shows the exact records to add and whether each one has been found.
+
+Owners can also buy a domain inside the console. StoreOS registers it and connects it, so nobody has to learn about DNS records on the day they open. There are limits: each store has one custom domain, and renewing a bought domain from the console is not part of the feature yet. Once a domain is connected, the shop's other addresses redirect to it, so an old link still opens.
+
+## Themes, and why we wrote a template language
+
+A theme has two owners. The designer owns the markup, the spacing and the behaviour of each section. The shop owner owns the words, the pictures, the colors and the order of sections on the home page. If both edit the same files, the designer's next version removes the owner's new banner.
+
+We keep them apart. The theme is a folder of files. The shop's choices are saved in a separate document that lists the sections on each page and their settings. The page is made from both.
+
+| Part | Who changes it | Examples |
+| --- | --- | --- |
+| Theme files | Theme developer | Page shell, sections, styles, translations |
+| Theme document | Shop owner, in the customizer | Which sections appear, their text, images and colors |
+| Store data | Shop staff, in the console | Products, collections, prices, menus, blog posts |
+
+Our built-in themes are React code inside our own product, and shops still use them. A new design of that kind has to go through our release process, because it is part of our software. An outside designer cannot upload one.
+
+To open that up we made Fluid, a template language for storefronts. A developer writes HTML with tags for products, collections and settings. The tags and object names will look familiar to anyone who has made themes for other platforms. Templates are rendered in a sandbox: they can read the theme's own files and the data given to them, and theme JavaScript does not run on our servers.
+
+```flow
+Address opened | The host name tells us which shop it is
+Page found | The path says product, collection or home
+Parts loaded | Theme files, the shop's document and store data
+Rendered | The engine fills in each section
+Sent | The shopper receives a finished HTML page
+```
+
+The main reason for a template language is that a template can be checked before it is accepted. A misspelled filter or a missing section is an error with a suggestion, and the same check runs on the developer's computer and at upload. There are clear limits too: 500 files, 5 MB for one file and 25 MB for the whole theme.
+
+In exchange, we maintain an engine, a command line tool, an editor extension and a long set of documents. A template language also has less freedom than a programming language. Anyone who needs that freedom can skip themes and build a frontend on our API.
+
+### Changing a design without fear
+
+Shop owners change designs while customers are on the site, so edits are saved as a draft until someone publishes. A private preview link shows the draft on the real shop. Code edits have a history, and an older version can be brought back.
+
+When a marketplace theme gets a new version, the console lists every file it adds, changes or removes, and which of the shop's own edits are kept. The owner can go back to the previous version afterwards. Themes can also carry more than one language, so a shop can show its buttons and messages in Bangla.
+
+![A section of the StoreOS home page titled "Product pages, cart, COD, and courier", with sample cards for a sale banner, new arrivals, categories and an order marked Confirmed and Packed](/deck/assets/so-grid.webp)
+
+*Pieces of a storefront shown on the StoreOS site, with sample products and a sample order.*
+
+## Plugins, couriers and payments as adapters
+
+A StoreOS plugin is a connection to an outside service. The shop enters its own account details, and the platform changes its behaviour: a courier can be booked, or a gateway appears at checkout. Nothing is deployed on our servers when a plugin is installed. This is a smaller idea than an app store.
+
+Behind each group there is a common shape. The order code asks for "a courier" and gives it an address and a cash amount. The Pathao adapter turns that into Pathao's request, and the Steadfast adapter turns it into Steadfast's. Status messages come back through the same translation.
+
+In December 2026 the list looks like this:
+
+| Kind | Available now | Planned |
+| --- | --- | --- |
+| Couriers | Pathao, Steadfast | RedX |
+| Payment gateways | bKash, SSLCommerz, Nagad, Upay, aamarPay, shurjoPay, EPS, Stripe, Paddle | None listed |
+| Messages | WhatsApp through [Waland](/products/waland), BulkSMS BD, REVE SMS, your own email server | None listed |
+| Measurement and ads | Google Analytics, Tag Manager, Meta Pixel, Clarity, Hotjar and others | TikTok Pixel |
+
+Two details matter to a shop owner. First, the gateway account is yours. A customer's payment goes to the shop's own bKash or SSLCommerz account and does not pass through Graphland. Second, gateways have a test mode with separate keys, so you can place a practice order before you open. bKash and SSLCommerz came first and the other seven were added in December 2026. With any of them, make one real, small payment before you advertise. Paddle does not take taka, so it cannot be used for orders priced in taka.
+
+The cost of adapters is that the common shape holds only what most couriers share. A special service from one courier either waits or needs its own field. In return, staff learn one order screen for every courier. The same thinking guides our [payment and integration work](/services/payments-integrations) for clients.
+
+### The API for custom storefronts
+
+Some shops need a design that no theme will give them. A developer can create an API key in the console and build any frontend on the same catalog, cart, discounts and orders. REST and GraphQL are both available, along with a TypeScript client and React helpers for the cart and sign-in.
+
+Our own hosted shops use the storefront API too. If checkout is awkward to build on it, we find out first. It also limits us, because other people's shops depend on a public API and we cannot rename parts of it freely.
+
+## Billing in taka
+
+A shop that earns in taka should get its bill in taka, so StoreOS plans are priced that way. On 28 December 2026 the [pricing page](https://storeos.dev/pricing) showed:
+
+| Plan | Monthly price | Products | Main difference |
+| --- | --- | --- | --- |
+| Free | BDT 0 | 50 | Website, orders and cash on delivery, one staff account |
+| Silver | BDT 499 | 550 | Own domain, courier booking, phone codes, guest checkout, online payment, discounts |
+| Pro | BDT 1,190 | Unlimited | The Silver features without the product limit |
+
+Prices and limits can change, so check the page before you plan around them. Orders are unlimited on all three plans, and the two paid plans have a seven-day trial.
+
+Inside the system, StoreOS keeps no subscription records of its own. A separate Graphland billing service owns plans, prices, invoices and renewals. StoreOS asks it one kind of question: may this shop use this feature, or add one more product? We did this to avoid two lists of subscriptions that slowly disagree. The cost is a dependency. The console needs that service to answer before it can say what a plan includes.
+
+## Assistants that work in the store with permission
+
+Shop work is full of small lookups and edits: find the products with no photo, list the orders still pending after three days, add 40 pieces to the blue panjabi. An AI assistant can do this kind of work, and StoreOS lets it, under rules.
+
+StoreOS has a server for the [Model Context Protocol](https://modelcontextprotocol.io), an open standard for connecting assistants to other systems. The owner adds one address to an assistant that supports it, signs in to StoreOS, picks a store and chooses "View only" or "View and change". API keys are available for apps and scripts that cannot sign in this way.
+
+```flow
+Connect | The owner signs in, picks one store and sets the access
+Read | The assistant looks at products, orders and the current theme
+Draft | Design changes are saved where shoppers cannot see them
+Preview | A private link opens the draft on the real shop
+Publish | The change goes live after the owner asks for it
+```
+
+The assistant acts as the person who connected it. If that person's role cannot edit orders, the assistant cannot either. Some areas are closed whatever the role: staff, roles, store settings, API keys and billing. There are no tools for deleting products, orders or files. The owner can see connected apps in the console, read the recent calls and disconnect one at any time.
+
+We treated design and daily work differently. A theme change is easy to stage, so it waits as a draft, and the publish tools refuse to run without an explicit confirmation. A stock count or an order note is saved at once, as it would be in the console. Booking a courier sends a real rider, so our guide tells owners to have the assistant ask before it does that.
+
+Leaving out deletion makes the assistant less useful for clearing out an old catalog. We accept that, because a wrong price is quick to correct and a deleted product with its photos and variants is slow to rebuild. The [merchant MCP guide](https://storeos.dev/docs/guides/merchant-mcp) lists every tool.
+
+## How a change reaches a live shop
+
+A mistake in checkout costs our customers sales, so nothing goes straight from a developer's computer to a shop.
+
+```flow
+Review | A change is proposed with a note written for merchants
+Checks | Automatic tests run on the proposal
+Stage | The change goes to a full test copy of the platform
+Manual checks | People follow written steps through the main paths
+Release | One reviewed release gets a version and a changelog
+```
+
+The automatic tests cover rules that should always give the same answer: theme checking, stock changes, permissions. They run without a database or an outside service. Not every test suite is part of the automatic run yet.
+
+That is one reason for the manual checks. There is a set of short written walks: sign up, open a store, add a product, count stock, place an order, look at the reports, check the bill. Somebody who is not an engineer can follow them and mark pass or fail, and a person will notice a button hidden behind the keyboard on a small phone.
+
+Every production change has a version number and an entry in the [public changelog](https://storeos.dev/docs/changelog). The release note is written with the change itself, in words a shop owner would use. If a serious fault reaches live shops, there is a shorter route for the fix, and it still gets a version and a note.
+
+## What we gave up, and what we would do differently
+
+**Two services change stock.** Checkout reserves stock in the storefront API, and staff change it through the core API. Each has its own code for the same rules. Our requirements call for one shared service, and we have not reached it. If we started again, we would build that part first and let both sides call it.
+
+**Returns are only half covered.** The system knows that a parcel was returned, but putting the goods back in stock is still a manual entry. In a cash on delivery market a return is an ordinary event, and we would now plan that step together with the first courier.
+
+**Abandoned carts stop halfway.** The console shows carts that were left for more than an hour, what was in them and how to reach the shopper when a contact is known. Automatic reminders are planned and not built. An owner can already use the list to make a call.
+
+**We have two theme systems.** The built-in React themes and the Fluid themes exist side by side. Shops get more designs to choose from, and we maintain two ways of drawing a page.
+
+**Local first means a narrower product.** Delivery regions, phone codes and couriers are shaped for Bangladesh. A shop that mainly ships to Europe would find gaps. We accepted that in order to serve one market well.
+
+## If you are planning your own commerce system
+
+Most shops should not build a platform. If a ready product covers your sales, use it and spend the money on stock and photographs. A custom system starts to make sense when your way of selling is unusual, when several businesses will share the system, or when it has to join software you already run.
+
+If you do build, these are the lessons we would pass on:
+
+1. **Write down the life of one order before drawing a screen.** Include the refused parcel, the exchange, the half-paid order and the customer who changes size after booking.
+2. **Decide who holds the money at each point.** The customer, the rider, the courier, the gateway and the shop all hold it at some time. Your status names should make that clear.
+3. **Reserve stock as a separate idea from selling it.** A single quantity cannot describe orders that are waiting for confirmation.
+4. **Expect every outside message twice.** Couriers and gateways repeat themselves. Make the second message harmless on the first day.
+5. **Put your own words between you and each provider.** Status names, addresses and amounts should be yours. The provider's version belongs in one small adapter.
+6. **Settle the separation rule early if more than one business will use the system.** Every record needs an owner, and every request needs a trusted way to say which store it is for.
+7. **Keep design apart from data.** A redesign should not touch products or orders.
+8. **Give assistants a role, a draft area and a record of what they did.** Then decide which actions they should never have.
+
+Start with the smallest version that can take an order, send a parcel and record what came back. Discounts can come later.
+
+You can [create a free store](https://storeos.dev/signup) to see the finished parts for yourself. If your business needs something a ready platform will not do, read about our [ecommerce development work](/services/ecommerce) or [tell us how you sell today](/contact).

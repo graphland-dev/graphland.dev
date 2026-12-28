@@ -1,0 +1,18 @@
+// packages/api-backend
+{
+  "slug": "api-backend",
+  "order": 60,
+  "name": "API & Backend Development",
+  "summary": "A REST, GraphQL or tRPC API with a managed database, caching, background jobs and sign-in.",
+  "service_slug": "backend-apis",
+  "price": 200000,
+  "currency": "BDT",
+  "unit": "project",
+  "badge": null,
+  "features": [
+    "REST, GraphQL, or tRPC endpoints",
+    "PostgreSQL / MongoDB schema design",
+    "Auth, rate-limiting & caching",
+    "OpenAPI / GraphQL documentation"
+  ]
+}

@@ -1,0 +1,18 @@
+// packages/ui-ux-design
+{
+  "slug": "ui-ux-design",
+  "order": 40,
+  "name": "UI / UX Design",
+  "summary": "Product design from research and wireframes to a finished Figma file your developers can build from.",
+  "service_slug": "ui-ux-design",
+  "price": 80000,
+  "currency": "BDT",
+  "unit": "project",
+  "badge": null,
+  "features": [
+    "User research & journey maps",
+    "Wireframes + interactive prototype",
+    "Full design system in Figma",
+    "Unlimited design revisions"
+  ]
+}
