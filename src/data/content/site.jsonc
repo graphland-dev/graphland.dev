@@ -45,10 +45,10 @@
     { "title": "Look after it", "text": "Software needs updates, backups and someone to call. We stay on for that if you want us to, by the hour or by agreement.", "outputs": ["Fixes and updates", "Monitoring"] }
   ],
   "clients": [
-    { "name": "Marco Polo Hotel", "logo": "/deck/assets/marcopolo-logo.svg", "url": null, "tall": true },
     { "name": "DineBD", "logo": "/companies/dinebd-logo.png", "url": null },
+    { "name": "Reserve Table", "logo": "/companies/reserve-table.png", "url": null },
+    { "name": "Marco Polo Hotel", "logo": "/deck/assets/marcopolo-logo.svg", "url": null, "tall": true },
     { "name": "Reel Recruits", "logo": "/companies/reel-recruites.png", "url": null },
-    { "name": "ElectronThemes", "logo": "/companies/electronthemes.png", "url": null },
-    { "name": "Reserve Table", "logo": "/companies/reserve-table.png", "url": null }
+    { "name": "ElectronThemes", "logo": "/companies/electronthemes.png", "url": null }
   ]
 }

@@ -51,8 +51,9 @@ function Home() {
         </div>
         <div className="wrap relative pb-10">
           <h2 className="sr-only">Companies we have built for</h2>
-          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6">
-            {site.clients.map((c) => <li key={c.name}><Image src={c.logo} alt={c.name} width={150} height={40} className="client-logo" style={{ width: "auto", height: c.tall ? "3.25rem" : "1.5rem" }} /></li>)}
+          {/* The logos left of Marco Polo are narrower, so the row moves 20px to put it on the centre line. */}
+          <ul className="flex flex-wrap items-center justify-center gap-x-12 gap-y-6 lg:translate-x-5">
+            {site.clients.map((c) => <li key={c.name} className={c.tall ? "flex justify-center max-md:w-full" : undefined}><Image src={c.logo} alt={c.name} width={150} height={40} className="client-logo" style={{ width: "auto", height: c.tall ? "3.25rem" : "1.5rem" }} /></li>)}
           </ul>
         </div>
       </section>
